@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959727;
-	b=KMgYPT9AeLsdwJx8qjrUN6EcqvkkU+OXC7UjzgnEizEo8dhxgw9WHmi+hB89HneS9LRK
-	 VVFCFvveYPwx9nb8lAcuRIicmFl8esR7ap4RudKqSt7Dz0o800Ryj29MNTnjPEnOCO2os
-	 dCJ1Nr0UOvkuWQgsDJp7A4w1J79fttqSUMIuIv3E6yEcbVq3RkKYVoWsT0Ne0jKdshMJR
-	 dt533SfNjhXk/1e9eTymK4UA1VZH/KV6ru8FAEVSciaWUXNx1JWNSIZ+2/HfQIBkmI3eB
-	 9L595yVnhve/jfSbbqrvi5hg5kDrU+2d+AUSStQ2lEDPEiiFrGyA7IBrCc2YgPlYzfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959727;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=AATlpRjuuUi0ETpL1iAvcFvbviLlIZF+JiakuhEe8Y0=;
-	b=wVe+26cAN+oTTen+r0bYHxHIw0SsfPh2TcSd6s2P950MEDk2PaTx8ZIoXnDiik9O3c4Y
-	 2UPstF8jnwpEsSwa5Lrl+fJ73bGFkv2Y58J9/lBw+PlUNTEIgrF5bWPNnGflmG+J1s1Dd
-	 MmHtxdQZD/BAi/2c8DFJ0jVwpX8GRkNYFagLmn49bcs3o11z8dqWaWKF4T0WeyUMgxRMO
-	 vVdR3F+90fSLKBZkW5iwSGn8X/V2i7Yx0pbqbHmptLZfy385xHNFr8ORNg69oHX88vM0T
-	 4FV2Sgpk0E+uivWoKxz6veThC9E3YW5ON7G+lW4GW3WmdBm4I44HZNltS5e/j+SDNMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=C9erBynP;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.22
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795960550;
+	b=oywg3mSSxO0un84jZVw4usdS3/bycG9dE7m6Bd2GO9eg+Te7uNlvKX/1p1DqvrcZz1Rp
+	 UPUHZLjtTczq2YdWSv3vNfYJih3GW42Xa72pXJDM8cgz2e3kZL/ZCisC8mLOdURheUuhE
+	 VcDrvqZxfjSqpPvWWOj5NUySko0eH5/qzRCbJ45jBvBKjqAfRCPgCrhEsobeflDGds60R
+	 UNO5USzc2dB6F3J02FghzEuWQ+eCvN8Eg5zcQY3LeGgiGbY8Zzs/bXzNfu9X7FPH7Ne1P
+	 1n7xPyFVwZ43lvnYbC5shnL27s6EUROM8oKR2g/salZXVfrv5ZWemUvhoj2+PvTPPww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960550;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=BhKS/4lLyXfG6Rv82ykgWtFexa+df/Sc4TyqD/nUtG4=;
+	b=GNkPnKgdjPCijRk6GMeWeGS4CA+J+E/SRrjcvffvwCdw1rHnDCPXZV70anP3RXPQd1Ab
+	 idj2DP4utSi/zBsTsgL3GNUD3bFnzHc5+ytBY1fa55tTE+c+EWE+FL2hJgQdgio9HVQ+e
+	 G+TGzMo7+f4CzGTVtPF5DbLGDdwVMpPwVDFhOKJ4fTYrQg/isA31Ner4ZHOFUJQqoQ75W
+	 uh8/XAvkUizDDTymXSMx5pJHcbjj+fvsf8qisqwbh1t1uO9fV+vzy/cyqO4Lk4EDCsHI/
+	 QVqUIvo/QO4B7zWlrct8mDMYogs2wfhq5SQgqX57mkemboCt9vPDjYuzsz5Avwnshqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=qmh8FafR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.22
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19010022.outbound.protection.outlook.com [52.103.23.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16DE0606A323
-	for <spacemit@lists.linux.dev>; Sun, 29 Nov 2026 13:42:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16DE0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2797D606A32C
+	for <spacemit@lists.linux.dev>; Sun, 29 Nov 2026 13:55:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2797D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=C9erBynP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1795959644;
-	bh=AATlpRjuuUi0ETpL1iAvcFvbviLlIZF+JiakuhEe8Y0=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=C9erBynPcmVpch02SJTxXmy1IlcOuGoxuhaC5gyOR3lFyLCWzw7VtyYul32PhEzml
-	 FseMsmwQ5itI/aR5fjcv99gUkfgarGbYkO8bsORpWXhbXv0rsLTZ0FV4j9Gl5ITyiH
-	 yZlxfIlK+eMfWusrqQnV+AfuKq4HcQgtLikKLrH4=
-X-QQ-mid: esmtpgz13t1795959636t2dab1ac3
-X-QQ-Originating-IP: 6szGsY5Q9GZlubcf4z3N7EZnyNDHrwrCv1zUjXRc8BU=
-Received: from = ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sun, 29 Nov 2026 21:40:34 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 9297754955585051613
-EX-QQ-RecipientCnt: 20
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=qmh8FafR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nrCeVmYNoFiciOrYXQBl/M/FEYNdcvqB+ODB3A9U8UD1QmeVJ3AZ1G9Zivd4aYwgxXdCYrdFJ+a24tCjXzBayDXg6DBhJ+I023HmeiB1jKltzDq1uveS8+eTtli4aet9CIctCEVDdmC0BktAKTm7+JOAuNNzwZiCFRSG3eY1A+gF5671UkmUg5WnPx8E8f2bAIiRw4TdlgKMM/aPyAXQqz/vOy9TQJBbS8qtSRCnxcV/QzfxQYyuZ+1SSsl9t0gSnr8q0++t55AalqKmgvysiL1U7FPRZ1KThWD/ey2FKkh5PGDBqmi5vRwBatTG09xwsO3YY201Qkdj1xpZ3SiA0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BhKS/4lLyXfG6Rv82ykgWtFexa+df/Sc4TyqD/nUtG4=;
+ b=Zog+6kBhV580hIPOvSvYVP7ZVdX9n7Rel87/WZrWpKPu9sqQnj0j5s4QAyhOSVq9wlXX3qEd3T/3yReqI5h+7iZvGaShprXU2s8wks1xRDFtm77znp1hkCQXpzmQ7VybKWcELSSa9/vw0lyakcYfBVba+Kb42br7uh+6YWF3rDZ+wV8+L/mTE+g0OCEsE7KOjmLexUYnBz2Ph3X3Fcf6INM64+thWTiip73EPtX3pw8DrRlKlGm3OAxNinDJT/6JiRFgPvF39RQiGQv/DGLoPPGSeYT6gA+UAxE8RZNWNKgPlAFsgPO7dQHAXPtPltwFsD9dxdgLbE6Ea4XvDHJWoQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BhKS/4lLyXfG6Rv82ykgWtFexa+df/Sc4TyqD/nUtG4=;
+ b=qmh8FafROoqjHhmu9nsHo7RME9KLUxpNqS903SL/UrHUOq01KKNmSH6RtzHo2KAETUKbC15w49keKcJQs23J7bZRFQvuUSFP5mtrLSMOYUePFc/C/1G+ChJfsHuPFULiBqZ00YYTYvaF5h+7fyBKE/yg5yZk8IPHLbntJs5XCYOo5jE8//53ewBYZg9dxpanoX0TYa/a3Yr/FGvOLXVjIDU7M5fBJK2Xv/QPQCdHEjRsA5ElSgIXwZjbMFMGc8fU68xYtOkAnlgJE6Df5loooNfOznSNiqNBfVg4ZJ5RvMNxKZJsSFZebPZTUe080dtCZmYF7iPFEwBtS5+0nMx2FQ==
+Received: from CH5PR19MB997156.namprd19.prod.outlook.com
+ (2603:10b6:610:2f1::23) by DM4PR19MB7954.namprd19.prod.outlook.com
+ (2603:10b6:8:18b::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 13:55:48 +0000
+Received: from CH5PR19MB997156.namprd19.prod.outlook.com
+ ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
+ ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 13:55:48 +0000
+From: Liu Changjie <liucj1228@outlook.com>
+Date: Sun, 29 Nov 2026 21:53:58 +0800
+Message-ID:
+ <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+Subject: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0 controller
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Vincent Mailhol <mailhol@kernel.org>,
+    Rob Herring <robh@kernel.org>,
+    Krzysztof Kozlowski <krzk+dt@kernel.org>,
+    Conor Dooley <conor+dt@kernel.org>,
+    linux-can@vger.kernel.org,
+    devicetree@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    spacemit@lists.linux.dev,
+    linux-riscv@lists.infradead.org,
+    Yixun Lan <dlan@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SE2P216CA0073.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:118::16) To CH5PR19MB997156.namprd19.prod.outlook.com
+ (2603:10b6:610:2f1::23)
+X-Microsoft-Original-Message-ID: <20261129-k1-can0-v1-0-liucj1228@outlook.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -58,129 +98,93 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 13:40:33 +0000
-Message-Id: <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
-Cc: "Alessio Belle" <alessio.belle@imgtec.com>, "Luigi Santivetti"
- <luigi.santivetti@imgtec.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Yixun Lan"
- <dlan@kernel.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>
-Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
- runtime suspend
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Gyeyoung Baek" <gye976@gmail.com>, "Baihui Liang"
- <liangbaihui@linux.spacemit.com>
-X-Mailer: aerc 0.21.0-reader-ipc4
-References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com> <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
-In-Reply-To: <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MLceTDIDNsx6PsDbQqW18W94/KbN3Vl0Q1PPr/J3InNvGmwR3WAAFkBs
-	5PR1Vv6Em5OagraLaCEGgsQz00SJU6rSp0iHC1z50Hb4FynctaI+oHHMB/bCjGmIGD8x4MA
-	m2ToW/fZwTmDbSkb64tIL2F+DFyqCC2I3mJBUBR2nNBz+sECIIS9g0xmYudATSiRNkT10hH
-	XKyAWAELDrCwB06GvXaVMjZJR6l++/da00h6RMr7G4uGSpbXuO5gM5EltW5zzkts05Yxbpc
-	6GltV40Jm0r7u3QEv8cLLy0+kA6CU30ahGLKCl//MAR3DGZhMtJlAs31r/l5RFsuFzVxEIp
-	2BmEgrkGDVLDg3/wZ8RC/NFlCHyNWGcPt2askgeidJnF3h0vmIpBK1NmO5ahjas0W/iBVM0
-	Ry86L8F6WYBswezIZ3vxibRy2rNqHBPclK1z6B8HN+TpjzBZtsbB6Z93fG6IxaziyuOTGHZ
-	YhD0/jrg1bKRxU41s7i1mL0puwGU+AweZ2sWsOMZ4gDXzuWUZDq4NzlPZ1Z29t4oZX+Q+lz
-	Eq5k/7MRMyirGucB/T3s6JkoVwmeJhq4sAVoRXR/XIF/qKUHRKITOjHbyYyWAt8jk5VT2e4
-	1usSdoXIttJ1LVO+kHxlccagXXV5Zg/fG9zhlFtwzuMiszjFlJ8mtEu/hRCrBKJxgp8ikUR
-	6NUX6s1N5Mdq33Ok2a0uM0OiBI/a84cWrEqclAOLr7Q911MGxiegG4By3E/VWn3XTNoIUkQ
-	TAwVtCV08IH/eyAUtyyNEv8zFGt0J5BXDj6JXHBsIWZZ5GXruoIGHqMGdlQRrLjTi+5tJP6
-	eXE0Q48o80kAvDjrjZigCTTx6nj/WrVlGCzpGhKfDHa0fHOBnMeea9P+FYyztejH4EgZFdZ
-	K2L4/vRxR0TYYQ7XICo6UVnAH9B+JDeaUyYoT151TOtGE8+V85NlHz1iCmJnD7pzsy6Ytvr
-	B0FkEAvReUtbi9Bm/J3tsm1ZYIQscaHKlIjpLupCCM9aSZDzw30Xwfj5sjU8d0DWMYp/49s
-	yW5FuLaneEb3DdlPcRC5fgNyh5WFTnxKB7ZlS2yY6ujVYGOVmV0CmG6Pcg3wZUcgba8pAoq
-	z9gS8wY+35kXJQgA5f9U5Gzyd1oyxLo+U1+Df4rdLX4/pNJbfPmjBy0odk1zeBBnyFaRZAS
-	J/Et
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|DM4PR19MB7954:EE_
+X-MS-Office365-Filtering-Correlation-Id: f518822c-1569-44be-96b7-08df4e20788c
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|5072599009|23021999003|6090799003|37011999003|15080799012|19110799012|8060799015|4140399003|24021099003|51005399006|25010399006|26104999009|440099028|3412199025|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?zD1SLOmvm0iS62ygAUvPv/mbKE68X51iSUn5z8AkS5421cYzCLwDtit0Gfds?=
+ =?us-ascii?Q?THyM/dKdAmmqJWqLeFG/cV+BN9ESotYFbOinpvzxO8ca8u1tG1hbedZpj94Q?=
+ =?us-ascii?Q?iuE3JCFXETVHiGrF3ww8M4dF58Ip50PbGtrQx1CgpO5R2KEHI5ZWef0Qo5s4?=
+ =?us-ascii?Q?Jd+fNZFlKuGo8rZHtMHyyAyogoBJlW1DFVE/KRgxg+DpTdVKJM1O8VbJM/Vz?=
+ =?us-ascii?Q?KQhRZ/ALHG5hKJC7a/ulE9wKu2Q9R66olbIsbBLveTMmDM8+gaHCqZkb10O+?=
+ =?us-ascii?Q?ZSsFDg5fEz1hlZQq4g7UEH4hP4+D0jQdZDi6TTD3DkFaTFI0NrVMY/oS4PkC?=
+ =?us-ascii?Q?5Fm4aU6SAG/0jbREFL0NFK2Vssb8Izxzt0AwQeQ2LhFq/o4b/cmBslodyVro?=
+ =?us-ascii?Q?la6CE+bo03BBeXT8+y5ALPMgQS5hfGFgD10zrsOe89KMar/BjKhNGj3M/+Zb?=
+ =?us-ascii?Q?TYNqAUFADlHgMszkAa3B1X5WImt5cIE5kUBnINUkYOHtxuWKKDJYsRPw/GF8?=
+ =?us-ascii?Q?nVTZ0lARFk3yYkH5qWsdBHdQt8gWezE4Euaajebnxlf3lgtsDwWehaisfIub?=
+ =?us-ascii?Q?nywcxLXr9W9y4dZAjuFhfJTudoqY/CDMwlxsDCPTw316mKgEVU465lMX0rzh?=
+ =?us-ascii?Q?SpXH8csNUQdyI6nHmQOPBngEgQQLMXMl7BwlvYwNzcL1K+e4qPnyGAXMg5IP?=
+ =?us-ascii?Q?Lm1U5n6TjZOqLHeYgZyhcHWwK1U4AYqrfg53y89i+SXtKmYD9vDvcfVVS2EN?=
+ =?us-ascii?Q?rjYgpDEAgmXMdN24MFABapS67AuMOXRkvPlKy2SDZ7EfBtiMCkwBtbHF5acd?=
+ =?us-ascii?Q?RWU1h3L+XU+7L02RSD1bYXoGakKRvnXSJZwYfZqoVbpXZKrLG2qAxGq62/qc?=
+ =?us-ascii?Q?8+kCDZHmaFqZx+IxmlnIUQEURJDsvwpEexRKIefjb2UkqxSzLvmek/J7CfwW?=
+ =?us-ascii?Q?lIvEIQ0kDnrShff1wMQ4O8u3yP9LuaiGFnVakefQNN6XkK7LzEanhrPzXFpY?=
+ =?us-ascii?Q?3erT?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?do1xXBImTzWJ8X28yePi8awAw6nkQBh0XIrmHvbJcPSO7n3FnKTIuhWrSxSe?=
+ =?us-ascii?Q?Em9M0n0y1Ct5C4lUKlV36B83Y/GEudFPlcs/9TF8MUg8bxhLDGSufz600Rmm?=
+ =?us-ascii?Q?Br3rRa2sGPMibZNC8A5uOqZnmLnBkK52qPK66HS22CLybLXHVBuk+rWat2eu?=
+ =?us-ascii?Q?f3+HsNCkouPPH8UNlyfyj5jYQr3Xdr6xT4gJRcEfXAc+pGhLvZp40nWJXlgK?=
+ =?us-ascii?Q?9voE7OMjAYI84IiwDiDnJdfaVqvDEpYhTIht2jxkJ9tgqd/3QVo35MtGL0w8?=
+ =?us-ascii?Q?NVNIb/suCHCUJVmGySw4vGXFLVIAJevAKkKpZo55hXJkiQtdqILph2p3EeDz?=
+ =?us-ascii?Q?8dnv7BQ7ZTJEy4UywjEWi3kT3U6Aua4pupu7doCNr9R2MGoUdOlvG1aBQd47?=
+ =?us-ascii?Q?dDhM6muIyVFOlbjUJce5FaWh3Py0suPEwpOqA6tw2hhEqG6/xpOd4IiJsWIt?=
+ =?us-ascii?Q?7lWL67LQMpuk3yM7Ayio4nipu/t3eZhdglQhF92bzFgUIhFIJBZuSkIXt/FG?=
+ =?us-ascii?Q?APMTQpAiqG0+kMJXfllZ6XBg9kjBaIACnqpn80KcKAWgnDdzy0GaZLB0EkWO?=
+ =?us-ascii?Q?huqJnFSWT5S7hcJP5SFQiCVvPU1Rr9R3uqw+hU8KrUEaL8N3iSSuYjSKBbZ6?=
+ =?us-ascii?Q?4DJUncN1arZcFwUc/omauuLAOVGA2qymTTMGphPsCcfFHQTeOUvjN0xlIlt9?=
+ =?us-ascii?Q?j4ebZP7Olte6YdKxn9w3Pk3kvt4RwU750CVYhLjJRAvgdbp0FbSIJcqq3hYi?=
+ =?us-ascii?Q?CdoTHZ1WU6SVbx77uGl/EGGxTWPXJDQZAbrgr8V+gH1im4dtsYzk8ATDcpmt?=
+ =?us-ascii?Q?1e/K1YHdVJpsjTd8klmfn85DMCtf1GHSaDDPF9iInW01i79osv+FrO1MW9Xg?=
+ =?us-ascii?Q?AucfLuN1ti92NzDMiGINMKRiRQKoKM5DSarapLMS32RKTtY1W08a6bH+srNj?=
+ =?us-ascii?Q?frCmNpSPh7lLnF/Bjb3ENJ2hwcBFCqY9zx5IulO4PrNGsUu/uHkmuXMnEgrJ?=
+ =?us-ascii?Q?f1ANZyREl4gmq4Fo72fdyUmZhb3OtVphquZBUto0MkeZMrjFybM/KOts/2Sl?=
+ =?us-ascii?Q?E18ii57FIWdJmkQ33Yl0dZxjL/OD+5EvFKMigtKXlvOWoB94eqeu2BN0K6vf?=
+ =?us-ascii?Q?6i/GiVbpPEPEIGL98KHUSGPOWKGDnjnnovf3zuRz8eflyRlgaiiOuFfhdIqr?=
+ =?us-ascii?Q?cDoOpua8tvXgWg6txR0MSIove/XyC4bMAhd4OkIopOzvfQlbFFRCqgwKaXfp?=
+ =?us-ascii?Q?vf7SuwuarF/NltypQAVjSJU4xk1FYdOMOzcnBneKkaZ0xDD7BuJYzVoSaoOK?=
+ =?us-ascii?Q?+TfXLNm5YTVZncS8rW4/4FiL6YyXoSlanO46lYtqkTSh8JpSLhiaqnvSlCgy?=
+ =?us-ascii?Q?/paqbZ8NM3kEFuflQtK4zqSbxJKhbn0+jpvz53teeGMdr/TVAg=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f518822c-1569-44be-96b7-08df4e20788c
+X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 13:55:47.9341
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR19MB7954
 
---cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+This series adds the interrupt-driven application processor CAN0 on
+SpacemiT K1. The binding describes its clocks and reset. The driver
+initializes the ECC RAM with 32-bit writes and uses FlexCAN's existing
+CAN FD mailbox and interrupt paths. The SoC DTS change is separate.
 
-Hi Gyeyoung and Baihui,
+An earlier version of the CAN0 path on Orange Pi RV2 received
+4,617,536 of 4,617,536 frames from a ZLG USBCANFD-200U during a
+900-second run at 1 Mbit/s arbitration and 5 Mbit/s data rate with
+64-byte BRS frames. This measurement predates the present can-next
+rebase and the change making reset acquisition mandatory for K1.
 
-On Sun Nov 29, 2026 at 6:27 AM GMT, Gyeyoung Baek wrote:
-> Hi Baihui,
->
-> On Fri, Nov 27, 2026 at 12:41 PM Baihui Liang
-> <liangbaihui@linux.spacemit.com> wrote:
->>
->> pvr_power_device_idle() rejects runtime suspend while the firmware
->> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
->> idle notification after rejection, so no further pm_runtime_put()
->> arrives on an idle GPU and the device stays powered indefinitely.
->>
->> Move the idle check into pvr_power_device_suspend() and return -EBUSY
->> after pm_runtime_mark_last_busy() so the PM core reschedules the
->> autosuspend timer and retries until the firmware is idle.
->>
->> Factor the power-off sequence into a helper and call it from the
->> removal path with runtime PM disabled, bypassing the idle check.
->> Power off before destroying the job and free-list ID arrays, since
->> the IRQ handler can still process firmware commands during shutdown
->> and look up free-list IDs.
->>
->
-> This looks like the right fix to me. However, testing it on J722S
-> exposed a separate, pre-existing issue:
-> - The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
->   until it has processed a command.
-> - Without this patch the GPU just stays active after probe; with it,
->   runtime suspend is retried indefinitely.
->
-> I've sent a fix for that separately [1]. I think that one should be
-> applied before this patch. With both, it works fine on J722S.
+Codex assisted with the changes, commit messages and local validation.
+Gemini Carbon High reviewed an earlier implementation.
 
-Thanks for testing on J722S. I don't think this patch depends on [1],
-though. The post-boot idle report is a separate, pre-existing issue.
-So I'd leave the order to the maintainers, and Baihui doesn't need
-to mention the dependency.
+Liu Changjie (3):
+  dt-bindings: can: flexcan: document the SpacemiT K1 controller
+  can: flexcan: support 32-bit writes when initializing ECC RAM
+  can: flexcan: add support for SpacemiT K1 CAN0
 
->
-> Two minor things:
-> - The Fixes tag seems to be missing (as sashiko suggested)
+ .../bindings/net/can/fsl,flexcan.yaml         | 21 ++++++++++-
+ drivers/net/can/flexcan/flexcan-core.c        | 36 +++++++++++++++++--
+ drivers/net/can/flexcan/flexcan.h             |  3 ++
+ 3 files changed, 57 insertions(+), 3 deletions(-)
 
-Agreed.
 
-> - The reproduction steps from v1 (repeated vulkaninfo on K3) are no
->   longer in the commit message. It would be good to add them back, so
->   it's clear when the issue occurs.
-
-Yes, below the --- line.
-
-With these addressed:
-
-Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-
-> [1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v1-=
-1-f56572cc8f4c@gmail.com/
-
---=20
-Troy Mitchell
-
---cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCawwrUSEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+DOQEAlu4B7Imqs7Iy
-jPCjabDoHPwD+wUb1tOXO341Y5FkufwBANZmmLcfgeI7dwmBpBon9BaB3EFbtgfk
-79CTleJ6KpEH
-=KUNn
------END PGP SIGNATURE-----
-
---cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf--
+base-commit: 573af801552999954caa8347e4490b04cf4763f0
