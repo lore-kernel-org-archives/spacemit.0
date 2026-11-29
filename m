@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795933661;
-	b=yF/51af7LL2rqtlNPwIZGsO+H/Z+SuuxvNctWLr+UM9hPPTLFs01CqhSsEnPqn2qUSRK
-	 bWF50gb9AUgbRGUVYIx4q3euL49WzFZiU3S+t7yVa4lqchoYUvMOG05TJ9D5gQxRUZzGx
-	 us6klLf5n0QKiLqyxkI3m/hWyI1T7G2PPQz2zLuJSXUKtKG+yu382KFXgjFz0OLM0mAES
-	 SP2YvHENYrZECieYcNQcyN1BFWD7C6IBcLJ0Zlb5Eo2XZVgDFoliw06uL7woz0UdYypGR
-	 VhyD0FVWTx/fF863hdLlzC2HoNxqquf/PmOcMxKJeTclx9366/YF0PogZgJ9Qj+YwjQ==
+	t=1795955553;
+	b=DKNFe7jZkyEs6tpUFGX2VE+gpRw+o87bnD9xiUYJkTi16FWvIYn9HHVC2egDY/HOPHzd
+	 1osir+LBYXyaEiEIRZ5dCnTuVfqgHHZYGGmDTVk/UYq8emLccYsLW8y1QPVR8GEh5eHrP
+	 GxI+8X59+Qq82kHomqI4sJ871PllpdmJYoEOboER/B1Vhl8q6chYKKcsF180h4DADSZcw
+	 6xmiAm/Bc7HK1fuhSslIsH2tfdau+f6ANedfhU8i+gUAy+3LMzvMXfGMw0Yt9vXgwSlI+
+	 /ugVGT0cW5MY8hJ7hHIvc/4xHTE21e94XN0dFFyO62lW5C9DIyCSTX8PaNTcii6UPyw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795933661;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
-	b=v8F94L+drnsdhXXgV5qyTH5Uvc+UbgTbyYktn9RLPXtm85ezACQTuse3zfqcuJj07x6O
-	 Psjg8BKzyZR7gvJmoOl+Y4r3jCVqmBSXR6aDEtLZtQMHo2MCp8amOfu9+JgaSTGYcqNfZ
-	 szb52DFZEaK9QMQuz3KbTRPfzihWDqhcO4OxleIynjfQq4CA36dLtFwWd4HunqFg4Ne69
-	 rkF+Vnl+DOz82G1/TwX7Y0KxoFL+en1VLW5XKBKTBbgGoonb6+/4UwXsCKT90gJKpDmbM
-	 BdBcxnc4mVB8ov+Gagpetu9NcFGJstln7wh+EyK3JBgd4aS/qiJy9vUk/2kPH3rghVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955553;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lrN8DqqvBRd6Owp6OOejlxUQjUQ4cevcWjv/zSRs8AA=;
+	b=sV6lXhq/Hm6WgxkXU9G2U3eXsq99/mmZvoCQZFjcFHc5TUnqgjWi/49yfUDDInpYaFrR
+	 tlA829VzJNVzv+scUtzjjJ8ob97LgsBBGa4fRmU4LoWdR5K2Wk8ORAzirSjhdloRG9Mpx
+	 uCtq6+D92CcjjUDvgM1VYFXS8O82sqZs5pqrzSeOBNzago/yCEKpmlAaRaekmTOoEhT5x
+	 NJbVegLy9Pz4NLlL74TSpj5YlH9Hp0R2GK1vgadTmIQnioNA6jrEO2gsrWUOzZwYbLuzp
+	 AFZzbD9z/t9IWj7WrHlnSSvbjJieAtOHXUhAVcR9R/2c3fDBWS2Bk9rjzinpd87vCcw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6H0UoVf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLii5zJq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449F2606A31C;
+	Sun, 29 Nov 2026 12:32:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLii5zJq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795955552;
+	b=QPBRnqllIgdix0sLm0xtcd8P+182ZFsO/j/b3cBz1cWSsKjQLvk7RYbY3295TAfjv3eT
+	 R8AWvLw9RfTb8bQh40reIhu9iPl05XfRsRKSMjZzf0+DB79RnPG0oiH+ANOj796zVXmgE
+	 dEPzZLtvV64ka/lRELs/Pnt40I+Uoh6YNftwCf5cbMCsoemq8T0tXOa5UZhxncpmXBQ85
+	 gpnMag7ZEMYidz4DQXHGFVK0NttF8aUR1yiVf5JXD1K8fhb2G8DcXXhI8C/xW6g6uP/6Q
+	 yEl2l8E5PRdgmPvDrLTjySNFhZ3c8EicXeWGJLyKql84BlzIa38JI7JMytfJ4e4ukeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795955552;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lrN8DqqvBRd6Owp6OOejlxUQjUQ4cevcWjv/zSRs8AA=;
+	b=TY9QQEUV0eEoKAY42c97rLx5Oepn96S6MBXuzRd4Y9YhWA8dGhBmB9fjfA4JepbIRIrd
+	 Q9LJAInf2bgPP8yiM98a8f1GiULdJ6rPtlTCcRdzQ4meiLX21pvPiaBgSi4L3uJTkdDNZ
+	 kNGo0y4V0aCYUAh+xX4vX9vnugjTF2BIwSedih0dFsPcD+ZOlgXayIO4rd+Di14mIaAfv
+	 MCFz5LnZQqMBa6zicpH/e/XX5rNuqcNaNKNwzbqfJTZbd0bwSc4nZ88P43bjukC5aFOIo
+	 uWdSLTMNn10NgDmaYiRwYmHrpyOG9HuWEOIF1aKbzZlhF6P/yztVydu2QoSCegeXbPA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111A6606A31C
-	for <spacemit@lists.linux.dev>; Sun, 29 Nov 2026 06:27:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 111A6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6H0UoVf
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4e2ec4b42so48206897b3.0
-        for <spacemit@lists.linux.dev>; Sat, 28 Nov 2026 22:27:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795933660; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mXp5FvDxP3lkUABUGW8oPBR+586WRE4kczGRknWJuZR8mnG2ItRjDoj80Dp6pPtMv8
-         aEuuuuVjba9p8lp/AA/xoIejQGx4TgMC3GaI4aabe1wUm2T26XWgHSrmqr4S4VdloPTA
-         W3os5Yk939r6j51R0eFPXf61kuSFNehEyrsrrzbolkDmXBh4gdA8MfkUSR3N+JBlsA8g
-         zkt1xFVGEhctCf7cMmZLwBx0WgixzPeaEUMZjrMg+QqF3pcx3zQ4ctItQYxoH/yM0jAY
-         L2HPtmysaosukxmrOzAMeQuqIMeBd7zDCmTu5aZb6RU+jwWGPebqt7w968Iw+/zoo6O+
-         A0dg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
-        fh=fFlCdXo9ttCr+jAkjadyJ3Ibso6ax4Eggj/Efz6QkgY=;
-        b=WmQoT0i5ci2kuwvKvY2QKcpT5F8LLHgWSOLP+yFKuuuhJ1ga72b8gGld1Dx4Uq+JOD
-         nQyQ5j+eI1KmVHmRBHV7meRzKDz3JjMGnFSJO1NH8kw/jrxp9bJdt2aWrb/ShUuVX1HV
-         pDREc1uOkmxqtd7O8Ib5B4DPlpwn96cwQWPhwQNUZ+8j5d34o+6bXA8aBgTBprwTb5WF
-         hz47TF4M0muNFIGuXS8B40Vdto79QtaO/l8JF6P2K3l7p7eFVzmlTCIlcZXox68Ct0ct
-         CPxVUPU6GQt4hBQUIgRwps9HTMG40mobKUuaR6BdjMPMOKBgaCVNk/+c0cv0AWjIuQ2N
-         Cf9g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795933660; x=1796538460; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
-        b=F6H0UoVfAZGmwjX3ZB6VvxzWT77xG1Twn7bFxkNt57vojAB3nN46isIm9WlBvrpZY7
-         wjCJaZ3AJBidEiQhhK6VSnohMv1In8SneTsXx3+KjkrvEhQAzVDHqLev9ytGaE3ltUck
-         9RbgsUAJKfQltAGCBcPP915yQcn2SCTLltDM2buTzeRc/Z59C6cxS5LKIfRXyVEqJb7w
-         B5xIg+QjGepyxSE4L9gv321Zp/KLMPUuKwLjVQQ1I+TBBb/nLckX786NM6vqJPxL7yFy
-         mww5QN+TcfDMP3vnwiZFx78mMDcMfknbGT8WzFgdl/SnQ6Z06Ar6hxwO8ZZq3qPwImCx
-         F3ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795933660; x=1796538460;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
-        b=mBBE1a/WZng5g0bGFnwtTwelj8rRjDNNK0sjE4ir0Yvq+dSolsfM7L1NjwH+rQk4T5
-         XynNKlxa+jBK50r8QgX1+0ritsxk44q+pAOWPiCxJqY78pb+jCyXT1p7KOCia9+MGBHE
-         KqmAA2klyg0aMjundeCydIBvDEEMxqMbT96Uz3OvfBgxNaXYGh9xTYykL5c2XO9drYVY
-         eTA5Ng/eucE/na84FdOIBaRgeaok0nVnodOH+uRJzB4P1r7ztSqtN1GRsOXolWYLkUWJ
-         WS024mOcLnTIhBInmZutDhNeUtuORI4zLyvs6gyNdAsLU4jvgfu84a3FavRTf19D0iOe
-         R7ZA==
-X-Forwarded-Encrypted: i=1; AL+hErFkQUnLY9F6+LLoOrLNH84oX5ZXacPrlsXAM8VWQVj0bEx4Ro9EfmMO1XBQd9ufIWWI9SH6mBaYvg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8nBEw1Rp+o5RXfuHg6D2yD9hXO7xcXBhGDqzpCcl0qvbgjN+sU
-	HvCknJt17Uo7oCUkJj689ve2jgu1ydhNcppxG1r73s4zF4zedIkAn+SIJeZxkyoHALsbbMbALKp
-	N+wEK6xjw2cSlH9/nA3V+Xs3EqLg9Cxo=
-X-Gm-Gg: AZFdTZcXnb+ixpZV5qrI8wikp03yzBevaXwTQNiWOMQzFuuEug9Fwy/CoVggUQq0ifG
-	Fcxhs08VMdGSd54hhV0Ufh7mhE/GQ0FXK+DXjfiqzrA9uaIfKqdmkRyFu7x5o7eSsX9O+aFKKhI
-	4tDYU44dQD0yGI8p3i7if1FD+6w9ImlsB5LoIK1Jc+UMCNCDJMk77HHgg9a5RPj2kIXNYs/T83Q
-	t6BTqfBSAughozNxG231tWmXGuNgpYMccVpApy1fj/zrXu8l6jb5FG6rdsL8iMCfdvZ5yHIoo9s
-	cIOMwN92fFIKFmvvprgYon4Ns8/wnmBvy3fxn3V8Ksbu0pxXmk3l4jgz3LyQ6akBRPzPbROM1Ll
-	oGpWSppBlnkj7mhnlqxKg0ri1RDQsCXOJPsl3Gps=
-X-Received: by 2002:a05:690c:4a05:b0:8b4:f721:fd62 with SMTP id
- 00721157ae682-8b5204e1c88mr115387017b3.48.1795933660072; Sat, 28 Nov 2026
- 22:27:40 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id EBA5E1F00896;
+	Sun, 29 Nov 2026 12:32:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795955552;
+	bh=lrN8DqqvBRd6Owp6OOejlxUQjUQ4cevcWjv/zSRs8AA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NLii5zJq9Hcfa+RWAA3pVR52sfpO0ELn6Rnm4f8XhM7HNzmZk2/4d0Nw35C7azzE0
+	 GqvGkc+nvs0xpcPVgke+eEA01gr5fdYnUy4qdgOmqWHB6PqmM3/6JWtcN7Xy8pZcPq
+	 0aGWbZY3q2Z27dfjeKkbRKwMJcEy3YK6Qzof12GUugJW//UAiHOwkOcGfIGzq5vph2
+	 NlNBkqVe2beW/QyDisbMdcuTNqa2Rp63QkUFrk8bn1BQ/yiQNaOOi/QW58MSsrt2Vn
+	 IqVtC9axiZj3uoOkJpIiFkwBm2Y80BUNN1gBl0a72AXXhJItOUDOw4Crx4mwla35qN
+	 T/K0SkB+sBSqw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 74F074E484;
+	Sun, 29 Nov 2026 12:32:29 +0000 (UTC)
+From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 20:32:13 +0800
+Subject: [PATCH v4 01/16] dt-bindings: display: spacemit: add K3 Saturn DPU
+ controller
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -104,72 +83,208 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com>
-In-Reply-To: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 29 Nov 2026 15:27:28 +0900
-X-Gm-Features: Aa3M54qeOX5tuclyubOk4Uakof7n-2ChFNHqE7JpAi5PWMMuEi9B0U-s06-96NY
-Message-ID: <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
-Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
- runtime suspend
-To: Baihui Liang <liangbaihui@linux.spacemit.com>
-Cc: Alessio Belle <alessio.belle@imgtec.com>, 
-	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Yixun Lan <dlan@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, imagination@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-k3-display-v4-1-ce6cf7988202@gmail.com>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Yao Zi <me@ziyao.cc>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Sarah Emery <sarah.emery@canonical.com>, 
+ Ze Huang <ze.huang@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>
+Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>, 
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org, 
+ devicetree@vger.kernel.org, spacemit@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
+ linux-clk@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=4722;
+ i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
+ bh=iDyzP7Xp1bIUBkwTuRQD9LguE28BhxSjb+6D8ApgCKM=;
+ b=1M0qSwrc0P6Vd8JhUN+hWrddBjT5hCrevZ7oS/PwkyVmKOamVoFrI1dO1Zu5Tc7oOsFC9kRxK
+ 6z3ZaBaOEB3A5XgdO6gmYBwvjAty3dJBOoiKUtULRADWX9jN7Qnqv54
+X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
+ pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
+X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
+ auth_id=895
+X-Original-From: Cody Kang <codykang.hk@gmail.com>
+Reply-To: codykang.hk@gmail.com
 
-Hi Baihui,
+From: Cody Kang <codykang@vsit.ai>
 
-On Fri, Nov 27, 2026 at 12:41=E2=80=AFPM Baihui Liang
-<liangbaihui@linux.spacemit.com> wrote:
->
-> pvr_power_device_idle() rejects runtime suspend while the firmware
-> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
-> idle notification after rejection, so no further pm_runtime_put()
-> arrives on an idle GPU and the device stays powered indefinitely.
->
-> Move the idle check into pvr_power_device_suspend() and return -EBUSY
-> after pm_runtime_mark_last_busy() so the PM core reschedules the
-> autosuspend timer and retries until the firmware is idle.
->
-> Factor the power-off sequence into a helper and call it from the
-> removal path with runtime PM disabled, bypassing the idle check.
-> Power off before destroying the job and free-list ID arrays, since
-> the IRQ handler can still process firmware commands during shutdown
-> and look up free-list IDs.
->
+Document the Saturn display processing unit found on the SpacemiT K3 SoC.
+The K3 instantiates two of them, one per display path. They share a
+compatible: an instance differs only in which register window, interrupt,
+clock and reset lines it takes.
 
-This looks like the right fix to me. However, testing it on J722S
-exposed a separate, pre-existing issue:
-- The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
-  until it has processed a command.
-- Without this patch the GPU just stays active after probe; with it,
-  runtime suspend is retried indefinitely.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Cody Kang <codykang@vsit.ai>
 
-I've sent a fix for that separately [1]. I think that one should be
-applied before this patch. With both, it works fine on J722S.
+---
+v4:
+- no change
+v3:
+- no change
+v2:
+- add Reviewed-by: Rob Herring (Arm)
+---
+ .../display/spacemit/spacemit,k3-saturn-dpu.yaml   | 132 +++++++++++++++++++++
+ 1 file changed, 132 insertions(+)
 
-Two minor things:
-- The Fixes tag seems to be missing (as sashiko suggested)
-- The reproduction steps from v1 (repeated vulkaninfo on K3) are no
-  longer in the commit message. It would be good to add them back, so
-  it's clear when the issue occurs.
+diff --git a/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml b/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml
+new file mode 100644
+index 0000000000000..97ea9da4b68e4
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml
+@@ -0,0 +1,132 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/spacemit/spacemit,k3-saturn-dpu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SpacemiT K3 Saturn Display Processing Unit
++
++maintainers:
++  - Cody Kang <codykang.hk@gmail.com>
++
++description:
++  The Saturn DPU is the display processing unit of the SpacemiT K3 SoC. It
++  composes the display planes and drives the timing for one display path. Its
++  output goes to a DisplayPort or embedded DisplayPort controller. The K3 has
++  two instances.
++
++properties:
++  compatible:
++    const: spacemit,k3-saturn-dpu
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: Online (live display) compose path.
++      - description: Offline (writeback) compose path.
++
++  interrupt-names:
++    items:
++      - const: online
++      - const: offline
++
++  clocks:
++    items:
++      - description: Pixel clock.
++      - description: Memory clock for the compose pipeline.
++      - description: AXI bus clock.
++      - description: DSI escape clock.
++      - description: DSC clock.
++
++  clock-names:
++    items:
++      - const: pxclk
++      - const: mclk
++      - const: aclk
++      - const: escclk
++      - const: dscclk
++
++  resets:
++    items:
++      - description: Memory clock domain.
++      - description: LCD domain, shared with the downstream controller.
++      - description: DSI escape clock domain.
++      - description: AXI clock domain.
++      - description: DSC domain.
++
++  reset-names:
++    items:
++      - const: mclk
++      - const: lcd
++      - const: esc
++      - const: aclk
++      - const: dsc
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Video output to the DisplayPort or eDP controller.
++
++    required:
++      - port@0
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - clocks
++  - clock-names
++  - resets
++  - reset-names
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/spacemit,k3-clocks.h>
++    #include <dt-bindings/reset/spacemit,k3-resets.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        dpu@c0340000 {
++            compatible = "spacemit,k3-saturn-dpu";
++            reg = <0x0 0xc0340000 0x0 0x54000>;
++            interrupts = <90 IRQ_TYPE_LEVEL_HIGH>,
++                         <89 IRQ_TYPE_LEVEL_HIGH>;
++            interrupt-names = "online", "offline";
++            clocks = <&syscon_apmu CLK_APMU_LCD_PXCLK>,
++                     <&syscon_apmu CLK_APMU_LCD_MCLK>,
++                     <&syscon_apmu CLK_APMU_DPU_ACLK>,
++                     <&syscon_apmu CLK_APMU_DSI_ESC>,
++                     <&syscon_apmu CLK_APMU_LCD_DSC>;
++            clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
++            resets = <&syscon_apmu RESET_APMU_LCD_MCLK>,
++                     <&syscon_apmu RESET_APMU_LCD>,
++                     <&syscon_apmu RESET_APMU_DSI_ESC>,
++                     <&syscon_apmu RESET_APMU_DPU_ACLK>,
++                     <&syscon_apmu RESET_APMU_LCD_DSCCLK>;
++            reset-names = "mclk", "lcd", "esc", "aclk", "dsc";
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++                    endpoint {
++                        remote-endpoint = <&edp0_in>;
++                    };
++                };
++            };
++        };
++    };
 
-With these addressed:
+-- 
+2.43.0
 
-Tested-by: Gyeyoung Baek <gye976@gmail.com> # J722S
-Reviewed-by: Gyeyoung Baek <gye976@gmail.com>
 
-[1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v1-1-=
-f56572cc8f4c@gmail.com/
-
---=20
-Thanks,
-Gyeyoung
