@@ -1,108 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963431;
-	b=s7YZFrx/eBDb37EwhM1s+gj5DCSncrJVQGzP1H03jUwR9V3bloeVhDUjdv9bgsgOYe2Q
-	 Dld6EvGY4p2L4OaD+rQ1NZjOlwfff356FW6cSNcfOb1MVjCLNVhycCwCes/fKLEA9zN4V
-	 LkhoqmJ2CkxpUoJxgeBbOoctWuWWNfqg9d33QFyKeRonmbfdQaZCh0LpssKeVc/Zvy7AR
-	 E7tOqouSRrHDNVm5eon5I9S6MdedtAcEkPq+gBS3gDr3EOZb7RZsAtsKNAI28E8Ywcv3s
-	 xNeUAEXHbZZrc6D5ibwooMXyBqNIBQ/+MsOMR6GYJY3388iZ/Cv+ehmQ0unDM3jM8vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DKNZ4FA9n71vxl5dAyKGKEPfS7UIBORd5VhRkz+ic4o=;
-	b=3DwlvhZ3Xp45hXQQ88v1Cl0FBZBGwdR8YI4+mi/kx+I/nvH1Fcj7Q4ZpC3VgUvAghF3K
-	 uSiOQDGhB6lc3lUMXzlER1gXBFq50Lt3f/WkHR4EwsMtIbkLbXjxbS+pTyAuu0EPEi056
-	 r+C6gThVFuZ1EOkmzMVk6mtLRr6fNClGZRC3ZsSEygKWXJdkpSqCBnPHOTWwgbqNJtuwA
-	 PqnKlIvQJAv80qmVWPeFWX9HMrGsHmbzUZ5aszqxVmxalAeqPGeu0IUFj2tw6OebJNzBW
-	 itTDXOFmykSUCq2hoCGEfZNAZV1MPCzI7coIfzuJmUtErB6RO+ftpAecwxIrc4F1EVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3wHSJ9Y;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795966510;
+	b=GschLKCYb9LBf952jsy5ISogd3Efda7ddlxKBVx0MBW7fQ3CUD9J7vu4O71cvA+vgeEE
+	 DskrfFssh71sIgrUx0tiXLFxLjvpjRwSLldiCYqp/AYIZ08adJII1hAbUeW1lZg8NR5hj
+	 Olp8JVT/tUeFjKlpMXUOz/PMlf51zDJCRlRV+rTGjacA3L/9sDklVXm2XH5pzH00GLuDs
+	 phYuwA86D63Sv+eLkW2oTC/iE7VKbfzlZOL6sf8rGsYkCCkURL7vRPwgxVSmNG3LjdCE/
+	 Tk7rcSlb1H6xlSr2B7m4Auu6s2LLe/VXiFpwj4f8DBjbStCeWDIuPd/NJgbDeaz+UXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795966510;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=+uWlTyQFFMK1Ks7OVgLtUROVMVQZzT86KG0Gyqv4IW4=;
+	b=d4RwXlp1vyObLXtptz5AegHGl/bKhO+7JuBtRi5aQNF5vXArEPrKi1D9jat/q1PxFOrJ
+	 c2c5LAuGQfLJGJ9XeNF+6BJxjEJh97IcT0htj84uBeKip2CPv3/uvs5oUsEQHCDuvVoHl
+	 GO+/B0DyWYW797Q2B3L71C9C+DgAqBnv7XEOg4abSNoADXwfF5nUbhGEM5A2/VWy0s7Ql
+	 aaQaLs+VN7+iDkBxg1b+6S0Hs2jubQCcZvheNnQ6n9NzbswvkjwxcLjFYGLXYU95yypfm
+	 OJ5nvrrYJY+ZL+wTlpln9xxJdOIrrz+hIBIvhVTzjhPWwt73SIUJdqZrGtpKXZlh05A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TR3P1+a5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5CA606A327
-	for <spacemit@lists.linux.dev>; Sun, 29 Nov 2026 14:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B5CA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889DA606A325
+	for <spacemit@lists.linux.dev>; Sun, 29 Nov 2026 15:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 889DA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3wHSJ9Y
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3866a784546so13573984eec.0
-        for <spacemit@lists.linux.dev>; Sun, 29 Nov 2026 06:43:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795963431; x=1796568231; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DKNZ4FA9n71vxl5dAyKGKEPfS7UIBORd5VhRkz+ic4o=;
-        b=b3wHSJ9YhpV6GuefvfkJbEAV2fzfaL1kIsTKlGj0xqdEM6RW4iNDUSd3rHNRRtfhy8
-         zhCUT8A1za6/6E0/LVGhft5+yUJD0n17Ntlqfa/4i/CAD7X5VXKsQcHDRldJ7X3rCbUv
-         diALEm2vUI/cT83/PBDma6vfcl/5V336u1Pw9D0frv21EKlNUkp+eh9OFcZErlkUFDtT
-         NiNXIQOGLdMDFThmf5TEgdHgs+jJLflEwQaoxh30DK5WHR9PcJuuxVuEkPPmHv8TH2Ki
-         MWKQT7YbSq1wHUPRVRMDjOsSrGIBM3512PvhHKYG3DiuHQBcFfePajiAeMFCJj/h3uIr
-         YOhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963431; x=1796568231;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DKNZ4FA9n71vxl5dAyKGKEPfS7UIBORd5VhRkz+ic4o=;
-        b=xqyEzKJ+Dqr/Lq84QHPPbTSk8aR3lZcOF+iKEEFOCudOnl04L0vZbLzVlwpj5bj2sw
-         h6OTUHXzggcdF6qwra4WYHH8eWVcivqAZkp9Bz4DXUe5fxYF9Ek7h1s+WanJiwblBFCx
-         iGnquyrCRFqEBwBFO5dIwacfj03+GB7PcnNVEH3nCfv0olLRQ1jSynp+zVtKt2neRQbM
-         OF5f+WfI1EEgbXiVyZoWpCBOCUH5jIVrU6u+iWhF55gwhS4MNgAkXsWy3lv4RKMDKx4S
-         JYw1nGrV3aOWhXAUNZZjyw57W/9+PuYtEvORHjfzoGgUMuqOLwV10TzwlZW/NKBS9vNk
-         sThw==
-X-Forwarded-Encrypted: i=1; AL+hErEtwtPC2UW8glloGOIoPCeDHIb2aQFd+N6q8LSPyxy8gwT6SttcfA8SEmhvuaqW/AMTU9adGHVATA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+ggyW58JLTFUq8m2hxUX7d9GapzQGaCnMmssqi9b4C2CmpWFz9
-	iAFc4iX+ojHdvLEpgz5Ls1rA9pbc4YXt3aV26dj5+zE/L8gtPZUlc4zi
-X-Gm-Gg: AZFdTZd6jjyc+2wytbmJfqwh62iD2aYzZL06qvJxPbApyGuiHzRPsp0NCdYfqOHtUxZ
-	xhhSjFCf7KKPYbP/X7pNuqBX+wCqtm9k/1wbMO4sTw8IX//kwJ77Bh67D9Xfj1eEuYvL4ufTpAw
-	+x3TwYl/MtXdZ3MIbTwKW9MM1LM2Ea4MXjOYn2D+4R83AzSkCFX7FnQPdAA4F1eEgavBmOtOgCD
-	iuoRn1LJsSwxRsBd0UYWqKSKLJ9N4fpyASNB+4uiL69LASuZEWsc/DuZrrsOgQU8do7KR2GkQHS
-	bYsuqt93NNkCe9pShTrIe/bdf5WToA2E+dv7hfs6rcOr8bSz2tkQIMyZRqtiSMONhOn/D1TSfxZ
-	SY5ZsBdJmionplhxr/Ic6nQQD3dGD255IT1gVKL3gzB4cVajANwhDwueRwAJOJop/uE6Y4a/X6k
-	TkgggDsQXuCucOLUhoTo43VVWm1o7OuD9wHEst9smRjcp8O79JIQKGAJPcjJkP8oghBh4iSGBR8
-	EWFUrkWFJ1GlZQQvFEA9sFI3fVEUsyyanj8LA2OgPaPOBc9cSepIzvqYqoQoknxaeLYi9EB9esn
-	XUf6UFPgc1TeRSiSMh5jQ37hvx0xwo0=
-X-Received: by 2002:a05:7301:6e9a:b0:37b:e01b:9f15 with SMTP id 5a478bee46e88-3857025f802mr31099912eec.24.1795963430559;
-        Sun, 29 Nov 2026 06:43:50 -0800 (PST)
-Received: from duge-G3-3500.lan ([138.199.21.246])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm17465018eec.27.2026.11.29.06.43.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:43:50 -0800 (PST)
-From: Jiayu Du <duge1256@gmail.com>
-To: srini@kernel.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	dlan@kernel.org,
-	troy.mitchell@linux.spacemit.com,
-	me@ziyao.cc,
-	aurelien@aurel32.net,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	p.zabel@pengutronix.de,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Jiayu Du <duge1256@gmail.com>
-Subject: [PATCH v4 3/3] riscv: dts: spacemit: Add K3 eFuse and temperature trim cells
-Date: Sun, 29 Nov 2026 22:42:50 +0800
-Message-ID: <20261129144250.3212056-4-duge1256@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129144250.3212056-1-duge1256@gmail.com>
-References: <20261129144250.3212056-1-duge1256@gmail.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TR3P1+a5
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 50308201010;
+	Sun, 29 Nov 2026 16:35:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1795966500;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+uWlTyQFFMK1Ks7OVgLtUROVMVQZzT86KG0Gyqv4IW4=;
+	b=TR3P1+a5h/8c83OYi4Uudsxu1ndDBbKTw+A4/VAmks46DE5vTAhys+uSDUCpyUJ1Jrannj
+	RH2qUJNjWE0Xwz7FF4RMQWr5ZfRhxXjI8XDP1HhEu8I2yz6VdCKrCKd95lZkVVq6kznrED
+	2jUDlGcaEwMa6MTOklNjvtcLBgQ0ExZItUJllSn+0hsM+kSCzAA5hfYNkWqsSHCK2dDae3
+	AsOq+Ama1TuDU5xHTQjiFKUao29OLSD6UQOgaL1m40gpa5eOMu6jes6fL6WXSO4f3Ptqbu
+	c3BVc7HnUj78ZoznnFXgdMnaw/DxFFet1ogvd2Y6sNtFzPCLcZVy/h3eOZ9Njg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1795966500;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+uWlTyQFFMK1Ks7OVgLtUROVMVQZzT86KG0Gyqv4IW4=;
+	b=LnDDfreBPvx7nISRtlwRjgP+dsUW2bv5cbOtj+z4qgMJsu9Fl2iPiGzAZQY1Gufzpph7rn
+	ks8FogsmXuSJs+agHUYJ3WMIN65gZa1EFMnjiGoF3EyemBxFJCbb23H6FSuKDxdXpHlJ/A
+	nBD79qQvjPyCi7cObmjOcKf4xojfAAmNLl305nVDdzN2dnh3ErKQavzl2Fo4NNYl3vmw/z
+	xK5irQFVvdGD6G6rp5b38ZDsa37sBsh2SmRbAovIVZHNwbOR85o+38Xl0MLso94lgZD6Fd
+	QFaZjA6m9FBsLIc1Yh3wjFIdTr+EiOxjzfD4tATuLJUJkSylp71S/jqseCATig==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795966500; a=rsa-sha256;
+	cv=none;
+	b=SbB0RB59IE/Nh6X4l4C0cFI1z1sMYbVML1XHsf5rwA52Ng3sQge/+iKuboZluaf07QsCaE
+	Er2ljOc2nV0lqi0YtoZ3J/qEJJZ0tvnwzQQOgYrPEsVF1MwxtLy51RMyZFQBwWa9UagOwL
+	wr0ID8RWh5Sl2/YFN1WIh/WCSyiy1ES9e9ajT1wuB9aDqOSIFsBtI+dEZsv0zqymqfF1Xb
+	nqhYVV7HFT+IrpDLIHQKRR39bBPH1jbY9W64noIL1S30/175uXhiUc+g1hUdh4KNnabKzj
+	UXgg0IyDqT6BbL3lnvZjX9OnaNHbe+/eHLWGJ57tADVmk44mAnF6m9si4m0+vg==
+Date: Sun, 29 Nov 2026 16:35:00 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>
+Subject: Re: [PATCH can-next v1 2/3] can: flexcan: support 32-bit writes when
+ initializing ECC RAM
+Message-ID: <20261129-unique-pumpkin-numbat-f19971-mkl@pengutronix.de>
+References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+ <CH5PR19MB9971564087135CA94233D2ECDBAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -112,52 +90,106 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="duten55tugwfb5e6"
+Content-Disposition: inline
+In-Reply-To: <CH5PR19MB9971564087135CA94233D2ECDBAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 
-Add the K3 eFuse controller and NVMEM cells for the temperature
-calibration data in bank 0 and bank 7.
 
-Signed-off-by: Jiayu Du <duge1256@gmail.com>
-Reviewed-by: Aurelien Jarno <aurelien@aurel32.net>
-Tested-by: Aurelien Jarno <aurelien@aurel32.net>
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+--duten55tugwfb5e6
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v1 2/3] can: flexcan: support 32-bit writes when
+ initializing ECC RAM
+MIME-Version: 1.0
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8c..af1a758788ff 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -1439,6 +1439,29 @@ saplic: interrupt-controller@e0804000 {
- 
- 		/* sec_i2c3: 0xf0614000, not available from Linux */
- 
-+		efuse: efuse@f0702800 {
-+			compatible = "spacemit,k3-efuse";
-+			reg = <0x0 0xf0702800 0x0 0x400>;
-+			clocks = <&syscon_apmu CLK_APMU_AES_WTM>;
-+			resets = <&syscon_apmu RESET_APMU_AES_WTM>;
-+
-+			nvmem-layout {
-+				compatible = "fixed-layout";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				soc_rtemp_trim1: temperature-trim@1c {
-+					reg = <0x1c 0x1>;
-+					bits = <0 8>;
-+				};
-+
-+				soc_rtemp_trim: temperature-trim@ea {
-+					reg = <0xea 0x2>;
-+					bits = <4 8>;
-+				};
-+			};
-+		};
-+
- 		mimsic: interrupt-controller@f1000000 {
- 			compatible = "spacemit,k3-imsics", "riscv,imsics";
- 			reg = <0x0 0xf1000000 0x0 0x10000>;
--- 
-2.43.0
+On 29.11.2026 21:20:28, Liu Changjie wrote:
+> On RV64, memset_io() uses 64-bit stores for aligned I/O ranges. The vendor
+> driver for the SpacemiT X1 initializes FlexCAN ECC RAM with 32-bit writes,
+> including the second RAM window when CAN FD is enabled.
+>
+> Select the access width per device so FlexCAN can use its 32-bit register
+> accessor on this hardware and retain memset_io() elsewhere.
 
+As the flexcan IP core is 32 bit, it's probably a good idea to use 32
+bit register access unconditionally.
+
+> Link: https://github.com/orangepi-xunlong/linux-orangepi/blob/ae9e974d3e1=
+9f460b6397bfe8f0f1417a073ce05/drivers/net/can/flexcan/flexcan-core.c#L1382
+> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> ---
+>  drivers/net/can/flexcan/flexcan-core.c | 18 ++++++++++++++++--
+>  drivers/net/can/flexcan/flexcan.h      |  3 +++
+>  2 files changed, 19 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
+xcan/flexcan-core.c
+> index 86b40abe9..a05928d5e 100644
+> --- a/drivers/net/can/flexcan/flexcan-core.c
+> +++ b/drivers/net/can/flexcan/flexcan-core.c
+> @@ -292,6 +292,8 @@ struct flexcan_regs {
+>  };
+>
+>  static_assert(sizeof(struct flexcan_regs) =3D=3D  0x4 * 18 + 0xfb8);
+> +static_assert(IS_ALIGNED(sizeof_field(struct flexcan_regs, init), sizeof=
+(u32)));
+> +static_assert(IS_ALIGNED(sizeof_field(struct flexcan_regs, init_fd), siz=
+eof(u32)));
+>
+>  static const struct flexcan_devtype_data fsl_mcf5441x_devtype_data =3D {
+>  	.quirks =3D FLEXCAN_QUIRK_BROKEN_PERR_STATE |
+> @@ -1354,6 +1356,18 @@ static void flexcan_set_bittiming(struct net_devic=
+e *dev)
+>  		return flexcan_set_bittiming_ctrl(dev);
+>  }
+>
+> +static void flexcan_clear_ram(const struct flexcan_priv *priv, void __io=
+mem *addr,
+> +			      size_t size)
+> +{
+> +	if (!(priv->devtype_data.quirks & FLEXCAN_QUIRK_ECC_WRITE32)) {
+> +		memset_io(addr, 0, size);
+> +		return;
+> +	}
+
+remove the memset_io unconditionally.
+
+> +
+> +	for (size_t offset =3D 0; offset < size; offset +=3D sizeof(u32))
+> +		priv->write(0, addr + offset);
+> +}
+> +
+>  static void flexcan_ram_init(struct net_device *dev)
+>  {
+>  	struct flexcan_priv *priv =3D netdev_priv(dev);
+> @@ -1372,10 +1386,10 @@ static void flexcan_ram_init(struct net_device *d=
+ev)
+>  	reg_ctrl2 |=3D FLEXCAN_CTRL2_WRMFRZ;
+>  	priv->write(reg_ctrl2, &regs->ctrl2);
+>
+> -	memset_io(&regs->init, 0, sizeof(regs->init));
+> +	flexcan_clear_ram(priv, &regs->init, sizeof(regs->init));
+
+rename this function into flexcan_memset()
+
+Marc
+
+--
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--duten55tugwfb5e6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCawxGIQAKCRDMOmT6rpmt
+0l6dAP9jnJ6wpMS6g74/s4bkkuRjGERUst0OnXOdNiipn7QG1AEA3U62oxcKdQJ9
+9CUI8Dm/yYBB7fayrThTFEx2hpJYhQ0=
+=7P/Y
+-----END PGP SIGNATURE-----
+
+--duten55tugwfb5e6--
