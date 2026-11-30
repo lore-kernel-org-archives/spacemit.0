@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027579;
-	b=SavI06acJlSSW1/GzZbwC5Z4TG/BptLm2cf44naowCMoo1HGt6yuQ5mzqowmC/ouaK80
-	 Lme8D4c9zmLh6PFWzLtOb9Z/RScu6j9fnkg/IeciKTreOa/Bh1abdkF/McSJez666pMoF
-	 buJhvh0zv8Abx6on817Uv1bfsVBN+B7KQ7MqW0psUyQGjTdD79IQFI6LzfH0Mz5dfA68L
-	 7f0JIn5+3tq1jRnndej7UFLbCM/Zm0Gpj8vUA3kc3GUPB7U/9gKDSk6+MN1bdGxF3Vdru
-	 7fiFZUW7Ge+FyEcfeIK5u8U9Dbp+JSTSmnh3Zz7OI7XsLFw07qaaafWMUKCGsVeOziA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027579;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
-	b=NC0uyOOWaG/cDkHEN66smzyyAdyFjsKPBbwj4kQ0vJJExhYjBcLzEjdxbpIOhdWOY8ps
-	 ZCq0pcVaQfq2F9waBOSoCSSP4JJzp6P28r5biUXJadFKykg+V6DvG2KIdzNDBszYRz207
-	 mwzE8gkcps7ZQw00kG1zRaqN3Mc4qphd2zg8BEzR4uFzeOknoe54i1lC6iWxafDzD8FkX
-	 JezxU20CR1nYTNXO+5W97iaYMwY4UId/5uYtKynHZ2YlDFfn49Ul+pjEN0GiD9i+p+bFH
-	 S4tHqYolzhnD1OwG1zSRaqtMDcgLqd8OKITRX5ywiMTWfzYTNiCi/QYBmY4elSA/q2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b="eA/D7s+6";
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796034303;
+	b=OVqO7PxT1bPQbvMdowdtSe/ALZwkYOBFDOwm7y9GfvrBq3gXgur18bwVybxoI2OEWXiC
+	 crQ4HKWM/rFQwcRoRzWejCU8tVDh/Xj+HhyTSjjra4mx+gZRgTfaN0Pdk9z7a+DC7yZGz
+	 JdPOqruiClNVVrx7vZoI+H+o2zff/m7kMbQ0E/TYF1NvM5niN2inG4cL8WpU/RZnAeVL3
+	 8eZVg8yIjunEkEH8iVHRuIHwqrnKth3INL0/ITdTG7yFsdkWYtLzwCatjQqdMH1WwveyS
+	 Ia2f8g6nrMb0H3aKyQNac/TNwBBbHyhAAAn4y+Z4UIluO/tbxdEkO5RLqDRX+fz0gxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034303;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=WqyY7qNK/7ukLuSv+WH8rCzMTPMlC9zQNDEBkJEQfBI=;
+	b=4tC4b2GiMhuG76OiHmb4QFhMYqom/Fj7gLzzfu7BD7t1glLDUWieKpGusvnQt+W80J7p
+	 TycPsGqTE/FweKMpAzhK42Dk9oUjSV8UVl/x6y8fgC1oeFebePXBd/s16SXNLhMrBMEjg
+	 AxdznOHBE6OBeh6Ts98cKXTH+Fzh8TUSeM/RyE0ck00t2CZgu7bxYufgsOD4kfE4Mxozw
+	 yJIy+6XX8YSzIUOH1qkGjbbaPhUgLxVWmWiyUjRo5zLA9+0AIJSBveW2Ug4pnkE1kGVon
+	 3OKI9NSljDlYUlNdqQB5PSc6WP0FnZ3Oe0GAppixUSmQ7tHV3PenqJ4hxLaVRZTq/6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdd9rUdf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E2A606A31C;
-	Mon, 30 Nov 2026 08:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25E2A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D3E606A320
+	for <spacemit@lists.linux.dev>; Mon, 30 Nov 2026 10:25:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D3E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=eA/D7s+6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796027539;
-	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=eA/D7s+60v7it4m9I2S6CXHwUP25aMQwso2LvQV+KvpeAVuG9PoljbgQbfnwydOTW
-	 hkpNVchz6auwvu82QsCMUuLEZGmnZZVxFoc02rd45PvV2f+Bx5HSUnNFbcBCZUNteZ
-	 TutWyUULoUiWMYqJLEhPf7oMESa61V7eNoQ5G7tE=
-X-QQ-mid: esmtpsz18t1796027533t21bb1fc5
-X-QQ-Originating-IP: xnjZiofelt77CHbWlUsZLH5cxetF7kItdqixiBJASwA=
-Received: from = ( [183.48.246.22])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 16:32:11 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 3211602318136116084
-EX-QQ-RecipientCnt: 19
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdd9rUdf
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55d6deecef6so105361011cf.2
+        for <spacemit@lists.linux.dev>; Mon, 30 Nov 2026 02:25:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796034302; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lv80SdLZTQ28eVrC1tXIAtJ3u7WVNQEUcKXUF8CGBvBOaCS/CAe1DVUq6+SF1JMiFs
+         teLmwBMwrg3kNWSrVtgvoEGBHxV7jYo5P9kHzWg0bV2Ra/4dWhWQcGFltFgh+MRt0xz5
+         WCiB4d30llR0fqFLc4s4BtMGVSZw6GNH9rAFsjOLhPc8mX63TkgyY8BS2yGozo1GP8Cz
+         8QR1IwEhHuGjoQH+E1ZlDbPxzsucg429z41OfbZzV936lS+0qzpIev0HzKGq67yVEzYp
+         HG7tiRd8fpP+yRhV57cMzEB07kqU7BwjSo7ZcFXFKcBYiefaC/IK2OB1EqgZVzDzqEdt
+         RYEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=WqyY7qNK/7ukLuSv+WH8rCzMTPMlC9zQNDEBkJEQfBI=;
+        fh=ARV0D6rBuCEOwaFo9vupXUu5qDS42lGmjoHShmPbCK0=;
+        b=A21vcxny/B0xT/Uok6bc43lIS/osgx5qaPdkCH2F0ZXOUle08cJcjhMFxB78LSLh0U
+         j/RjHHg9WspBB1m1l1ltIFK3GoWgGthUQzSaxQF0hfHuKGK0B43Q1EKuTThM2GekrfPy
+         ghCwnvo8ZEmD/UL5PutYZ7oqnmtpNjdCsAxb2KqYTr5VKrN2c4tY6Gd2WpJLPvI/j91l
+         cjNLnzAMQzlcEK85Q3NxvXZE1qklFIKUeJcQJNG0QlVyxe4uvAWFIg5Ew0+otmbYQJg/
+         01UjGHliYa8QGlKND8QQDgbj1CNUZgR70Zbv6JEcFvKfUEPWqRJhI3rtqRb/7cZzMx2S
+         qYsw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796034302; x=1796639102; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WqyY7qNK/7ukLuSv+WH8rCzMTPMlC9zQNDEBkJEQfBI=;
+        b=vdd9rUdfknRRmJaV31oIm0OQAsmL39wyHn4pP5vGDWxinlKvmGazq7fDSyg7EEkN/a
+         tjbhT6RV2c1cSpWX39s7I3r8R6ozjHGfD+92urDwLsNVoaOu1BWEgUxPOSQMXvh7/quT
+         K3pyzWP1EfXr6Yz8FdobFcrmCkmXUCYryhqqAHhyFSh1aggyOAMJfsKWkkcPJHJAOoWv
+         5EoA0Kd9XtXnGZpM6j9G7M0yIeH8vPrKjSD8e0VbpkzoASv8SoiyT3P23YQYreY0B063
+         LoD7GYEQjT7u6Km+i7GEl7obBzON9/3El4J0aJqeYrOHfeCVbY3+camv7RNv22+SRmdO
+         KbRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796034302; x=1796639102;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WqyY7qNK/7ukLuSv+WH8rCzMTPMlC9zQNDEBkJEQfBI=;
+        b=bMHI/0Yn9sGXRWXgAmxuG2b0ZXLBRuFGBTFGHe5dlWvX2cpXqMXntmi+mCqEFJPS1U
+         o5Y+WaTNvuIB0BWFw3ZYgchSIhf5ulvI0OXbk6gG6yq7WVCc4WcIVCtnTsuwT5wgPJu4
+         RnmaUUJ4A817qTCdPnmEOF1u5/DEEFY88TRZpMUvr6VcC/W5ocixQjvVAg80cAoTDlEq
+         brp6xQ7yg92ijgSR0BkDNAP3Rd2JbuXEmqpekLCfVWDFdiYffVfT9rLpR8z/coi5ECGY
+         sUPI8ifvRRa4J9j/lu4UGJSYelXwsn4cCHRfGlupL72Tu2e/N6w9hVL4n7QR4iEkpLYh
+         ctjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLQ4kdqqmfcewexpTUJQoofULnPMg2itInfzS5vGr+XbnlqKdIRthOJy6J7ynt40AlF9B3NVCbWA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z81VeTMh/FpyGSbrPqd2ZR+N037vV0zIftkD/RdsS2cny1ZaR0O
+	uQUIRXyz+XWKdDAAOhifFELNlZc5BA98tfRSNI/R2/ziQ7yrbiol0BhXUCtmfQBzOrVcHBiTAwj
+	xWUUpAVzeNu7wXRIvhKYd1+eh9VwElIjwV6nY
+X-Gm-Gg: AZFdTZfZjkx67OTimn3GSEtFQTUGFs/F+Uv3aqSo7ZUzgqWsWR7e4L0gu7hzIiC5tEV
+	diDUD4o6f0fwyjYoIyNjUdv/n0a7BKOsZNyCsg610Ccrl5Jdf5U5g5y1HHIxrR86CLFTs8SSDoO
+	od+YNYm1kTmWBkPPVDlP98AYIhMB7qPIslWAlwKjF37ycgslbfC7QlZEGtzHW6zMdkl3GykUI5Z
+	e2yAe5WHg7ELKcnh86VlIiMtZZfoJq2a/B2XD0HF06rXhL9xnNjrDpAXe/6eMEgFSSSpV1pzbKz
+	4d2z8x7EvfCqNR7qPSBiStewPUQEJEyGe/OcOaT3g02D2Ak6wJODKL75GWkL+o78LINyPlzjriL
+	YV0Y1eU6O5aYDfyzTZPn+yFuzBlrx0QKp/qRWlVA6pS+nHyooPhIqxvnkn2zQz98RuxWdMVIgwu
+	5N5ooqZi9dhyExAXYBHJY=
+X-Received: by 2002:ac8:5d0e:0:b0:533:972d:ff91 with SMTP id
+ d75a77b69052e-55d76a17705mr611549751cf.26.1796034302036; Mon, 30 Nov 2026
+ 02:25:02 -0800 (PST)
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -58,87 +103,30 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 08:32:09 +0000
-Message-Id: <DN8EMGRBM0PU.1S1QH1UEKO0O7@linux.spacemit.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
- "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
- <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
- <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
- <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/9] dt-bindings: embedded-controller: Add SpacemiT K3
- EC window
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Wang Yang" <yang.wang@deepcomputing.io>
-In-Reply-To: <20261118085742.1817536-3-yang.wang@deepcomputing.io>
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
-	<20261118085742.1817536-3-yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MLS+ZzjmY4bhWdjKJ4u65dCAEFOQcG87b7QEm9FpD4xFK+Aj+NwcAfU4
-	or/ciXNj5KI9RM1hZSXytfhCLALHJgGd9Eb6nNvx+2nrrhJMI/QlozU73d0Hm/4FUfuVePX
-	zXNxViKgiYbwmwdPEXJJyPEhfCagS83O2tM5Mp/mpMCyRLtRG2+s8pSoxBjWJEG1RGo0Y1o
-	rwKLBtoxTLCJFCuWgUtJ/p0rCWQPm1ufTKXzfhLabH9+8hasdanw/AJl2p7mj2qDNnCvrXm
-	+inJGBUIEsuPmYY/5pTCxRFKuw8yxpo4HcYua/uA2rzXmau7nw3caPLy5dOVAOEI/r/tn/h
-	4Hp0mSK2PZHjHnuL76K8kOu1o2skAHlhf0wd2enso6zgCigh6opfqig4zysWkZH/QW5+uB/
-	ulCI4H3cJRvurge2Yaj8ZB0QMl+AJFdmwutJ6WIjXbQ8eVoFK7XY78f/7+IJD/x0JhmlBmj
-	go1V4x4Yl0o6S2R6/Fbdl8/SH6Hp+ty74jnW2sozFKzEWK3tf+oH2YZ463o0rtr7fWBcEJ8
-	OgO6+Cdvvw0BWpmUdV9ntqzXMPINTzJzrL+XlVjyOOUkgum9gMYjXVe44ubSLiseQndcKZY
-	P7s+yzkkQHsHcxt/qnBsIxKHD7KBFDO6HLEzbnMJnWU3cf3SdfcviE0zoIH9ll9Pxw0iAkC
-	sPNn2oaeGBsPaEXXRH9xfEwLv83nuW88mz/Amatp3nywSQ9MMRh3KvQiCaoCFbBPLafKItV
-	pN+jJ74iLqk/xwC9cohpTuVl3IzwoC2V3a4jXR0VeK0Bj2QaS8my2UV3ROYHEbM5IwX6G9D
-	Ltxo5KCqrpmZI17vssKT0w94qUspgZ6C0Q47anqcm/FMu6lua9Hhnnxss3g29+u62Vy7bUo
-	QPjpVyXDNVzmS5nCijm+3Qi808CdzWLl6C9/K6SHI90c6CnFD/B+kkIRlXG130UPNryheBK
-	gKR6Pj/2dN1Tejx7t9ctWSAt1Cy+NytzPUpZ//KffuikZ6xWzF2soDG1OOBNTYueMl4t+PP
-	RgWgbd1wFqXMEPMu77vvE9gg2+tkmn1fe+djAKBQh7uaPgaDUxHQdPpzogDoNT8yQzDb+Eu
-	w==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+References: <CAGEQorPo=UkuF-o5+c7exvXzaj4uudM_f7ek_6GnSumMyYngdA@mail.gmail.com>
+ <1f0150e7-4f59-4b51-9641-774b403e8859@gmail.com>
+In-Reply-To: <1f0150e7-4f59-4b51-9641-774b403e8859@gmail.com>
+From: Zhi Long <longzhi@gmail.com>
+Date: Mon, 30 Nov 2026 18:24:51 +0800
+X-Gm-Features: Aa3M54qt5oylasLaZ-DrOEyLGXXL6L8uN0x_W9AnGVNQLkMqD-mFq_tAxeB9xgc
+Message-ID: <CAGEQorOGhEMBjjaBWnwbAHHxuYp2KHr02zD1MixHCWGnxcXMXw@mail.gmail.com>
+Subject: Re: drm/spacemit: K1 DPU and the K3 display series
+To: Cody Kang <codykang.hk@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, spacemit@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Hi Cody,
 
-On Wed, 18 Nov 2026 16:57:35 +0800, Wang Yang wrote:
-> Describe the K3-specific non-linear peripheral window in a vendor
-> binding. Reuse the existing EC keyboard schema and keep the Google EC
-> binding unchanged. Point the vendor controller child schema at this
-> binding.
->
-[...]
->  patternProperties:
->    '^ec@[0-9a-f]+$':
-> -    $ref: /schemas/embedded-controller/google,cros-ec.yaml#
-> +    $ref: /schemas/embedded-controller/spacemit,k3-cros-ec.yaml#
+Thank you for the answers.
 
-Patch 1 points the ec@ child at google,cros-ec.yaml, which does not
-accept spacemit,k3-cros-ec, and this patch rewrites that line right
-away. Please add the EC binding first and have the controller binding
-reference it from the start, so no intermediate commit describes the
-child wrongly.
+A short update: since my first mail, the panel works on the board with
+my local K1 driver. Touch input does not work yet.
 
---=20
-Troy Mitchell
+Because other people already work on the K1 display with SpacemiT, I
+will not send my driver upstream. I will keep it as a local patch until
+their series is on the list. If they want test results from a device
+with a small MIPI DSI panel (320x480), I can give them.
 
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw00iSEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+dlAEAu+SXX+lkUv3g
-n6WTX44fk/BIAqrC0Fv9b25RS6QzIGEA/jg8kzBLZdSsqPT0VRqBBZA+/8V7XT/T
-KP1bb0BNgQED
-=gM7v
------END PGP SIGNATURE-----
-
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4--
+Thank you,
+Long Zhi
