@@ -1,86 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795966915;
-	b=HAPfCgOJK6sHzFLvcdtEZ/vR/QkEgc/RzuW5H9D1MNtmCvddfjpqViv/QdaQ4OYlEW3J
-	 lsuFcP7m7svNBX2IBpgMUaXiGBTwibAkbLMZ9F86aRjZkG/f82p9g0OQlJrtsVW1+ng+d
-	 Q3kjf4QsYVHrEmCUAuiBE2WTTsWWY3dW4Jmd3gURdH4OEgWoqCYaXA/v9SF7Dk2w/ukuY
-	 vKuuD8BIZqK19mpa2Q7EfnApVO6/H9rXQzRZJFNbveIAfsi499YQKLe31YFsGPgyaNSgq
-	 +NzxNfo6xWc4K8Zrc+B2gd8kQqUhazM+B1waFUzrRhUTr6EnFlEn/mqN7MiTWm3B/yw==
+	t=1796012966;
+	b=Ad9if57uF84FfxXuirefAMp4rScEpP946swSY/TXcuZs59x9uCgDndcXytlFujyZE9HA
+	 +LTCew+vBvk6lwWP854D6G+Vu2BORN5T38AzuWHQ9DVURr+ZCQw+wG3Ny8uuIr03ZWqHV
+	 Nh9fzWTDnqYZTAbuqUaMmLYICCDmmcb5C7/pKMSL70HQTYQYdmzJzqvTIzYpOGQ1D4rNS
+	 5pZdHLKbKAAn2J3cdJkQ2pfUe6Dpw7GA4WjxiHs4ZVUnOn7qx5KB/prutAjOw0qVB+g1M
+	 s6HTCLZLr57Lw5vL0/hbV9Ys4Ug3ZdgEGnySNNMJ3RvpVYi+7XGB6PpyhebuORchXJQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795966915;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
-	b=quIvq/2UJVf4C9ZqdC5479UJJRH1yRN/cpbPcPrjp4KIo0ZkxLrebltN1my56Ph+Ej2T
-	 rH/mwLhmH3XC5fBXLCsg9C+f/NE8FAGa1foCHOr59gdCSnCcHm/VyjH3s8zTQeAiwiVtS
-	 hEbwqprwh7IzSBzOLIuMY9h6A0CDJFe14EKKyqY7FuP54UPsnwT0GjMdZJgk69Owezu3+
-	 I76AT3TwzRmgmHLJeFXdXpnhTJ4hVKyj1lXJQ1Tq9/BkoVUaTuCrRO6/+ej+B2onAleA1
-	 4ZEBQH9p644mK6eha/lFd7si1bMuykSj6ovkCBCokbkQ1oQorkjJoMJSYAxQVM/JnWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796012966;
+	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
+	bh=0syj0a5RSpHdyl+ME146FkHV9e1byHmCTAKk6m8XIac=;
+	b=Wr+jATEApeDoh5ZqFSzwCNpKwbeYQuUimERtK9dZVpC7R1QMWhkb3EG8kwyz/XfuRePB
+	 HH3pYDrl406ZAxf3z1K4w/rdZLCe7mLNojKgfm5mhDJFcJSnd4MkP5cVthBnn5kPWD8DM
+	 z5lGJt+DUFMN8qBv+vmH4JJ+oguLvxM6uLE0CsvZv4J3zK+3fL/1ACdD0JTs36gY8UhgV
+	 3J+FIMOl2Lo5N+rRwV73N+3prwam7PkoyjuwQMg4aFlvfIHD7lSF2Pbhy4XHesGHzw/Sn
+	 yA08EWYEO5Ui8cVk70YC/9K4nRy5VPs1r36NOEzyLjInd1uvkY3008ko/9fS5J+8oDg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="IwlK2/gz";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dmarc=none header.from=pigmoral.tech;
+	spf=pass smtp.mailfrom=pigmoral.tech;
+	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=DWeVl8s8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281A3606A31C
-	for <spacemit@lists.linux.dev>; Sun, 29 Nov 2026 15:41:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 281A3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5411606A31C
+	for <spacemit@lists.linux.dev>; Mon, 30 Nov 2026 04:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5411606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IwlK2/gz
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 415BE2007BB;
-	Sun, 29 Nov 2026 16:41:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795966913;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
-	b=IwlK2/gz+w3qCKNU75v4NdpVEprkXUB3tzXJr0x/bQtHYoVGkFxSmOR/YpuOGzFsDjsWnr
-	A5/zd8DWd+ldMO7GbbEmehWqu/ASbHnZ6dgXhnOR9dECK3CBdblyoJWmg1AFi758hq5zfk
-	IbuARR6irHaXZqOxE1dhs5z5wBLnAX4xO0khePOTOdykA0GO6ihrYkkGBpAVaWmmstY2Kh
-	PwXFRFsWYrnr+xYpTZXVF1HMxkInTEhMpjqXCYBO5epkDWJmQs7yeaRv3a98UPQogRzW5Z
-	FMXdb3T4M4ghnnowi1ecd5BiZj8CYUQw1y3MP0q79KvPXnX/0A0ADlqvjUmA4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795966913;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
-	b=YkG/68hL+1zu4K6htmzw2YuF8Yq6DsJEgLxmUxl4Qq6aqsMSdDpKJW7dmyELwvoXJsaEnJ
-	TZZ0FLmLmdUGBwUmSvh4v8wmD0BGibAUtaGe7/EXHvX9PWMh5FVLmEGXkylSTR2xVRuv/H
-	KAZvrlrtSbjnw+QHz18ppeKzdmGlosEF+W2xhkQSy3DgZv9hqPMQkXcnFs7Fd6zXk23cmr
-	ofJnA3GByD087CYUjAZmL0rLo3SoOja0ZfYGLZ3JfC6snnPT1sAFmtY6Keom84bk6EAb8u
-	4fi//a62WGxOwoW7OpoH0ovDkCKC46qAWw+1D0FIlME6DXbd0Vv90K8RCRccZQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795966913; a=rsa-sha256;
-	cv=none;
-	b=L1MMUH5LIlJ13DpQVvQ5CY/c52K4cPVM+wnkl+46TflrXbJj+bTuZC0LaJEEj1UQQ5aarj
-	E7DI/nWgFMUAV1J/tqIGie+n+zABODCoKl1clt4YCOTA341ehhZMwtbDX9zDNpYrk7QqOk
-	tOWtaehleUQyKwbBsIHofSNq7tHc6+nihHyTbkLDocqU8maU25qivS3wyzKn9Kegp2uYzb
-	SBXyBRpmS1edBW80fjBawoVluBsoJcyGMVwRR/NvX+2hWrrOlElN3dcroq43nYajBRUNRn
-	pQnDn/iPCFAuDWJcutWntuMJ5oFjzyZTsIqxpgzU9Fkx4FcAt4KQS76RNBYN5w==
-Date: Sun, 29 Nov 2026 16:41:53 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Liu Changjie <liucj1228@outlook.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>
-Subject: Re: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT
- K1 CAN0
-Message-ID: <20261129-righteous-faithful-dodo-3b33c8-mkl@pengutronix.de>
-References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
- <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=DWeVl8s8
+ARC-Seal: i=1; a=rsa-sha256; t=1796012927; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=PxFkKRx24FnNuljfj1hgS/2JqPQr7m4lvBWL/Gmd+vUHR6JNBpBaanKFH6Ez5kLjtUKEOj+Q5aUdx68RCLpd1QcvdNxk6l6EWwv+K+msQ7h0THH0Tqh+vUbmjrmkU4ZaRjRBLZbdowgrtZLxOG/3X4p/CF8A0PH3y6kWDlydPn8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796012927; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=0syj0a5RSpHdyl+ME146FkHV9e1byHmCTAKk6m8XIac=; 
+	b=GOGghPk9b7WLLeaFka1hU20eaCegwVclcmZs7qqeY0Z7MoFFDBk2nNvBy8Pcb3gqgW+Qswd0uEcg89m0R91L7QFMks9iFdgcyPiePS4tov0jeJwr9hgd56ofKZDlk7lepmK5mgCephnEGe9bbfuHJQETyGfYQWGil5d3TKLec/8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=pigmoral.tech;
+	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256; b=DWeVl8s8kfwGpWR7zWQxZfcaPcA+DwTf5sIvq7YeEDQ698TwaduS+++IKA3Xq4JiQzFNkBdt9tH1WLR0LGjDbsiYHewjzXVYppwPn5/OMLjWj4ZOqYNKQYmO3GVCZmaLO+8cBjCBw8WbMx5PMEa/HT6T9oEP0HtGg9hNqGlWFkQ=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=0syj0a5RSpHdyl+ME146FkHV9e1byHmCTAKk6m8XIac=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796012925006941.4854002628758;
+	Sun, 29 Nov 2026 20:28:45 -0800 (PST)
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -89,119 +55,135 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vk427mnqeb3ocdkf"
-Content-Disposition: inline
-In-Reply-To: <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-
-
---vk427mnqeb3ocdkf
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT
- K1 CAN0
-MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 12:28:28 +0800
+Message-Id: <DN89FVSURM42.1ZYQK1K2T0CAN@pigmoral.tech>
+Cc: <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>
+Subject: Re: [PATCH] riscv: dts: spacemit: k1: fix the EEPROM page size
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+To: "Zixian Zeng" <sycamoremoon376@gmail.com>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Yixun Lan" <dlan@kernel.org>, "Troy
+ Mitchell" <troy.mitchell@linux.spacemit.com>, "Paul Walmsley"
+ <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
+ <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Aurelien
+ Jarno" <aurelien@aurel32.net>, "Vivian Wang" <wangruikang@iscas.ac.cn>,
+ "Junhui Liu" <junhui.liu@pigmoral.tech>, "Michael Opdenacker"
+ <michael.opdenacker@rootcommit.com>
+X-Mailer: aerc 0.22.0
+References: <20261123-fix-bpf3-eeprom-v1-1-df8cce6ef2b5@gmail.com>
+In-Reply-To: <20261123-fix-bpf3-eeprom-v1-1-df8cce6ef2b5@gmail.com>
+X-ZohoMailClient: External
 
-On 29.11.2026 21:20:28, Liu Changjie wrote:
-> On K1, the RST bit in APBC_CAN_CLK_RST holds both the register interface
-> and the CAN protocol engine in reset at power-on. Enabling the two clocks
-> leaves both domains in reset when register_flexcandev() first accesses the
-> controller.
+Hi Zixian,
+
+On Mon Nov 23, 2026 at 12:41 PM CST, Zixian Zeng wrote:
+> The bananapi-f3 carries an AT24C02 compatible EEPROM GT24C02B [1]:
+> 256 bytes with an 8-byte write page, which can be found in schematic[2].
+> The device tree declares pagesize =3D <16>, which does not match the
+> eeprom chip datasheet which declares pagesize 8 bytes.
+> EEPROM pagesize of k1-bananapi-cm6-io[3] and k1-orangepi-rv2[4] changed
+> together, based on the chip model shown in the schematic diagram.
 >
-> Deassert the K1 reset in flexcan_probe() and keep both domains out of res=
-et
-> for as long as the driver owns the controller.
+> The TLV EEPROM on this board holds the base MAC address and the MAC count=
+,
+> so a corrupted write leaves both Ethernet ports without a MAC address,
+> which is how this was found.
 >
-> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> Link: https://www.giantec-semi.com/uploads/20230414/GT24C02B.pdf [1]
+> Link: https://drive.google.com/file/d/19iLJ5xnCB_oK8VeQjkPGjzAn39WYyylv/v=
+iew?usp=3Dsharing [2]
+> Link: https://pan.baidu.com/s/13UTY_qM4gGuVxsZ9U7_Xpw?pwd=3D8888 [3]
+> Link: https://drive.google.com/drive/folders/1pcI_U0C3VJKTCg8A1zj08CwNboh=
+nONSR?usp=3Dsharing [4]
+> Fixes: bfce75e2345f ("riscv: dts: spacemit: add 24c02 eeprom on BPI-F3")
+> Fixes: 46a8c01700ac ("riscv: dts: spacemit: k1: Add Banana Pi BPI-CM6 IO =
+board")
+> Fixes: ac436e6879f5 ("riscv: dts: spacemit: enable onboard eeprom for Ora=
+ngePi")
+> Signed-off-by: Zixian Zeng <sycamoremoon376@gmail.com>
 > ---
->  drivers/net/can/flexcan/flexcan-core.c | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
+> A TLV write through u-boot's i2c_eeprom driver scrambled the EEPROM
+> contents and left both ports without a MAC address on bananapi-f3.
+> I checked boards schematic and eeprom chip datasheet of bananapi-f3,
+> whose links can be found in commit message. After changing pagesize
+> to 8, TLV write and read works as expected.
 >
-> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
-xcan/flexcan-core.c
-> index a05928d5e..8753d5590 100644
-> --- a/drivers/net/can/flexcan/flexcan-core.c
-> +++ b/drivers/net/can/flexcan/flexcan-core.c
-> @@ -31,6 +31,7 @@
->  #include <linux/property.h>
->  #include <linux/regmap.h>
->  #include <linux/regulator/consumer.h>
-> +#include <linux/reset.h>
+> Other k1 boards which includes k1-bananapi-cm6-io and k1-orangepi-rv2
+> changed together. However, I don=E2=80=99t have these two board. Be grate=
+ful
+> if someone could test it. Schematic of k1-orangepi-r2s not found,
+> so keep it as it is, but true knowledge comes from practice.
+> ---
+>  arch/riscv/boot/dts/spacemit/k1-bananapi-cm6-io.dts | 2 +-
+>  arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts     | 2 +-
+>  arch/riscv/boot/dts/spacemit/k1-orangepi-rv2.dts    | 2 +-
+>  3 files changed, 3 insertions(+), 3 deletions(-)
 >
->  #include "flexcan.h"
->
-> @@ -399,6 +400,14 @@ static const struct flexcan_devtype_data nxp_s32g2_d=
-evtype_data =3D {
->  		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
+> diff --git a/arch/riscv/boot/dts/spacemit/k1-bananapi-cm6-io.dts b/arch/r=
+iscv/boot/dts/spacemit/k1-bananapi-cm6-io.dts
+> index 2c2d78aee98a..23a1323df30d 100644
+> --- a/arch/riscv/boot/dts/spacemit/k1-bananapi-cm6-io.dts
+> +++ b/arch/riscv/boot/dts/spacemit/k1-bananapi-cm6-io.dts
+> @@ -101,7 +101,7 @@ eeprom@54 {
+>  		compatible =3D "atmel,24c08";
+>  		reg =3D <0x54>;
+>  		vcc-supply =3D <&buck3_1v8>;
+> -		pagesize =3D <16>;
+> +		pagesize =3D <8>;
+>  		size =3D <1024>;
+>  	};
 >  };
+
+The Banana Pi CM6 has two EEPROMs: eeprom@50 on the core board and
+eeprom@54 on the IO board. I checked the schematic, the EEPROM on the
+core board should have pagesize =3D <8>, while the EEPROM on the IO board
+should have pagesize =3D <16>. My actual write/read tests also confirmed
+this.
+
+Therefore, the CM6 change should belong to k1-bananapi-cm6.dtsi, not
+k1-bananapi-cm6-io.dts.
+
+Best regards,
+Junhui Liu
+
+> diff --git a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts b/arch/riscv=
+/boot/dts/spacemit/k1-bananapi-f3.dts
+> index 58035d886bf6..1db896536256 100644
+> --- a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+> +++ b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+> @@ -195,7 +195,7 @@ eeprom@50 {
+>  		compatible =3D "atmel,24c02";
+>  		reg =3D <0x50>;
+>  		vcc-supply =3D <&buck3_1v8>; /* EEPROM_VCC1V8 */
+> -		pagesize =3D <16>;
+> +		pagesize =3D <8>;
+>  		read-only;
+>  		size =3D <256>;
+> =20
+> diff --git a/arch/riscv/boot/dts/spacemit/k1-orangepi-rv2.dts b/arch/risc=
+v/boot/dts/spacemit/k1-orangepi-rv2.dts
+> index 790234f3550a..8fd95c8f9db2 100644
+> --- a/arch/riscv/boot/dts/spacemit/k1-orangepi-rv2.dts
+> +++ b/arch/riscv/boot/dts/spacemit/k1-orangepi-rv2.dts
+> @@ -185,7 +185,7 @@ &i2c2 {
+>  	eeprom@50 {
+>  		compatible =3D "atmel,24c02";
+>  		reg =3D <0x50>;
+> -		pagesize =3D <16>;
+> +		pagesize =3D <8>;
+>  		size =3D <256>;
+>  		read-only;
+>  		vcc-supply =3D <&buck3_1v8>;
 >
-> +static const struct flexcan_devtype_data spacemit_k1_devtype_data =3D {
-> +	.quirks =3D FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS=
- |
-> +		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_BROKEN_PERR_STATE |
-> +		FLEXCAN_QUIRK_USE_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_FD |
-> +		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_ECC_WRITE32 |
-> +		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RT=
-R,
-> +};
-> +
->  static const struct can_bittiming_const flexcan_bittiming_const =3D {
->  	.name =3D DRV_NAME,
->  	.tseg1_min =3D 4,
-> @@ -2084,6 +2093,7 @@ static const struct of_device_id flexcan_of_match[]=
- =3D {
->  	{ .compatible =3D "fsl,ls1021ar2-flexcan", .data =3D &fsl_ls1021a_r2_de=
-vtype_data, },
->  	{ .compatible =3D "fsl,lx2160ar1-flexcan", .data =3D &fsl_lx2160a_r1_de=
-vtype_data, },
->  	{ .compatible =3D "nxp,s32g2-flexcan", .data =3D &nxp_s32g2_devtype_dat=
-a, },
-> +	{ .compatible =3D "spacemit,k1-flexcan", .data =3D &spacemit_k1_devtype=
-_data, },
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, flexcan_of_match);
-> @@ -2162,6 +2172,14 @@ static int flexcan_probe(struct platform_device *p=
-dev)
->  		return PTR_ERR(regs);
+> ---
+> base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+> change-id: 20261122-fix-bpf3-eeprom-51ba6e0f110a
 >
->  	devtype_data =3D device_get_match_data(&pdev->dev);
-> +	if (devtype_data =3D=3D &spacemit_k1_devtype_data) {
-> +		struct reset_control *rst;
-> +
-> +		rst =3D devm_reset_control_get_exclusive_deasserted(&pdev->dev, NULL);
+> Best regards,
+> -- =20
+> Zixian Zeng <sycamoremoon376@gmail.com>
 
-If you use the _optional variant, you can get rid of the devtype_data
-check.
-
-> +		if (IS_ERR(rst))
-> +			return dev_err_probe(&pdev->dev, PTR_ERR(rst),
-> +					     "failed to deassert reset\n");
-> +	}
->
->  	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
->  	    !((devtype_data->quirks &
->
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---vk427mnqeb3ocdkf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCawxHvgAKCRDMOmT6rpmt
-0oX9AP9H+Yk4cwHDWeTy3h94SuTnqXIvFqvmAF5XiBepch0vDAD/cJcu9lm2K2cx
-b2TbsonZ+40w1dP7n5c599lTd90+dwk=
-=ikhw
------END PGP SIGNATURE-----
-
---vk427mnqeb3ocdkf--
