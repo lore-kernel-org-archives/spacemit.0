@@ -1,53 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036036;
-	b=DYjrFcDiVto1DCf0GPE4wLVqfmXqJFv/btELEQk+1GT1CQ+qpStpADEBHJJEkj3XR5yt
-	 Qq96wBFKR+jtPckO9xddzsASWPL+ljr6rdm8tIOSwtvHq5MksT5X0+SNJpe7AqaHDDzHU
-	 a0mWFStTNBYIFv7Z0AxPUe/K5Kz4WlAbKeoweqbWvjVGmngd4r8D583vYWTAmEpERIOUw
-	 79kwvhiatmEUZztblgagq2ICtUq9jTKlxFxF3vf1XNOfK/TnZzKlL7uhekGW9FxaixiZK
-	 MWbgq3Zmr6x0Ex4YoYgen+9f/Ywyl0sf97NCHg91UqY+8ucRPS6ZSiRB+4yocc5POOg==
+	t=1796042409;
+	b=WUgeuZFpa9xUd5gWQ1jFzgvHhfMHAip7spWfz1vfSVmUdCr1ZyfoqBU+Gb+aEOc7xlXE
+	 crq6wbF78VbC/WB3MSESXLpFbpCnH6xWwWJfXKl0lvrd4mIQyJuiHmu/CknT0tz4PoBCD
+	 fakSP96DiThxcxeY//HAAdSuVUMRhy/ZNiJ5pk6LbbOIGjazU6gXYrd12lPBpCmKaXAO/
+	 BYOkC0yf1qfVqo49Abv//jjJTeTxgmQzaZky0Srv0fJBGi55Ubggcer117wAHmmttsCmt
+	 78QDvQ/AufCB+rvGB2eK+uquB0ntsFiPRhQG6HYgAqSUmXDgKPQBxku0OUUCz6Yadiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042409;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=2haL8hgI1JzENNCWW2/X4OBgBTE1inWcJ8qEPIOo8Is=;
-	b=OEN7B6RyqBpck+2pLR2HWXpZmci1TkV/yGjDoZVgnNHbY+mGaWkBz3Em2j4KCTxCBUzc
-	 d0fkN86LBOsstTmy5MhPQX1hRxg0QdcXZaSwKoqHVsJ4IP0KPqTC7gKG/XFKRSkIJsEqf
-	 wox91fjYrKLogbGd/IuVmLXvBXEsuqAa6S+/+AHjqs9rzbrP4IWlREGIpOYMevCx10vR8
-	 VgBJd+rINEk5FNkNYWekq2rvbRMWBMY0e71G3Rcnwy1MbTr5Q/X5aKP4Rht7yongWnAxX
-	 lgYzAAE0JgZOYGFQ1eWf8z/26O78KNRcbz98Rl2Z5FUG4fV7Cu6HT5G3F6+89Xd5i7Q==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gUgzBAKoYPq+rpTyjLn3APBhYtn0hWamorQuUhMirrU=;
+	b=sSEI5O9BDMT+6w/0ln0QdGDzZSr/110aGsIEgV+iYB2WcBayoe5LhEizSMggdRxt5avv
+	 NdVbk3nm+G/HgzufA794y0eW0WqYwd/bAhvIVjKaeLyArfbTMZM8HJd0aRR8ZHh+FJFHA
+	 zIwJ7lDiS5znAXW/8Hg6BZXvkCb4Ikycv5vFq+fMz2q3pI3T1PstmJN+dEee1ciVwMTSi
+	 327ThKk3QGXdvHnFm5Ddn6g73bUsWb2Ge6DRPVOE7fJ/P8Eo+Cuh87t44Y+nNk7OdUp93
+	 cMYPWEjv2m5qHUHPHM79YfkbSzwWPQ/nKrjSCRp/LM1JSkx9TW5n+hkmCR9BMFtbTPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuTPNDB6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HRkOB2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A46C606A325;
-	Mon, 30 Nov 2026 10:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD2B606A31C;
+	Mon, 30 Nov 2026 12:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuTPNDB6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD321F000C1;
-	Mon, 30 Nov 2026 10:53:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HRkOB2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C8301F00896;
+	Mon, 30 Nov 2026 12:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036035;
-	bh=2haL8hgI1JzENNCWW2/X4OBgBTE1inWcJ8qEPIOo8Is=;
-	h=Date:From:To:Cc:Subject;
-	b=OuTPNDB6bdDOvDzbAlPH7glH8S9cAfXfxX+w3MyJNlz8tDqBhsflXDAnKMJhKcwNj
-	 rj4P6xaJ3xgg9TcCY461qQ5cACa07rPPUdcwGldcpBzStod73f8LyPZoGqRklpmCYa
-	 iCLppzeJY1T6MjPiZl5salCyeTxdCMbNHWDvc0ix6okwQ58FUugvKmAPlH/mSLH75s
-	 rJ4COV7uqBcqi987fTtM7qCFvEYCLL2ACoUs924alUi/I2FdQKk00LM5eQ54tyXOEL
-	 9vxGlSk/ar1B3ac+Ku27E8yXGkUlEMGzqzBt+VDwb/NPF9S36ExnmjMyYCs8u61LK+
-	 4XzZpBOxTQzuw==
-Date: Mon, 30 Nov 2026 10:53:53 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: linux-clk@vger.kernel.org, spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] clk: spacemit: Updates for v7.5
-Message-ID: <20261130105353-GKA66602@kernel.org>
+	s=k20260515; t=1796042408;
+	bh=gUgzBAKoYPq+rpTyjLn3APBhYtn0hWamorQuUhMirrU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=A+HRkOB2llkqge5m0V1JBthYFix7/3+bf28FlzCPWyc95dOJzJ22MqQcnsD9LUwfc
+	 3tKwKZuMsgLUv4KUX05TXr/n9r/3qqqfrERymW/xOLCUe6nTNWeU4B4dIJnjV2MF1E
+	 6wMhAjuRqtZZnv3V1QcgsDH8RA6HZkwpP53Sm/PS3GyGNmmRhHQhyiFMVLyrtoUOua
+	 cgiXZiDif1vsEPHgXCBTuGq2Uojz2WVNGEyyTnX0urTqzMESzlJm74i6+gIIMGpAY5
+	 eTUamHwWCZs7PLVWz9n7Vs3CCSxbSMI3FWK5sodtvOdHnXAFdJOHP1PH0TWT36DRcW
+	 l+RUMbUJIL3ow==
+Date: Mon, 30 Nov 2026 13:40:04 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Anand Moon <linux.amoon@gmail.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Sebastian Reichel <sre@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+	Radim =?utf-8?B?S3LEjW3DocWZ?= <rkrcmar@ventanamicro.com>, Aurelien Jarno <aurelien@aurel32.net>, 
+	"open list:RISC-V ARCHITECTURE" <linux-riscv@lists.infradead.org>, open list <linux-kernel@vger.kernel.org>, 
+	"open list:I2C SUBSYSTEM HOST DRIVERS" <linux-i2c@vger.kernel.org>, 
+	"open list:SYSTEM RESET/SHUTDOWN DRIVERS" <linux-pm@vger.kernel.org>, 
+	"open list:RISC-V SPACEMIT SoC Support" <spacemit@lists.linux.dev>, Alex Elder <elder@riscstar.com>
+Subject: Re: [PATCH v2 1/3] i2c: spacemit: Avoid sleeping during bus reset in
+ atomic context
+Message-ID: <aw1uf5q9qpJBRbuC@zenone.zhora.eu>
+References: <20261118104935.1716-1-linux.amoon@gmail.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -57,41 +63,31 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261118104935.1716-1-linux.amoon@gmail.com>
 
-Hi Brian,
+Hi Anand,
 
-   Please pull SpacemiT's clock changes for v7.5. It adds support
-for registering pmdomain auxiliary driver via spacemit ccu framework.
+On Wed, Nov 18, 2026 at 04:19:13PM +0530, Anand Moon wrote:
+> The spacemit_i2c_conditionally_reset_bus() function uses usleep_range()
+> to wait after triggering a bus reset request. However, this function can
+> be invoked during atomic I2C transfers (such as power-off or restart
+> handlers running in atomic notifier chains), where sleeping is illegal.
+> 
+> Replace the sleep operation with the driver's internal helper,
+> spacemit_i2c_delay(), which conditionally uses udelay() when running in
+> an atomic context, avoiding "scheduling while atomic" bugs.
+> 
+> Fixes: 5dd75dac1b35 ("i2c: spacemit: introduce pio for k1")
+> Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> Cc: Alex Elder <elder@riscstar.com>
+> Reviewed-by: Alex Elder <elder@riscstar.com>
+> Reviewed-by: Aurelien Jarno <aurelien@aurel32.net>
+> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> Signed-off-by: Anand Moon <linux.amoon@gmail.com>
 
-Yixun Lan
+I just took this patch 1 into i2c/i2c-fixes.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git/ tags/spacemit-clk-for-7.5-1
-
-for you to fetch changes up to a2aa2b526090cad0199bda2fcf713f25cb15dd18:
-
-  clk: spacemit: register pm domain auxiliary driver (2026-11-18 22:22:01 +0000)
-
-----------------------------------------------------------------
-RISC-V SpacemiT clock changes for 7.5
-
-- Support register aux power domain driver
-
-----------------------------------------------------------------
-Yixun Lan (2):
-      clk: spacemit: rename to generic ccu aux register function
-      clk: spacemit: register pm domain auxiliary driver
-
- drivers/clk/spacemit/ccu-k1.c     |  1 +
- drivers/clk/spacemit/ccu-k3.c     |  1 +
- drivers/clk/spacemit/ccu_common.c | 16 ++++++++++------
- drivers/clk/spacemit/ccu_common.h |  1 +
- 4 files changed, 13 insertions(+), 6 deletions(-)
-
+Thanks,
+Andi
