@@ -1,49 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122559;
-	b=UEhHImM/XOH/WuURNuByZ6Qf9mfUYuT3E+5SS74b0P9sd9xH/WfhFSt1ebhvZGmio92t
-	 pVYqlJTfhpxS2sOYevwMmOEp4+vXM6qctObKVlc1La7Qwt9dEMrH6BMT2rCvRyuNEVIoT
-	 5cnJGlESz/FMZkVmp8pi30QMLLU4w6c0DIWVcX9HtIpxIkHJCUcgS/C4ribP/DQm/sFZ8
-	 iRSv48+qE/hkHLKKOWLeAFlfWnSdCWusK1T/1Q2oTw2VmAGZfzp3Q5IE8dT3fJ6sTZhe5
-	 zd2i2g6hu9/+lUYnKrvn+IDteMYUKV0lHehYVOqlte33+spXTjqZZTcYffZffg7CkNg==
+	t=1796124389;
+	b=apCFX+Jb8Vjqq/YAXnN6xL+/a7YjQBchk/3k6KvRfEduoDvbjHGuMNZdnlOC+/glk1lF
+	 kDXQ3dCv0J/MzNjJYNa2Hj/P2HkAcdMFNcSqnm+x44LAfpJx6rIBjndaQgyhZnrDvbHi3
+	 S4WLlx7io6LowgwY5ZRPiKWU58n2jgI9lXftqMkfzwGQMwSZyJ3ljJ5FuaXArvuhOeUk9
+	 9zDpCRt8sM/lAo0EcDHD/M7mxiZvObJS1NeITJ5geYURv79fcFhOjJZC/D8rFnfVb2DIm
+	 QittKDNxQW2+DILMpmpK392N+N80pLGiW/p7TTd0C4PdHNlB4y8IZaFqeE5uQMUkEeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122559;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IaO3wxijy5H6uk34LSBWCZz3rMSvoG+kTEjiW0ZI7T4=;
-	b=IC6X3A+6DqUQRSb83TCQYZIYtO2LGko1sjRWRI6oI5DwgOpe30a3uONGDPai9FfUIlkv
-	 3w7k/palpPXt+JxE2fpgsICJCJYIK1wax3DP5ko3dAv68Afo6tE711JJVX6euWR6nIieK
-	 yM5K3hqR7bGCqQhmb+L1m+t+M5nOyEdDWlNv/OF9/EcUz0JlrxCagABxhQ4Q5ZBwhI4I/
-	 coH6qKO/eo8KL9db3R8aA2BbgHzIqLevqLsNP/nAbxvEamCSGTLKt20uiuSp2StFhrFSd
-	 KYeGoMhLk2slpvfPNu/S9WB1kLW1sGZ9gnGZ0VMt5Qg6lR56f/PpLnu6osenItlpCWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
+	b=wLAwxXtWe1TmfSzzhtmQ5iTGwcFiTiH2k1kCm/SDW3KK7hdZ4JYYye5Et5uX2xF8fj5s
+	 0FYTcpIPogxCwlZifs7nt8pzlW/xVo+khkisr/4roX85MqcpXs22SXQ3fB0aYK0k8eG3F
+	 XmFdIQMUsrEJozx5FfZUIqqqxStVx9dl98ymAm50V/pIG29MzorvfWAzgkj7LSEfJJzGk
+	 Zo831QPhJCl3nLoC8o4QXSSEqXyLLUK2x3gTvEQ/Y57NneCXsGTuiuSOfte/4M72s7DJ7
+	 aVvIDoKCb8csDoJLGzGqWnQJccPReuWLsSiLLF2qhmSnAEgDFdRRPetg98CeAePCQZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXZGabR6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amdAI+9N;
+	arc=none smtp.remote-ip=74.125.229.137
+Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AD9606A320;
-	Tue,  1 Dec 2026 10:55:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F7A606A680
+	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 11:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F7A606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXZGabR6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7DB1F00925;
-	Tue,  1 Dec 2026 10:55:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122559;
-	bh=IaO3wxijy5H6uk34LSBWCZz3rMSvoG+kTEjiW0ZI7T4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CXZGabR6cEzwYFVSQSq4YdktYkBpndqY4rnsBvbIgO/M23mFv9ocyfXySDt9v+OFX
-	 GSFPD9bKxsyVb9FfqJnqMIeVlq7a0DJikjmSkWFY5z9fEGjgbSSjFHJRLTj0w9l09b
-	 qtJMni0CiUuOqPBD0vnS/jSnUhPoZCaOHTjWuKkvRB8+5Hm9DFI2FSJ7Sr8hHSJGHf
-	 VDgUz83olSH1Z0SVqwMdRJTvEMLNd6I7K9mWlpu54iSf4yxcFUVX4x8cgHG55zOxtN
-	 oItC+M7HLTzjs342/SQIt4bl18bhxu+4Yj6s5/ODR/U6hiBT/cz4Qmmpv57B5QhilX
-	 +LB4dgNwFygdg==
-From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:47 +0000
-Subject: [PATCH RESEND v2 8/8] mmc: sdhci-of-k1: Implement SD clock gating
- for voltage switch
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amdAI+9N
+Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-19305bcb6d5so1668219c88.0
+        for <spacemit@lists.linux.dev>; Tue, 01 Dec 2026 03:26:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796124388; x=1796729188; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
+        b=amdAI+9NQE4DoXRJgeZ/wD1jtt0oKLwwBP4IQiYqxnC2IOzxvb2KixLOjFRMxgnUpL
+         gSQsp/bt7pBP7emUcc7ScyFDTx17I9XzZEz+lrA6sU+mso2plI2Tk94bQXsv8Kg6fqwj
+         HJU2q70B+oYSIj1yaf/LLUB9hfs++Y03+24pPvIOwj0WwK8v4M65pINV3fNRjVFlMEs3
+         s7xRvGAG5pem7h5Si2WtFwoT0+i4213SUDmhi+alh3cc1tDLR1Q/OFhGCOJuzL/ax/6A
+         KWB67A+RgRIb3zMIOCZXpN2DKe3YSXRcfwFDIvrRlPuDLQQUK/sqvCgzijTm2uNHnNNJ
+         0cEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124388; x=1796729188;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
+        b=zQBb4sxMAwMhpG0gFlJE3Hly82Fvb+7+tmgJsUmezc69B7pJzdMxH2RQ+T6V92Vb8/
+         vtHYqaK74mujykRUGbDM19etUx8nOgBOPTDLISzIAEIJhPiHrsSkz3OcXEzc1cSIAvjV
+         zBiQS8T4tpjCB2VjEWISoeoQQyZ+maFGW6Qp2j34fhJb6WmUuMXPV3M/ZMKMd2T+/TqA
+         uW5Cmzott35BpGBqxwJO1r17SdI6SNfl5aQxV0V2cuJngkrvI4ell22gzlgupyQibi/j
+         53xz1YI+8utMc8P4+b3EH39dtek0vtKArjTgjuT5C+iT2V65qfw2wLpgdqCxmivZUtXL
+         CLhA==
+X-Forwarded-Encrypted: i=1; AL+hErE3ipPZTeuDYi+SqEhNYWFhhfSxDvhAVb5WEyGNG/kUTxUE3SyYh0+yqyWkNfaDGIOTSVLnYNHnFA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8+tXyZGsNMb7kIwQquz4YenZPtvSK+SvgOhsIy/q8DRgBcNGX6
+	vRs+Gucc0iQolgsTtQBmlJxYosIuhxU78FCL/pK/2AhUIYZKdJXqCCsy
+X-Gm-Gg: AZFdTZcc3gr1zh3G4Gio/0IIdRmRDaMnmaawWFBgn2tsd2d4JuQw8hWKKLdxqdCTn7V
+	zRqckwAc9y3WYTioiiLXCb70EA7NG/iN/0LaJobZDNw+oz0j1tY58g57CXhJrtavdP0KN5Glr5d
+	n/ruiYG7t+RZtimooFxkrCw7jbszaJGhVNAN4bUE76ntnOJ0YMFNyt4DkBLNtjQlcNGZG5cR6tb
+	7fHIQrHRDScIo2KVASZyFbt4TVAQpyZlEdwPWHgS24IHReHyPhQq9Nv5a9Z5kuEwd0B15EaBfyh
+	Eywp3xzKs+SchQanAlWz9pMj0vXPIpIka/R25dXoNXE7JsPiKiQDKuQwHPwxYOYlf5uj2wrRb1X
+	WFizii+jV7OE5h1ukb33h5Ez+b6U6K4jXdPQRi3/2waec9Zd+h9PC3jWX8UiG9U7r7rdpSoW7BE
+	JrdCkAxnmfL3EJs7bQNmb59j2sPDoh1Slrc3Fhlvm9lCnQRSnLIbWy0IkhHb/RB6r1CLZhQBGoE
+	z80tIzY/h9kwfpMVERowxK3tnT7XYyhhnUGgO/rOJrlgTSmFVgN6PRm6fxtRNiXWdSPqPW/7wme
+	W/5BCWI5xm3cG9tZqY88QPCRKS/nW3/+6l2h0/bq
+X-Received: by 2002:a05:7022:7e8c:b0:14d:c53a:f6a0 with SMTP id a92af1059eb24-1b55689eb35mr37611278c88.13.1796124387462;
+        Tue, 01 Dec 2026 03:26:27 -0800 (PST)
+Received: from localhost ([2403:2c80:17:1e::206d])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm131563263c88.14.2026.12.01.03.26.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:26:27 -0800 (PST)
+Date: Tue, 01 Dec 2026 19:26:24 +0800
+Message-ID: <34e2e32da21148891df762ab186d1042.codykang.hk@gmail.com>
+From: Cody Kang <codykang.hk@gmail.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
+ Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yao Zi <me@ziyao.cc>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ linux-clk@vger.kernel.org
+Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
+In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -53,159 +119,30 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-07-k3-sdhci-fix-v2-8-6645f4fe6eb1@kernel.org>
-References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: Long Wan <long.wan@linux.spacemit.com>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Hung-Chun Tseng <alan.tseng.cs@gmail.com>, 
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- Trevor Gamblin <tgamblin@baylibre.com>, Vincent Legoll <legoll@online.fr>, 
- linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- Yixun Lan <dlan@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4567; i=dlan@kernel.org;
- h=from:subject:message-id; bh=UopBhX6Q1RXGnqvLn2YFeFl8w4uPe5G7UAouRTpLxt0=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeXQnU717jnMrUu4geKQdDYXzhlM+wbK2u0c
- cUonTKFm2eJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nlxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+3rDg//b6dfMNJbakaj6+ikA5F7M5FyJjN+kKSdIfRPZ0vsZMg9hby4f/Ni0
- 1YGYeilJq/4LQWEXewxoabrbzUl82/OTDdc35pDbBnvhbge08rnhX3/p3AHmVXj8jgRp7j5t8G3
- mFVKOHsUqHUlpIyEicFsgd3HP0PIghEG4U7uGQVPVvbS+eDC/hb6fbl6cunsl8a9QCZcjS5E9sE
- ZTXsQOkQtZk0QnIMmwgUmM1HT2mUvDZzRgvSqe9TDHWWWYSpCwYF6MJjJOR/ztBw1N7lbOgFUU0
- azZfytX4IxQjWWun25I1uvsCeNyP9birq+beoW2FdywHPr8aCO8uoAK0dcgFA8BDTwAO6ynKVrO
- dmaecwwKNCTwwYQGmcL1KAuoBnIZhCd3hGrYEtpImGOWSsgXCbKSkryOcKcLNEZAgg9x4lFr7XV
- zq3VozOvhijUAjk446T7EkuW75xWEO7QW3RYL5FpeoidETVAlPMygQlq1SK61cy9KyZ2bqdDaov
- Gz/bAo+FgP1g3ZFJfbSFlRBgbrQFgySzodAKt5bXiEYBg+Y3GOlpVeDALnSgLexFGpYMYlGcmX4
- Ws06uJHsodbuP6UCJ9Jv0nMyCH3ZNAbgtyh1i/Nf/O8VmY5Dqv828t4A4PQ5QpJ4gT53JDI/gLU
- 5/9QryG7AQGLfUVQnruy+f0PESYt94=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-From: Long Wan <long.wan@linux.spacemit.com>
+Hi all,
 
-reset() permanently set OVRRD_CLK_OEN and FORCE_CLK_ON for SD/SDIO hosts
-and never cleared them, so the SD clock was forced on for the lifetime of
-the controller and hardware auto gating never took effect.
+On Sun, 29 Nov 2026 20:32:12 +0800, Cody Kang via B4 Relay wrote:
+[...]
+> Their Tested-by tags were given on v3. Because v4 changes this much, I
+> have not carried them over: no patch of v4 has a Tested-by. A retest of
+> v4 would be very welcome.
 
-These bits are only needed during the CMD11 1.8V voltage switch, where
-the clock has to keep running so DAT[3:0] can be sampled after the
-switch. Add a set_clk_gate() helper, force the clock on from set_clock()
-when CMD11 is in flight, and restore auto gating from card_busy() once
-the switch completes.
+For those who want to test, v4 is available as a git branch:
 
-card_busy() is registered for all card types since the CMD11 sequence is
-an SD/SDIO path and the DAT[0] level check is generic.
+  https://github.com/OpenHOX/linux/tree/k3-display-v4-test
 
-Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
-Signed-off-by: Yixun Lan <dlan@kernel.org>
----
- drivers/mmc/host/sdhci-of-k1.c | 49 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 45 insertions(+), 4 deletions(-)
+The branch is drm-misc-next (5ce32a0c94a8) plus:
 
-diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 9f15cc6a4a8c..e99e972f006b 100644
---- a/drivers/mmc/host/sdhci-of-k1.c
-+++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -12,6 +12,7 @@
- #include <linux/mmc/card.h>
- #include <linux/mmc/host.h>
- #include <linux/mmc/mmc.h>
-+#include <linux/mmc/sd.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/of_device.h>
-@@ -163,6 +164,16 @@ static void spacemit_sdhci_prepare_tuning(struct sdhci_host *host)
- 		spacemit_sdhci_setbits(host, SDHC_HS200_USE_RFIFO, SPACEMIT_SDHC_PHY_FUNC_REG);
- }
- 
-+static void spacemit_sdhci_set_clk_gate(struct sdhci_host *host, unsigned int auto_gate)
-+{
-+	if (auto_gate)
-+		spacemit_sdhci_clrbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-+				       SPACEMIT_SDHC_OP_EXT_REG);
-+	else
-+		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-+				       SPACEMIT_SDHC_OP_EXT_REG);
-+}
-+
- static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
- {
- 	sdhci_reset(host, mask);
-@@ -173,9 +184,6 @@ static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
- 	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
- 		/* SD/SDIO: bypass PHY, use TX internal clock */
- 		spacemit_sdhci_setbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
--
--		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
--				       SPACEMIT_SDHC_OP_EXT_REG);
- 	} else {
- 		/* eMMC: use PHY function mode */
- 		spacemit_sdhci_setbits(host, SDHC_PHY_FUNC_EN | SDHC_PHY_PLL_LOCK,
-@@ -212,6 +220,20 @@ static void spacemit_sdhci_set_clock(struct sdhci_host *host, unsigned int clock
- 		spacemit_sdhci_clrbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
- 
- 	sdhci_set_clock(host, clock);
-+
-+	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
-+		/*
-+		 * During CMD11 voltage switch to 1.8V, temporarily force the
-+		 * clock on to ensure DAT[3:0] can be sampled correctly after
-+		 * the switch. Auto gating is restored in card_busy() once the
-+		 * switch completes.
-+		 */
-+		if ((SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND)) == SD_SWITCH_VOLTAGE) &&
-+		    host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180) {
-+			if (clock)
-+				spacemit_sdhci_set_clk_gate(host, 0);
-+		}
-+	}
- };
- 
- static void spacemit_sdhci_phy_dll_init(struct sdhci_host *host)
-@@ -497,6 +519,23 @@ static inline void spacemit_sdhci_get_pins(struct device *dev,
- 		sdhst->pinctrl_default, sdhst->pinctrl_uhs);
- }
- 
-+static int spacemit_sdhci_card_busy(struct mmc_host *mmc)
-+{
-+	struct sdhci_host *host = mmc_priv(mmc);
-+	u32 present_state;
-+
-+	present_state = sdhci_readl(host, SDHCI_PRESENT_STATE);
-+
-+	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
-+		if ((SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND)) == SD_SWITCH_VOLTAGE) &&
-+		    host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180)
-+			/* Recover auto clock after voltage switch */
-+			spacemit_sdhci_set_clk_gate(host, 1);
-+	}
-+
-+	return !(present_state & SDHCI_DATA_0_LVL_MASK);
-+}
-+
- static const struct sdhci_ops spacemit_sdhci_ops = {
- 	.get_max_clock		= spacemit_sdhci_clk_get_max_clock,
- 	.reset			= spacemit_sdhci_reset,
-@@ -561,8 +600,10 @@ static int spacemit_sdhci_probe(struct platform_device *pdev)
- 
- 	sdhci_get_of_property(pdev);
- 
-+	mops = &host->mmc_host_ops;
-+	mops->card_busy = spacemit_sdhci_card_busy;
-+
- 	if (!(host->mmc->caps2 & MMC_CAP2_NO_MMC)) {
--		mops = &host->mmc_host_ops;
- 		mops->hs400_prepare_ddr	= spacemit_sdhci_pre_select_hs400;
- 		mops->hs400_complete	= spacemit_sdhci_post_select_hs400;
- 		mops->hs400_downgrade	= spacemit_sdhci_pre_hs400_to_hs200;
+- the 16 patches of this series, as posted
+- the clock patch that Jerome Brunet applied to clk-spacemit (patch 6
+  of v3), which the display needs at run time
+- three commits that enable the eDP panel of the Pico-ITX, which is
+  not inclded in this series.
 
--- 
-2.56.0
+The test cases I run on the Pico-ITX and the CoM260-IFX, with example
+commands and what to expect from each, are here:
 
+  https://gist.github.com/codykang-dev/8289822363ed977d18aa4e7cc1e6f5c3
+
+Cody
