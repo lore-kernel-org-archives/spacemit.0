@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104963;
-	b=BouzskapmK1yqXyLxP7j8W0Sk5Or75iL9y+yWk0xpSbyDFHF8bNLwoPo1s7BUepIB7uW
-	 kNMoKUZuBef3WPtK4micW74mdeEaXkE8+5KL0PnKHKreSeXSdIHRDRgzDMMipHT6KGXGE
-	 YPAaG7ks7gbRMVRi8otkIEdTDVsPLJbEpzxif8iAnYT9ozRGS5Oy26TO0VXVNEDv5PRVi
-	 arycNStPNGm0gMfJRixCQY5ZEG4gC+kmcDYvzGa/WnG8LP/XUoZfkaDK88jp7iMbYnKrw
-	 1/E/IPldeNTB1AmT28yClHyqrM1Qn5+ZurLtYIOyh/mteI/eZh04aBwSifHMgUVcAcA==
+	t=1796104969;
+	b=TIR75/niKSmXVFZRLv9JzdPaIWNKmIQyVqr3eVIFMjEIUhryHm/vXCVidap6MrKt0plc
+	 pBOOHxp2rDNCC6J905hn7w44GL472kxRH8InhlDyTpKaurUDyRzpN2ILWF+76+tDSd8+X
+	 ljUFSWxCl7Spa7S1bSq7X5ifj91zixOICOmCjz9AiTVg9AifiB4rBMkOLfEsU4iTgnOtH
+	 hewF9lrGFx1trEDsl9H2BQq4OHFsmAIO15eue9zyjvJzK8B5DCgWtMHzCf+IFy26oZRNl
+	 MHjFatzv1jVuYrvKCEvQMxtH62UqU+bGrPb6UTGO/t4Nkejez86NRLK9OP9kgd3+vWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104969;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=bArYsUxdd0UJzcb0PvK/PUq4N0tnAAlShlTCLodaUek=;
-	b=He6rdBoPF/7iT+ssoNHyH+WnYjaqsqD/tA+rnlWh+lczej97Solu7vTBpwB9OGkpIaRs
-	 UMDl4l/+MZED6pbipWm5CkX3ggCCP64Fle5FjvzdNNLxqqPbnsYa1EOxEVQhwqgOd13pf
-	 o2ehfc2JUfG4T+gAfhKyvka+vT1FZchtRSDp2bT+CvhqF7mCopA5aAjz/n0JTDvd9hAvF
-	 iZ4YS7alKZfwETfl8k3osO/GEi4ozhs2Cd++gMUMtjluHxBleiVBrOj+RAYYaqd8qwca7
-	 yvFZi527F1HgroPdM36FlIwXtuxSA64dNhz0jyaXlnVXAWbBJLM5bqSwZp4+fyGJHVw==
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=9C52lpLiBLTqVNoMP6Pk+VG3W7y3HBDs9tcYTD0Fhy4=;
+	b=S1u63VzeAEeRx/aCBWVFtpIuXQe3PV2Z/KF3EJ1Ca50hEQ8scKJD5XfpE67snvj1U0NO
+	 8REHFho/MqUxmzma6crbM4Fm3xupFqLvQPFrj9JWTEoW9sF2sg34ucV84/Eg9WIERZ46d
+	 mFcBZY20j+0BOT/1ByR4YUlOqJ94wYYMj4EVbVUJPu0j5VL8F+hNf1XrMAOXoFSKtJ554
+	 PR2MxFvEbweQFol+SAvZvaDaYXqMBd7spquBkoNJsctH1Io3/sM9NZopJpPeW2B39mHMG
+	 ZMQTdNn33aP3I6zQy3q0j0Nrg6cKcAWT6R5Jua82uNjRdtcohyNioEMT8KzxGXYdUfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=linux.spacemit.com;
 	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=BuBP5WIM;
-	arc=none smtp.remote-ip=18.194.254.142
-Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=SHeqtlts;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E36B606A31A
-	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 06:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E36B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADEF8606A33A
+	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 06:02:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADEF8606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=BuBP5WIM
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=SHeqtlts
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796104917;
-	bh=bArYsUxdd0UJzcb0PvK/PUq4N0tnAAlShlTCLodaUek=;
-	h=From:Subject:Date:Message-Id:MIME-Version:To;
-	b=BuBP5WIMETgS5+iqOrOsxKtnPdTNMAoFoBntg0LPebYlSgUBBxGO9iI77MP+AUxQq
-	 Jrqdwut8PfyRFBUsm2zKiRbtc0gOj10qwyrDvx+1eNoTvRpksmnGPtQW3qySQ9n4zN
-	 0n7Wm9vAUArWdIklL/brRhGTcg6T8l7tnNY2y1Pw=
-X-QQ-mid: zesmtpsz8t1796104910tf8d8b777
-X-QQ-Originating-IP: m/usqWKrbosz4tJkUyDpy30w8i8MkKNyUfu/pTQJVmg=
-Received: from = ( [183.48.246.22])
+	s=mxsw2412; t=1796104924;
+	bh=9C52lpLiBLTqVNoMP6Pk+VG3W7y3HBDs9tcYTD0Fhy4=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=SHeqtlts+sCfAtqDkT0sYPMkGhstVj86eF8MDLfKj/XL8fXwl/X7tuVB//NQ36qvN
+	 XYvrkS4invIQO5b/nteiwtaoB42QyUIypa3psuxkV8CY8pq1NViZh3O4vr8cAWGfwU
+	 4ZkDeiecHQhvcfrOStRheKOE4bOPiGys9Zxywykc=
+X-QQ-mid: zesmtpgz7t1796104917te71f9376
+X-QQ-Originating-IP: 3hmhweGFTh+Dm2dv231nzPhOg79h2FUj/158hvPqhlc=
+Received: from = ( [120.237.158.181])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 01 Dec 2026 14:01:47 +0800 (CST)
+	id ; Tue, 01 Dec 2026 14:01:53 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2971281185710993564
+X-BIZMAIL-ID: 10261913326406226087
 EX-QQ-RecipientCnt: 19
 From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: [PATCH v4 0/5] Add SpacemiT K1/K3 SoC timer support
-Date: Tue, 01 Dec 2026 06:01:33 +0000
-Message-Id: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+Date: Tue, 01 Dec 2026 06:01:34 +0000
+Subject: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -65,13 +64,10 @@ List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNzQ6CMBAE4FcxPVvTbqGAJ9/DeKjtomvkJy0Qj
- OHdLRITDnicZOabNwvoCQM77t7M40CBmjqGZL9j9m7qG3JyMTMQoKWQBQ+tsVhRx0NjeUcVem6
- NK5XIcwe5ZnHYeixp/KLny5JDf32g7WZpbtwpdI1/fV8HOfeWAynU1sEgueBKZwAJSHfVeHpS3
- Y+HX/Vgm4rNTwOsLJltWhCtAnTiBJosS9O/llpZkG5aKlqoVSFKZTAxetOapukD4aiz6WcBAAA
- =
-X-Change-ID: 20261019-spacemit-soc-timer-cadf3088d286
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+In-Reply-To: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
 To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
  Daniel Lezcano <daniel.lezcano@kernel.org>, 
  Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -85,105 +81,131 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
  Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2858;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2756;
  i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=UjjwM90EYeRhX6FwYAmOeaSYeEjNtw4YurUJEqaSczU=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNl8Scfer/z2/IjIaQ2Xe0983tRyS7K/cy3Lq5zFe/X8V
- Ks59q/OdJSyMIhxMciKKbJ0P+DZVuATZVsgUOgLM4eVCWQIAxenAExEYBXDX3GHLfFWjt8XflTg
- /33livXLPde3Lgkpsd5adtTlt1743AKG/4HR9YcyuS5vmVc7WaBieoHzBx57jduJC1Ju7qnXmLF
- qIz8A
+ bh=TWUUxEaz342Ge9sbZBACWBfcGLPnf8wNgtYdi+ZPS+8=;
+ b=owGbwMvMwCU2g/N9w09jE33G02pJDNl8ScfP9Bs39hry/mQzPrTtg6iguoNDh3BfonbSm9ePi
+ 1kXp3J2lLIwiHExyIopsnQ/4NlW4BNlWyBQ6Aszh5UJZAgDF6cATOTieob/gauVY5guTJyc3KXE
+ c1tsqTyr0MkVLzzZze1mRGbeTOkJYWSYreHz465lySc2sbXt7Ev4jjBu4M/eJWDw85PLSpuuQ6F
+ sAA==
 X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
  fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
 X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MTI/6z+04aqClnb3L8JEznp3yYmEQvN3ZcMYl2jXecKUkhq6+UPPLRGc
-	899dqaup/y13T6hxlv1ethjFirEalbfHZYXJL1ZvyrgDcm8fSKhWHki1NMBBodoIuJmAMJi
-	8abgCUM5F1FGObuc2N/EkLYawDGHAP0wBnyAkwcP5V6K9n6RbHeuCu1ozesKYE7OuxM03qr
-	RbqjpHOLNXSS5/U/cjHMZ0iuNXbXGMZiwPEh3M4Ly7aMHK0DI53gFb/yZ/w7J2jq3TNDjK1
-	xPpBHjqWxC3I8t6NzuQhNiFIsoVi9Tsyx70W5UWPOAFAMt2m9OjVLE2LW90UZaVRvIX8uHY
-	wZUPGxMc+WF+p0k+3Q3NrKM1UrnEuwzBeGrmOZdNBC030xxt8aGy11+Rq/A/Jye1nLOGskv
-	qFLRHTOf+/4kAS/XqMMr2sQP0qEMgzCDX6MPPPkUNmQEz505ZQepcbtrbFKbPhjFyK7rF5H
-	l1Xg710DF2bjajJPn/KH/JyJkF21u8e8ptBdlJpEbfSackcETtKn/HRtMiariedWhk8Kt2u
-	QACxLhsOqCthjJr5gIwKbZMnMpgg6M3B1S2eQJtqcy2nPf5yK1vgZ/nQ1EIqqj2kw1SuXlS
-	00VdP85ue1zVKXMdpPncqq/+BebwMLAXXDPXbXP3oKofNQyr+/zSOsDEw8C8XUfjiEJ3T9/
-	ZPxNe/toAdycSq39TDdwOfqSwyYvBphRa/8hkC6gWKU7i3WJQOwFA/ZjVnLyKK1sRlvHM4P
-	Z3bAKv0lt9Sk2i0ZdeTWFNCpI1ezve+uzoK2cJ0skO2D+m6LNVGz+KGUWh3u363/C9Dq5u7
-	4C5GjfP7G9pW4yf0FMoo6/b+OQ8A+wsprJDXAqevJ9QatNbAsTI6UQHvDi2QIhz2ehJR3Uo
-	vkjElzDPR6+NAxylVHMqS6qAiXO4qYAi33ioA/pw68ME1W8/NKmMay3ByvdmkMVZO8XHpKu
-	dbSYRLzh+P9PVILGt+JbL5zXYS7nkIF0zWpM3bYCf6mcCPjMcmjoKPTph0RRg/MdQeU6gI2
-	aARM/6nqCXqlPRsNhCi97GHE9/HdwiXiQ70z4oC2jc2pKP7IR0TxbDM4vecYIErXQr8cEjK
-	60K7f4edqUV0q1y7DonHE49cu05tv4V458WXnWpFK4MkuCxcRbQuKg8KbayVqHeiA==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: OJjygrmAaYksJhAVsKdOF8MT67G3toNRIyKERrEm9nO/vlNHsQdjsWTP
+	oxs1j0+0DkV0HIAk0km0AAml2Alebkf/2JffBC78jWjqc5PQmAVagMWBPqKDc2mHgqHN8o/
+	IibDgfNmIDnj9s3lbMZbQuJbVAsmA1E0c42bq9FIn8CpT8yhoR9wM1rHZ3Hft9PFi/IHjhT
+	DIUaUI8G0a7FuJ4lnWW19XCsoBPpjNwy62Q0oPmAvsf7uZ8rBWQ/jPeTRhumjEET5jcIFo0
+	1M+tX0+WHmTCWw17SadUfVw6JqYZyjj3D5p6SkCHKoo7vTWgGvXkFCMI00DVuGUsrFL9m9C
+	KaLlFycJDPffM8rNhER4wXsc63dmMksjdMXFdPfFuV/+bctH2FvcEN0gnmGpi2K9Ag4Iv4M
+	sscAtzJO+EWw1bwcY3+yOYAHSQIIdA3B/OqzCrfdAh5QofEWp7Q1aA3h5cDZYB4G0/tSlJz
+	LtgqaBCpMzeK5i3t6khTKCudEoKNmkPEsQdIOjBioqbdfdmxMWgwDjH110p5xn2AiJa0siX
+	DFRQec4hQmoCjCfldAPtGGUEO0AKcCP8K0KGnVuPkXNsWswcoix4bhGI4/ZgG6CrHeP5k1t
+	Cpa6PcPUJbZX8LOiYaWdaYp0Ta8iZKaAClqeK/7oYPuvv1AVyNoWyrYHQ1fQ1ZJWxp4D80G
+	ZuYy5YNcD96pfUsm/846iNJMUy990a83L3YlMl1m3NNO1UNRjfE+S2oVZ+kTO3xclHq6ZtK
+	+Ve0YuHfDqEszKXW/JmyRyT5c08AKnubrenyPAvSE55aw9qlk+059hFyQxYA1SRf95L2nSm
+	w87YSMUf2rO2aYfI6+O5hpaKuXkCEnLvDNdW213BdpD3jyeK/oGcJJLYXfIvBCbt57gnGFz
+	qwTQcFrl3clrjNN6GNgfktnIlled8j1n8MAOCoA7fA4EYoV/FwNrSOzTd6WdOxCwvpjSK5+
+	jfrG2Kl028FUAjoZhnvMvxQ2m1FwPfINMmKyIYJcvKY0rSUZy7H82CvyNVlSV1JyObXi45m
+	xm1aES8qgLcIVF9avrynubD4bIgW1N/Im5vO6CT0X7q/3/u6SWTGSfsWr6t7hwHqsMnzHwQ
+	dD+tHcCdgNJ8sGc1FEI+psBuqgaBH2iU+f03EafnqTzd1ldzqCdc8c=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 X-QQ-RECHKSPAM: 0
 
-The SpacemiT K1 and K3 SoCs have APB timers that run independently of
-the CPU cores. Each timer block has three 32-bit up counters, and each
-counter has three match comparators and its own interrupt. A counter
-can be clocked from the functional clock or from the 32.768 kHz clock,
-and can run in free-running or periodic mode.
+The SpacemiT timer block provides three 32-bit counters, each with three
+match comparators and an interrupt output. Describe its register range,
+interrupts, functional and bus clocks, and reset.
 
-This series uses counter 0 as a oneshot clockevent. It is registered
-for tick broadcast, so it can wake up CPUs whose local RISC-V timer
-stops in idle.
+K3 uses the same register interface, so describe its timer with a
+SoC-specific compatible followed by the K1 fallback.
 
-K3 uses the same register interface as K1 and falls back to the K1
-compatible. Both SoCs run the timer from a 1 MHz functional clock.
-
+Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
+Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+Tested-by: Anand Moon <linux.amoon@gmail.com>
+Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 ---
-Changes in v4:
-- List clocks and clock-names before interrupts in the binding and
-  DT nodes (Sashiko)
-- Collect tags
-- Link to v3: https://patch.msgid.link/20261125-spacemit-soc-timer-v3-0-e6390f3ae4a6@linux.spacemit.com
+ .../bindings/timer/spacemit,k1-timer.yaml          | 71 ++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
-Changes in v3:
-- Drop the unnecessary RESET_CONTROLLER dependency (Philipp)
-- Link to v2: https://patch.msgid.link/20261117-spacemit-soc-timer-v2-0-9264d0ea7755@linux.spacemit.com
+diff --git a/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml b/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
+new file mode 100644
+index 000000000000..769cb78a8487
+--- /dev/null
++++ b/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/timer/spacemit,k1-timer.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SpacemiT K1 timer
++
++maintainers:
++  - Troy Mitchell <troy.mitchell@linux.spacemit.com>
++
++description:
++  The timer block contains three 32-bit up counters, each with three match
++  comparators and an interrupt output. Each counter can use the functional
++  clock or the internal 32.768 kHz clock and supports free-running and
++  periodic operation.
++
++properties:
++  compatible:
++    oneOf:
++      - const: spacemit,k1-timer
++      - items:
++          - const: spacemit,k3-timer
++          - const: spacemit,k1-timer
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: Functional clock
++      - description: APB bus clock
++
++  clock-names:
++    items:
++      - const: func
++      - const: bus
++
++  interrupts:
++    minItems: 1
++    items:
++      - description: Counter 0 interrupt
++      - description: Counter 1 interrupt
++      - description: Counter 2 interrupt
++
++  resets:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++  - resets
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/spacemit,k1-syscon.h>
++
++    timer@d4014000 {
++        compatible = "spacemit,k1-timer";
++        reg = <0xd4014000 0x100>;
++        clocks = <&syscon_apbc CLK_TIMERS1>,
++                 <&syscon_apbc CLK_TIMERS1_BUS>;
++        clock-names = "func", "bus";
++        interrupts = <23>;
++        resets = <&syscon_apbc RESET_TIMERS1>;
++    };
 
-Changes in v2:
-- Use named constants with comments for the counter sync latency and
-  the minimum clock rate (Iker)
-- Link to v1: https://patch.msgid.link/20261103-spacemit-soc-timer-v1-0-36722421db6e@linux.spacemit.com
-
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Yixun Lan <dlan@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-To: Paul Walmsley <pjw@kernel.org>
-To: Palmer Dabbelt <palmer@dabbelt.com>
-To: Albert Ou <aou@eecs.berkeley.edu>
-To: Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-riscv@lists.infradead.org
-Cc: spacemit@lists.linux.dev
-
----
-Troy Mitchell (5):
-      dt-bindings: timer: Add SpacemiT K1 timer
-      clocksource/drivers/spacemit: Add K1 timer support
-      riscv: dts: spacemit: Add the K1 APB timer
-      riscv: dts: spacemit: Add the K3 APB timer
-      MAINTAINERS: Add entry for SpacemiT timer
-
- .../bindings/timer/spacemit,k1-timer.yaml          |  71 +++++
- MAINTAINERS                                        |   6 +
- arch/riscv/boot/dts/spacemit/k1.dtsi               |  12 +
- arch/riscv/boot/dts/spacemit/k3.dtsi               |  12 +
- drivers/clocksource/Kconfig                        |  11 +
- drivers/clocksource/Makefile                       |   1 +
- drivers/clocksource/timer-spacemit.c               | 317 +++++++++++++++++++++
- 7 files changed, 430 insertions(+)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261019-spacemit-soc-timer-cadf3088d286
-
-Best regards,
---  
-Troy Mitchell <troy.mitchell@linux.spacemit.com>
-
+-- 
+2.56.0
 
