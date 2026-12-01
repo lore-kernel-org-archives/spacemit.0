@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118965;
-	b=Pl2pJEMQKyMXmVcDSEAF+e2ZD1PSnu3ifkLk8SLBE38m5UAds+xXO+sp/dR520FMWuep
-	 qHONHX0G7giIyIe45JnBbrrcWT0+BOS6goDH7i35sB+yvQwsky02gKGIDG1T8Bs3ojlgB
-	 jWfgKBjFW6LV3Q8k3zpOcu7+Hms33kHapwpJSgfPISRhIh1JFwys4E9jwiqbPIa3VRvn3
-	 AfD7wglIGcvrMXHd/fbvDXmsS/VkG02a91eKF0B4a2Hnvn5LxGUfGBjm32j1r/F9dgXH8
-	 GIkMSU0ZJoZdmEQlGIz7coH0djxILwQJdGzL8F24ZUdhCJx/fEzr108beX/ins9HyxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118965;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796122421;
+	b=IOeUhtnwIh/qM5AxKMQ39koGrQLs4gki5+2EqmN3t47rtvenn4OhKDeqSPrl8rxEyNi5
+	 TY1g8WHSjRu63JgLxyKOdimHnbUfiYD2cmkuJTFHIVQK/fTRFhdZorskNPzh0gL2V3l26
+	 Lm3Y+cJzVmAOn2rHx12Seom6gNeQiWWxwx0uTDT4t6OZsNEngUNxQiM1PfvCAFKnb8TQb
+	 Xn6HtLXQVnAylDnAog4ZJuNR1+v9eGu7Ol0f33OX1GUIAsMw+C0PEUwypRrwP7uXr15FE
+	 uUdnkyB4TfrRrNqBlgkHhTKdeOpnORkpullcQKLJS61bKuS2Pw3wodR8v2GD0muLxWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=DnvFWrG9d2887cTwBEs9k5oC9nhNKfQiVyrcArmbHag=;
-	b=YB1O8VfRRGZVCN19GccZzw7WLP4Jez+2RQ8eFMN2IzmUoaBb+fQYVnNkXUhjgqWKxuim
-	 2Ql9J1GXBdTjnkPABRDLIlsNzlzpnTOJaCaH1bXloXRSIhfGNq/cqiGdKxSBM8Q3PNB8u
-	 gAFMLmZ1dKxM/7qCvtYk1T2EqGTbNxFOinLxzF48ZothmqMircCwtxV5hc2EsT8Jo/PfU
-	 +MPUiNjZ+iGqBd0MVPvFnxn6rF2cryXKWNULhWaj4xgBSbBLpm0kAwsKlZN+fyQuoYKoM
-	 ph9Gom36o7mhPSRPyJRr+Cp9yF9qN8bQrqRC+QPVXvwXIWXu7FOZyPf1iLanFvJDsog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
+	b=MjODvLijsZbEshnOBqxXXGISUPG7fwGuYahoFSoFwp1vnUqrUhKgDPE3jwy8ieWwgZwW
+	 RDWDt1NEX9vr+HZUZ+iywA3ugMJwAdrruFUFD7ZGDzI72U/PDsUBuAAuQeQodCTDxBJK6
+	 GI7VxVz4gNL62Rz+N/NGfQLtQA4U+AQtSt+9lK8hVnht0bONFRUdgprTCVxsmVf6NzQnP
+	 e6Z6BK0/AhOKl4pfqQXMhDXZZATCPnCR+DSgPxnMfjMARSLsHTJt9xbM9QB3QWQ/NBXwZ
+	 CWiHQ2EmXIh9hMlqKxjxsIIoEhtlAEg5AubZaPvU24x2K1gl6k/q/r4EUZAwmpf6Q2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVE38c0J;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUMjZgeZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD540606A33D
-	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 09:56:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD540606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C94606A31A
+	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 10:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55C94606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVE38c0J
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-89d6bd67045so5358157b3a.0
-        for <spacemit@lists.linux.dev>; Tue, 01 Dec 2026 01:56:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUMjZgeZ
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cded697ba49so1780858a12.1
+        for <spacemit@lists.linux.dev>; Tue, 01 Dec 2026 02:53:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796122420; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ShoCe6/90BQtylBPmqNzgDxrD/lhVcep5cKh+gHsSIHRXv4pkTOurzGBlukFw3yjGC
+         U9RlSbFMalIzt2nSyKNb//Y31NdT1YVaQU91mRWhVlyM9NQy1KLjJqRZTneJmIcPOHab
+         f794x5S+nFrEDKt16un87KEFPFS0ozB2aYxxxNAn0k/CTAc3tbzA2HR9btMP51Dt2aUa
+         t//6zCKyBTu2yGpOmiLnCvakkXFRUbwQJ3VvyqXkr4ADNNHgjL+suJqaUKHODtL1TAc4
+         xgm7Nsi5J4884GyLKuDz7eQgXUkUa34w372nHIaBhLrTWkef5CPjPo8TeBNYBRK5zV4E
+         vl0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
+        fh=wCIOpJQyiP8VeZlolNoA1XO9FW23F1OuwBl1CikaXV0=;
+        b=n24UgORI+X+S1eJdVFLNMcSPSiA72K0OhpULUCRgmDgbMxsYDGB5c9kxG9dT59a7SJ
+         65HLhREV0AzNWE64y1OGN7i/mmY7jwooYND/lJnia7lK8kis1XKWprOg5QeeY5QxAKJV
+         fsJ34EFMFpIZDICcorLquPZ43EhZW/7xkG0ij69dtqsXPmaIdOxoVqTWr1h7bOI4TVaX
+         2drx0L+53Bdzu/Xu8UO4B9bJNDn116lUvoZAFTo6tXzSIgNwZYLX0WOcOxwTzAdOOIUp
+         Od7COngObRkfGx07T9fvMencGHs8YJ0A1eOYGfIP8Au4Uhj1mJt+2uP8nO6eGDPoA9IA
+         8/ww==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796118964; x=1796723764; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DnvFWrG9d2887cTwBEs9k5oC9nhNKfQiVyrcArmbHag=;
-        b=RVE38c0JNRTEO1e7MtJjfhC5W3oy4f0HVf+3DRnO82bx4PvRr3II1qEqV3ZbI0gdyz
-         bqDWhki/v2DfVM2UDYqhaAm6PgRSG9O8lQyGzLv+z4Ed+ciaU126u26KslUisGyZ0KJJ
-         4HnEs8tqghfuoIgpWE7gqOQI9+gR3CSHe07pdH2F6JpHRtLxe/Um2sBAhwq4bLqIMjA5
-         rfcjXIWp9RvXJUkLZlftDmz8/V5JiizV8h27N5TtMt0yL4hbgXWl32oN/JudT0ehiXU5
-         xnruobzimbItCBXkZhor1xgwOiMggLuFHQF5EOQdWkLDu3do46izZ0Ja4E3qsiJpYiA7
-         NKvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118964; x=1796723764;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796122420; x=1796727220; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DnvFWrG9d2887cTwBEs9k5oC9nhNKfQiVyrcArmbHag=;
-        b=ea3iC/MRNR2GYgprMuwMIL+EgtjQ5Tft3pO6TM40kWO4pyk7s7dxOl+PbOI3EYxZpW
-         fKmFu8CAfaDbr04NXmryyhhgnDG3QotpIDFGi+PX135t5cmjZfoWVOL7/RESmg8n1koC
-         XkGQxZADJQRoX0MAWx19Ikd0NxIbRVUC4V3d4kR/xAl6rkW0f/9pXwN1fYa2qwZPDaJv
-         yYPjUj30NWeGj7QLPzP7Le6Ds0VbfQtfA33E5GoswSI9DvYij7iuIoNSlcgshz7bOW8K
-         8f9gKI2jqKl3iSx3oc8sxsIlkUsgd3mnXiCkNXHPSOYnE0VHW/eBoLO27UUwue+v9AZu
-         n7HA==
-X-Forwarded-Encrypted: i=1; AL+hErEE8s8d7e9Bv9WfFYHvd8r1nphBxFbGGHj5tNYYPwSXqEz/JtL1Feo71h98yEYs/WiVazSV5sECug==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/eAY0BB+GwIdrIVJcBucsI6jx/v4Uj8W31yqWLDE74bIYlk0xs
-	o97swziFAlMjgxO/6Ik/RRwMqRNVAAATHtH03GhUXE+yPeeQFq5Bsm7f
-X-Gm-Gg: AZFdTZfA7BwBFcPbDb4r8mYyNpJSw4C9rrZrTPl6EwMNmLlbkHWst8OJbEcR72Ak64b
-	rls06fA2WHTHaEtSD/cpAD7F03SlDzgo/XHIo7dV4Lfqi8rrTOYyv8+Co0Ne0fVSSLTqNozbNjI
-	rhUF1qGaAeU0QtDV6tmAcg8BDQKO8zRfeGpd1Hh1Mei8W4C1K+3idPfJ9xgQ6SuX5guYrWhJfp/
-	KT/vUpQWKx3trgu/b9NPqOy1ZJB+w/msWP4KCUQhyY3P/V9ttU2yU5yxgbkS0Aj6NkO28n5RSPf
-	pt14A7LZ0SarJSNjNQTzZU74m3ZZFjnr8sFFEhCCkXTMdNCajtzaXp2TpO+B8djGrlZwO61VsBS
-	1eiEIMzj9CzIIjfBPKcOEYZHTJzvwTHvOuHF/uA4+nD332TjV9LR86dJogTIe7o4KwOZOePKT2w
-	M1yPMqRvXeiPrj7YOJyaT9e4dQJl64ubVe3wt5D1q3EXdDass++oa+88m7J6wiONkclGyKr7Nwm
-	z7BGmBqaJd27DBtZx/TO/L8bQNQv0tKinGuol4AUTLS60hLKs2wo4QHoKUCMT0zZ9QHCpPxk7b8
-	P5mo/C1txwjQBLhwh3+9c3M4
-X-Received: by 2002:a05:6a00:1d99:b0:88d:4241:9fa4 with SMTP id d2e1a72fcca58-8c87c486ba1mr21386225b3a.11.1796118963933;
-        Tue, 01 Dec 2026 01:56:03 -0800 (PST)
-Received: from duge-G3-3500 ([138.199.21.246])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4c43bsm19023321b3a.26.2026.12.01.01.55.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:56:03 -0800 (PST)
-Date: Tue, 1 Dec 2026 17:55:56 +0800
-From: Jiayu Du <duge1256@gmail.com>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: srini@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, dlan@kernel.org, me@ziyao.cc, aurelien@aurel32.net, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	p.zabel@pengutronix.de, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/3] nvmem: Add read-only SpacemiT K3 eFuse support
-Message-ID: <22wk65eoc3uetcif3s4tmur5mtmvntrfgbcjo4wbt4d34tgu3l@bheabe7v64w3>
-References: <20261129144250.3212056-1-duge1256@gmail.com>
- <20261129144250.3212056-3-duge1256@gmail.com>
- <DN8BH95I9G6U.17LCLAR9QRLPS@linux.spacemit.com>
+        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
+        b=jUMjZgeZtx14F3oDiCEg6eURHvyzijJ+m04qsmfUQKb2lObA6w0cJuoyVFixt66hdo
+         wtuFSiVyTjE7Ubp4D/kJ6RAvD5cgwnVQc5TkQC+Wwzojasz7I6tqPija7ap3KsxI+Nw5
+         gEeuWzmkZNhpUjaqkFo1Y0fF+G85VzrsQSfEwn+eK4POTI9yQlkBB0wQRXmdq0KHY3ls
+         kOIJgKNztzA1rDyJNtNXD7KEpf2lVRB+ON/3dzYxH9jKTBl7aMDdtV9bkj2ef38AWNEj
+         gNNNyLsdUjiskeEUf18JTKgR1SDbHZb5RrLJ7uP3zrZ5UeSHk64Y9Mh12LectLyHJYow
+         smNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796122420; x=1796727220;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
+        b=yO1cbcfy2cZy51DpQdzwfTVJtmcQtljbia6m8efbiMJvBFafSRndJlcD7DpUYrNQBI
+         g+i5/cAl9iAYHgW8aF2nME4r6igvKpQUDo1Gd9nfu4IkuX44LFhCV2A5dJPyzLLOqbs8
+         bzvkOeV4r9LEGOfcF+b+AAsqDLHKfqpGGdYiyyxcOfw7E/jibw8qBITSBuZ9GdH6TJku
+         uYCIX9gl+cFHMmoB+ydGMlPhlqe6081zZxF9wVSQjNqo5ke1GUQ+0fbyOmElngk6Ctcu
+         XkJf018PtA+7TtT7A01g8LHUatwK6bUOMTVqJHnQ+d3MRxdb3DlYSn/fWEUHTyW7x5kf
+         t/nA==
+X-Forwarded-Encrypted: i=1; AL+hErGZ56xU19jprOxOQVQhhW6hKu+Dl+ObDOiJCQ7tGxnxb2mqWxgGvTDu9t43LZcsT3T6+Y6NVW9kxA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/7RJDNtaxlQl5ZKHAW7K8zIOfJAYD3/f57yFd5R3JYZ5Ucez1d
+	WAVKgREgJq5PK30V5zspn/nzyaJKQfVjTe19OIwBTBT7mYzhXnp4CblJ9kIy36yjGnAWCVwaLA6
+	25opzdCjgDaj1qD3WtKG8JzeIvGfjkHM=
+X-Gm-Gg: AZFdTZdyocqDJfqViLk7LRZ+EeJlawD2Ll/E7p1ch05EyRsX4wKvaA7nK+XSxlotgai
+	YBhywUuSEuqZQ+m0NBFGRAk63Xedekav6Ukv64IsPGebCVfqxzvwaOM/WHxM9tXMP8O7+fiCKMx
+	8CkLn63G05PnmTV07JJQhw1x9K/hOe5LmyO7tcFalIH65LQ1WFi1b+pQXnPPJ4LpttJVQhwK+Z+
+	kLVpg2WPJjEyW9qNtDFFC8edbxxvuaAEi1MxU4KS4KEO65pMu8YdTvqym7kQujmrT+QdGhVT4Gf
+	1lDW4SptTdDoHRR8eVq4FL8HOK4o/UF4es1sA7NasJNho4NOJwf5XtAHTx7Dnopk7OSvgcpNh1V
+	gWM27XrpODkbg4VGukNS373jhHOBNAzCGnfqc4g==
+X-Received: by 2002:a17:90b:3d50:b0:3b4:d312:8fb4 with SMTP id
+ 98e67ed59e1d1-3b4d31292ebmr26119059a91.43.1796122420493; Tue, 01 Dec 2026
+ 02:53:40 -0800 (PST)
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -101,39 +103,60 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DN8BH95I9G6U.17LCLAR9QRLPS@linux.spacemit.com>
+References: <20261105103125.2727341-1-chunyan.zhang@linux.spacemit.com> <DN70HEN4EFL9.RHMQ0H4T77RG@pigmoral.tech>
+In-Reply-To: <DN70HEN4EFL9.RHMQ0H4T77RG@pigmoral.tech>
+From: Chunyan Zhang <zhang.lyra@gmail.com>
+Date: Tue, 1 Dec 2026 18:53:03 +0800
+X-Gm-Features: Aa3M54oKVnFexD_SO-JyNStb9teBHLPXmTkIoUtTyUytHWqkreh3SaqMP6C4ASU
+Message-ID: <CAAfSe-uyETDTxp4zyLWbLHAiRhtmz=AR_N3bOPhY_aqA8OYCwQ@mail.gmail.com>
+Subject: Re: [PATCH V2] riscv: dts: spacemit: k3: add USB3 port A (DRD) nodes
+To: Junhui Liu <junhui.liu@pigmoral.tech>
+Cc: Yixun Lan <dlan@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, spacemit@lists.linux.dev, devicetree@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 06:04:18AM +0000, Troy Mitchell wrote:
-> On Sun Nov 29, 2026 at 2:42 PM GMT, Jiayu Du wrote:
-> > Add read-only NVMEM access to bank 0 and bank 7 of the SpacemiT K3 eFuse
-> > controller. These banks contain temperature calibration parameters and
-> > other configuration data.
+Hi Junhui,
+
+On Sun, 29 Nov 2026 at 01:15, Junhui Liu <junhui.liu@pigmoral.tech> wrote:
+>
+> Hi Chunyan,
+>
+> Thanks for your work, but I found an issue when testing this patch...
+>
+> On Thu Nov 5, 2026 at 6:31 PM CST, Chunyan Zhang wrote:
+> > Describe the DWC3 controller and its USB 2.0 PHY for USB3 port A
+> > of the K3 SoC.
 > >
-> > Banks 1 and 2 contain the root key and SSK. Keep them outside the
-> > readable NVMEM ranges.
+> > Only the U2 lane is described: Port A's SuperSpeed PHY has no driver
+> > yet, so the port runs at high-speed (maximum-speed = "high-speed").
 > >
-> > Reload the shadows during probe and cache the data for subsequent reads.
-> > Use a 512-byte NVMEM space with bank-based offsets and keepouts for the
-> > other banks.
-> >
-> > Signed-off-by: Jiayu Du <duge1256@gmail.com>
-> > Tested-by: Aurelien Jarno <aurelien@aurel32.net>
-> Tested on CoM260 with both the vendor firmware and a build that skips the
-> eFuse reload; nvmem contents match the shadow registers
+> > On the K3 Pico-ITX, Port A is a Type-C connector behind a FUSB301 CC
+> > controller, which is not described yet. Nothing configures the
+> > FUSB301, so the port relies on its power-on CC mode. Enable Port A
+> > with dr_mode = "peripheral"; it is device-only until the CC
+> > controller is described.
+>
+> In my testing, this patch alone does not make the USB gadget work unless
+> I manually run the following command after the kernel has booted:
+>
+>   devmem2 0xcad30040 w 0xA4080401
+>
+> 0xCAD30040 is a register in Port A's USB3 PHY. It seems that even when
+> using only USB2, the USB3 PHY registers still need to be configured,
+> so USB3 PHY driver support appears to be needed first for the gadget
+> to work properly.
 
-Thanks for reviewing and testing this on CoM260!
+I re-ran it from a clean environment and confirm your finding: with
+the DT change alone the
+gadget does not enumerate, and writing 0xcad30040 bit[10] by hand makes it work.
+So the U2-only description is not self-sufficient, and my earlier test
+result was misleading -- I was focused on adb usage. Sorry for the noise.
 
-Best regards,
-Jiayu Du
+Please ignore this patch for now.
 
-> 
-> Tested-by: Troy Mitchell <troy.mitchell@linux.spacemit.com> # CoM260
-> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-> 
-> -- 
-> Troy Mitchell
-> 
-
-
+Thanks,
+Chunyan
