@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122538;
-	b=OOi2CxAXHaZXkfGZNoLlXl7v4wX7tbDp5luOZU607hyXmgm0+rpYdRgnTe2AZGhA0rv+
-	 teOXVlqJaKpn+S1C5Est6gCigMc/Op7buvQyBgKnlQqhVJwlDn3wh5NWQGA7qquvWx4CK
-	 /dRMbmD88TAj5unvYCBa2i5W/Qu4iJswNs5pq23gexPSi6RFBg1wuQl0neae/esghM7xZ
-	 YCG2UmKUvMbKPRdIRHG17La9X4nuEGwD7T6X147i8+BiNF3u4z13zMKx3b1UQyagdcubo
-	 kzzZhkYHvZyxs4RDU3O6zM80v1mDWYq8z7tvLnvu6Xj1y/YT1U7nAayB+J/0C4pSkbg==
+	t=1796122543;
+	b=kHU+FUkkKP7atBYxnkfmZ3xMv6pvOGYb2POLmpuPbU/Y63qUmZtoJ/JTeJtTPLaJinaA
+	 S4HzkRRZ0do1VyHFAYSuCxqb0hqR8SnVJLTiEkZ3wiz+snopHrDvPtLBg1Fx8TIARsAgE
+	 e/ET5xWrsF7Lv8mUj3CgQPYuQfcufWJzm8AlEPWf94PQ99qiR2fmNZhc7ajwgc3naWLVD
+	 Pvxz/A9o3RyDKb4/E7hRoxefytCUP/K39N1zif1UwWIPgD+N3hqe0WnX1IvFnHnrEv6PS
+	 s0FOV0WaaaUpKciL01adTa/T8gk4sXCvFKT+44GLWV/JZrA1qK1Kp6TT9UBkrTdzMmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122543;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=FmDsnmbnFrIC7notCCQoZIgdYIOQ6VlXib7+K9zMaDM=;
-	b=g89UXT3kT9UbmRZrW8z/q50tchABZOi+Jziu4dq5pC7dr2L08xNypUFrBg8T08kRPYA2
-	 oRvws4nKag5KqkdsvDfPSDRCDoGc2b54KW1nNTjaNfx7/RMOFLkiu/v3vSHkWgu9j7+KP
-	 QRXnwG6TpT25J37Ttn+XYK4QUG200nJAB4bKJeTnY1giXaS4yLQZRToQnnAD+RSf+Oocp
-	 lFkLC0hWWvcP1TD1kUabJvr0sqOvW1cigrgGlawG0KC19BZ80v/BbXr7WShl/LiGiqRl1
-	 DLw2WP9Y2XGB8LQ/NNVUhn7AXhFjGjWFFyTMl9HTctAso6ES3ZVYVzork41u/PhflXg==
+	bh=AU+2+aAKpCKAG2TjhVg9oZckgOB7m6UMAbvmrsviRm4=;
+	b=tQYJE9F4KA7vGxQcxw7rqVPUQtN1odLF3QenWxEK7Tmkzx5e1wSOfnC4XfmU0cgG9GCx
+	 pq93WFOYsCJVC54HgzMfeMelxPf7I5+sVEG0N7NFqWOaQA77yja0NopNbvnLEaZtNTjii
+	 zd/uhEnBOeFnZyPVO80g9ZXOVN2ODfKa/EFbn0fKMJ8xGIQsM7uluEcsWAjf1kBsZE1yD
+	 wjc3sWL8pMbjhBxsM2/7+yGB73vptHUjvNOTp3+jTwUJAVanwfoh9V+jHQQCdaF9ZjJIo
+	 ns2D+dnHQaP5uqORSCI0QJ2M4BjJLA0l2aHofy4yZSi6e6PtWZqN91Gzh9G0uWMMtBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNDOP9n8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aO0CUJxt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C8C606A320;
-	Tue,  1 Dec 2026 10:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F399606A32F;
+	Tue,  1 Dec 2026 10:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNDOP9n8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612831F00893;
-	Tue,  1 Dec 2026 10:55:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aO0CUJxt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37FB51F00897;
+	Tue,  1 Dec 2026 10:55:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122538;
-	bh=FmDsnmbnFrIC7notCCQoZIgdYIOQ6VlXib7+K9zMaDM=;
+	s=k20260515; t=1796122543;
+	bh=AU+2+aAKpCKAG2TjhVg9oZckgOB7m6UMAbvmrsviRm4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JNDOP9n8DXQc9NSilsC5589521Cpr2dPVYnVrYBup+okTZq+/Cx8B8JBI6mly1YFf
-	 2gq0diXsnVxBZtHeYRC82u/FXuY4ZnQmCINIEK+/unJdl2mFp7GIXmKy08jO6ER0tU
-	 +Z/mUnM54wvMlbvyF/KGzZnoR/qNjHXEnDfZWbgcs74lzP06GGWzIPPLyiwt935VWL
-	 PuplElhkXLN9KNrI0m5HRc5nmjDnGEsvyIoHYOiZw47/3SojKqaWJB9a23XGDJHeN/
-	 KbJUq900N737cedQXzY47SZnXQ/PMMFMr2IY50Nh9k7XC4dDYeDfd210ezy+MqQXj6
-	 +ZkdnSiFI5dRA==
+	b=aO0CUJxtiRIo8FmP7FZh6Amu/13c3QCqJ8VuMR70UFzmmBI2Oiwo02Tp8fHJ0OFDR
+	 vTzFJHo8OFKXmFYgxGs0n4JlIElSN7Al+Qoeizsc8ZsdDcYpxihwIwdgeyQd/Zvapj
+	 bvF7yxZ4Wdn9YPvr/xnruJhQTOJS8+vL3lpcSuG+EnfT0E+IZj122Se1/TRuGLs46S
+	 oxIDHgmtdmdNsfx3zT/6pinIffrHnEc063+v9YqwwuWa+DB+1ZzTfw7q4pTzTbnW9n
+	 +kh03pQZRl2SJY9Wx3aXz0OOkL++nXZyFbSka+/iwq0KEwVSZMjTEr8cxCRRvz5Rev
+	 FbY52fDS///sg==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:42 +0000
-Subject: [PATCH RESEND v2 3/8] mmc: sdhci-of-k1: Drop duplicated voltage
- settings
+Date: Tue, 01 Dec 2026 10:54:43 +0000
+Subject: [PATCH RESEND v2 4/8] mmc: sdhci-of-k1: Improve power control
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-07-k3-sdhci-fix-v2-3-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-4-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
@@ -69,48 +68,51 @@ Cc: Long Wan <long.wan@linux.spacemit.com>,
  linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
  Yixun Lan <dlan@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=984; i=dlan@kernel.org;
- h=from:subject:message-id; bh=3puq5OFtO5HI5QZQ4nL+3Hx/CZvdFgwkQP7kD6RHS3E=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeHTUqbGWU7+NW6qP7ngFvJIe5wM5FazgOO4
- QI3kZdLpmuJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nhxsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1065; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=bGtE5+romsUh+Sad1pDbHy6hMRGj3+ZqI7UY2fL/7Ew=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeKRy7NocFyRIbzovy0/JLZdLQArNtrreqQu
+ 5/OA134RZSJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nihsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+3+NQ//YZeBlEQlOe+yQp5Ue03nche4JC8iDLMQXCdJnTYsHLq3YUVBHZDXR
- xOJrzeMJxjMcqXqRKDe9g5oEWr0VsC2KL4418kiI8BRLBq4HMOcrHcAzdB328lk7VEc+/lxSxVF
- ygt2p3zZvisS8H0kKAd/OV4Rg1iEZyUx0swp7nD4flBobd+sSq4yrhfoWHoiDQ5fHZKWg/1NWsq
- kCd845Jk+pT9QDzOlWQ99+0OWfFxFOSNtvxs2yhhEjUayd4K8nQ7Or89ZCNJtW9QJIJOhEVA3Kt
- usxddmXvoBOggioJuDRciFGXDaRnwQgFTdnEmzpEYCCPbooNgx/GaX4oIiJVLdt/kYyng5zYaC/
- soVSQpxg7Hw1E+CW3lWJe8IMJRJyNKZR8lwqTnXb/G73KEI64iNN5PRPe0fLZ+mx7jRIs2f/omx
- wA0NwHeHMk/+16FCWVnjKzHkMyFuzJPZdbNELx4wKlHjOT/pEo+IZ2Fcao5TW3V2wPST9XJefYB
- EGR6XVG9biF1NhFGBpL/FV7mEILa06Lgp75G13MN97zmtj9QExTHgDcokMJ1LI+UOmB58i23iRa
- Xw33yf4hrT0k2eiAizR77pD6h2t+pVmb/i5L15et/X2LlcLwwf+X12KDySG7GPa+epnfWMYeaXY
- 56rSDiXuXHb3wmDniCgJLJN6UVGY4Y=
+ QACgkQMarqR1lNu+11Rw//cTigX4PMzWeS9Zajl0Dzs919yE5NjAIjz6OQbZezr04atXqGjTkFR
+ 6tWjU8RmcNFGA2YGzDpnYzwaC/9HROEYx8KLuYUDbljzF1KmJytjs3hYCb+Kl2fVNsCM8odJiPy
+ PPAzalGCPo1TeXXNkCIr6PRD3D2dxaG8MIFY2AbjiUFFvc+XXElQ1ntGzJyG116WAY1YIqkM0/v
+ cWLH9q/HYObJ9424gysIo9ZF3vuDuhEXLkw2tErUonG3QecZNkvNa/EETcvnqo+EJnYqJn1rphz
+ 9ymkNzYsMXiZvW/XT4bnSTMh0Gt4C/DJ8XRoagsPi18H/Wot3hIzZJ8RRamddlnA3V4+Yp91lp6
+ tFlh45RE5y/QOqpr7Fs8CNwiCjj5W1GLU1+hozSHCmS/o5gMGOb73XpA0zAH09fRWsNIYO50sUP
+ lufiZlC3HS1RB1miZqcAeMynJPrBxUx3JbJY/O66g7E4VtPfV/WzJSzcSo63J8qWYn7t+YdllZG
+ SMK3huKalXaBcbVPG71+lSus20BO0shnMbvMcPF9QMTwT86tHw3IKqIluco8Sb6E7EomiNMR6Oh
+ W+LcVdZ7P2yDJPy5Two+YYXqt+BuC9Dt8/27eXLELnGvTjcZv+nY+HhUSGoK4MnWD/w+iiFHjLC
+ hRhh32vjxrmmKJ9R8IeTaU9IiwlL8I=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-No need to set 1.8V Signal for non-SDIO hosts, it will duplicate
-what sdhci_start_signal_voltage_switch() already handled there.
+From: Long Wan <long.wan@linux.spacemit.com>
+
+The default sdhci_set_power() skips the SD bus voltage select field
+entirely when a vmmc regulator is present, leaving SD Bus Power in off
+state of the power control register. To fix this, configure the bus
+voltage explicitly.
 
 Fixes: e5502d15b0f3 ("mmc: sdhci-of-k1: add support for SpacemiT K1 SoC")
+Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/mmc/host/sdhci-of-k1.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 68b9958f8683..f86f3636f5a9 100644
+index f86f3636f5a9..5fb4692b58cd 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -195,9 +195,6 @@ static void spacemit_sdhci_set_uhs_signaling(struct sdhci_host *host, unsigned i
- 		spacemit_sdhci_setbits(host, SDHC_MMC_HS400, SPACEMIT_SDHC_MMC_CTRL_REG);
- 
- 	sdhci_set_uhs_signaling(host, timing);
--
--	if (!(host->mmc->caps2 & MMC_CAP2_NO_SDIO))
--		spacemit_sdhci_setbits(host, SDHCI_CTRL_VDD_180, SDHCI_HOST_CONTROL2);
- }
- 
- static void spacemit_sdhci_set_clock(struct sdhci_host *host, unsigned int clock)
+@@ -497,6 +497,7 @@ static const struct sdhci_ops spacemit_sdhci_ops = {
+ 	.reset			= spacemit_sdhci_reset,
+ 	.set_bus_width		= sdhci_set_bus_width,
+ 	.set_clock		= spacemit_sdhci_set_clock,
++	.set_power		= sdhci_set_power_and_bus_voltage,
+ 	.set_uhs_signaling	= spacemit_sdhci_set_uhs_signaling,
+ 	.platform_execute_tuning = spacemit_sdhci_execute_tuning,
+ };
 
 -- 
 2.56.0
