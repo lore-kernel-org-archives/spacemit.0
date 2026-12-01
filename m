@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089076;
-	b=qIF2pS3hs4TR4vaViOMVtzehea3hr7KJvErnzFUgTPCmuRGlwwExCZsJWFM6ZhTX1xLi
-	 LxMZdphd8ZSGGAA5Ldnl5L6rijNF9F8eQ8EVtPKFXTLPFKKBVK0D1XKNvHrZtXOxpSLgz
-	 PzdJJqgP/xd4PggzU7x5cmi//9tRgGW36fBfEMlSwp27vkaU4cW42CUjA5JbLYBve3P0u
-	 3hQ51BzJgakN1bDcsZR/dnsja92ep/yB9aFDkNIJxbKLZuLrnWAMYsTjBFBwK32R1qGhx
-	 u8ba9fO7yX+P48miLFmUeDSRBriOPjeFDqq2FpUYcGlguq0b7QR7TP8T0xZ7DXyAhSg==
+	t=1796089633;
+	b=Mvn6VCFewLizu9rzq/SREqCMtj2n3OXMMnRM38FSbnBuoxiaAfTKTHFXkpDB1Odg0xYx
+	 EafFovqgSPCSzEdZkTt5KpaWVvF7e2Su7POvbZuojbXqyFpmwkm8OU4YmGUm/D8pA9kIH
+	 L6if4xU+Ln2TdxLrfmmFoGV6iNv9U+rlyW/s0t5onvq4OPZG0HfJ3YgGvON7dTUdHclI1
+	 GFouRAilTxIuytcxuCpzKT5IU0jpnkNPFgPmTTl4auamPR4j4m14ylAvHMtFXODhMkWO7
+	 E1Ya8aIDrWqpXDWAhFblfmFAso1K4+J98ivSEYerz+JZ8CVnIKHa92pkq3W6qo4Pt2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089633;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
 	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
 	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
 	 From:To:X-Mailer:References:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=j6+r3dKJ2AingpJNnqCz523JrIBMMnY1iqPZbcA4uXA=;
-	b=jxPtLa+gEg69SlRS4uKRdKE2UdOuI8opLkY4uF/LiuNAjt3l5ZEieI/scx001/FNsk/I
-	 V0pERAgrIxoyTHpbKM+Qs2x/+qKeHhTZCMkJEm2empMnUZUGK0xSVikN+bKCxmLl4PJKC
-	 VRcBL7uPAJIZkFknGQ/kFFKKcdbefeenMgzomLUe1OKAGmU8qPRof+jQ6uhtLE7ie6BJ4
-	 7VFAVW417i91t6pQdFEmCoFx/cUaE6Nm9wWInZGT5qaseIQRJb6crdR7iPPQCJb6VNdea
-	 Gir8p4O70uatlO9Pe6zwpWCN8lK2IwwH4os9NyAoGWGCZDqwqoboAD1Cli1UYyyn0WA==
+	bh=7dMHK2a/9Uax4+pXKqMT4y3DWlUvrQQ5EGLRJsH/l9w=;
+	b=ZO9pK0tpqJ2/K1zc1Ih5eOaYhW9arRH/YEGJpO/thF90rnVqN9Ny2zFqOQRSjn5lrc+L
+	 AZt14ryLdcTJs29elTNkls/3uSYeMbA2f7xO10TR/99+G6xirHAJ/7M32HrsBgMMi7d8s
+	 EC0PGiW+vPnAd7JbcPa2/rbL42U7giy4PH/bzU6kwbvUWjWaTOEMqDL2IaaAKN4eQo1np
+	 rO+wf4IjroRgvkXwUuZFiWZiNy4hSKrL9yL4TdQgnvaTkLn7r7qRHAOSeFHjt2QJrVaeU
+	 uM/cnppBMiYdZMKcKi8dMcSfCK6a3Scj3bonDrkOfi662zmarEGGLyOjsxAszaTP5Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=linux.spacemit.com;
 	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=nFm2gZdG;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wOuRXsAz;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78898606A31A;
-	Tue,  1 Dec 2026 01:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78898606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D31F606A31A
+	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 01:47:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D31F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=nFm2gZdG
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wOuRXsAz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796089003;
-	bh=j6+r3dKJ2AingpJNnqCz523JrIBMMnY1iqPZbcA4uXA=;
+	s=mxsw2412; t=1796089582;
+	bh=7dMHK2a/9Uax4+pXKqMT4y3DWlUvrQQ5EGLRJsH/l9w=;
 	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=nFm2gZdGL1AFoVFx+9oQaFWbSsFIgJ6bL35SkR+adug0iv8odKcOkz2uqlbYA//qM
-	 X81FQEryzSAqLZamSudwtWrkVwf7ISbNm28Np4Ia8NQ9lHPOxOW/if3dkfkTgCWUG8
-	 DBaQS1m0afaQsWNOBven7N9yXeSlmh848Vmk8IcM=
-X-QQ-mid: zesmtpgz6t1796088993teacdc09b
-X-QQ-Originating-IP: Xxi52+TXN2dt4Tb+dSgkirR5u0P5LQAha/3i0wNwZ/o=
-Received: from localhost ( [8.218.183.135])
+	b=wOuRXsAzfTBM7BF1Cq4gFk38ZmkJzBKZ0de/zHlxAPbCY8kfNZFBIcUI/ZgSjYF3V
+	 LM3t7K2uPbzrRpdmdiwDgLIhjQMHRfVolJ3OFOVsq/4ctFO0FgQazplWp6/G6KPLEN
+	 VTKGOgv+AGbirip7ZqhWsUm4Kw/JDQAEE/KAfSP0=
+X-QQ-mid: zesmtpgz6t1796089575td4350060
+X-QQ-Originating-IP: tcFItvUw2yUTVu+nT6VqpXG1cUcZj0l+1Ef7S14zIhs=
+Received: from localhost ( [120.237.158.181])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 01 Dec 2026 09:36:25 +0800 (CST)
+	id ; Tue, 01 Dec 2026 09:46:12 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5205509732982425431
-EX-QQ-RecipientCnt: 41
+X-BIZMAIL-ID: 9981684194162239085
+EX-QQ-RecipientCnt: 19
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -61,328 +61,122 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 09:36:25 +0800
-Message-Id: <DN90EP3HICAS.2V5E55RXWCDYV@linux.spacemit.com>
-Cc: "Cody Kang" <codykang@vsit.ai>, "James Morris" <jmorris@namei.org>,
- <dri-devel@lists.freedesktop.org>, <linux-riscv@lists.infradead.org>,
- <devicetree@vger.kernel.org>, <spacemit@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-phy@lists.infradead.org>,
- <linux-clk@vger.kernel.org>,
- <spacemit+bounces-6597-encrow.thorne=linux.spacemit.com@lists.linux.dev>
-Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
-From: "Encrow Thorne" <encrow.thorne@linux.spacemit.com>
-To: <codykang.hk@gmail.com>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
- <conor+dt@kernel.org>, "Yixun Lan" <dlan@kernel.org>, "Troy Mitchell"
- <troy.mitchell@linux.spacemit.com>, "Vinod Koul" <vkoul@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Manivannan Sadhasivam"
- <mani@kernel.org>, "Haylen Chu" <heylenay@4d2.org>, "Michael Turquette"
- <mturquette@baylibre.com>, "Stephen Boyd" <sboyd@kernel.org>, "Brian
- Masney" <bmasney+clk@redhat.com>, "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- "Yao Zi" <me@ziyao.cc>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
- <u.kleine-koenig@baylibre.com>, "Guodong Xu" <docular.xu@gmail.com>,
- "Icenowy Zheng" <uwu@icenowy.me>, "Jerome Brunet"
- <jbrunet+clk@baylibre.com>, "Sarah Emery" <sarah.emery@canonical.com>, "Ze
- Huang" <ze.huang@oss.qualcomm.com>, "Dmitry Baryshkov" <lumag@kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
-In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+Date: Tue, 01 Dec 2026 09:46:12 +0800
+Message-Id: <DN90M6YJMUWY.3K38LQ5LDBIPZ@linux.spacemit.com>
+Cc: "alessio.belle" <alessio.belle@imgtec.com>, "luigi.santivetti"
+ <luigi.santivetti@imgtec.com>, "maarten.lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "mripard" <mripard@kernel.org>,
+ "tzimmermann" <tzimmermann@suse.de>, "airlied" <airlied@gmail.com>,
+ "simona" <simona@ffwll.ch>, "dlan" <dlan@kernel.org>, "pjw"
+ <pjw@kernel.org>, "palmer" <palmer@dabbelt.com>, "aou"
+ <aou@eecs.berkeley.edu>, "alex" <alex@ghiti.fr>, "imagination"
+ <imagination@lists.freedesktop.org>, "dri-devel"
+ <dri-devel@lists.freedesktop.org>, "linux-kernel"
+ <linux-kernel@vger.kernel.org>, "linux-riscv"
+ <linux-riscv@lists.infradead.org>, "spacemit" <spacemit@lists.linux.dev>
+Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
+ runtime suspend
+From: "Baihui Liang" <liangbaihui@linux.spacemit.com>
+To: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "gye976"
+ <gye976@gmail.com>
+X-Mailer: aerc 0.17.0
+References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com> <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com> <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
+In-Reply-To: <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
 X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MCg5+ArSTX6cac1EGksiKEtqDW6j45mUPCNydBXRQI77X1c03bM9nDiX
-	9IIaiKdGuG+BhH5StiNuWJdKatW425E4m7seHzTaZwA2BUoZTYzJdLI49xCmdEy0zdDdFye
-	+MfynBIppzOzOotg8OFwtFuRsvYh/QCnPPdygIfwDgeO1qppEASSTO3CdqhEDMh7X/hk9pK
-	JtrOA4LQQeWler/peqQ3kkGsiKT83/uzLNZyA+eXuJ/6RVgq3YH6ZLx2ck9EtJBuRePgRjT
-	ubbNwKAHp3ozUOwDu6Tsocj0geH+XxAyqbxjjidj4Ai5ZE9pl5fl5E/z3Yo3AOqO9rxorRz
-	4X8FLkJRgQzP4Ki0RtdAFg4JO987t9BR046OvLMnx1dk+fnqAXmAG+TrLSRo7KmdkGX5nGz
-	5mfb70QdnGhmSjA26hHLHD1mNGtKvB7cGkpkin4Zw2QDDX9PZsyWmzmye038GvY9hqCLI7F
-	poCwq4f59NsQX49amVNtK9PzR7RayHgaFuHxW9OmsS2aD3jxM2uOtGXoGcPB/QrbpFCMH7M
-	4Q0/cy2v0XSjJIJ5hffVdy0E9MsqzAmkVde1vMt1xhKlgqFt1IiI6Sgnm7WuCd+Wx9kouwX
-	aPBVa+eW9XP6AaVIafUCstOVOhfcAHM92lj3Y1tdMKTzGYtwRqrVJA20ogPWy76rZUzZYod
-	ouStwE4fs3GOmrNceheZUZ8PHwXQ8W4dIajgaGCGZvEe6O0aZDNoE3qAv8n/9o8fbxsg02l
-	N8KHlT/Jx7TLXE1tZ696CIT+z+UzX09AKy3BhyrfgQ3ht1/kCrE1oLgbRJ0EIPQUXJJ3dS9
-	K32UURROu/+gr6uLQOG90kzmsE+IZME1xf+OrEEWawHomO8RA2MDk9Ew1FeaKjXg32NBzUl
-	fslwxhr2TpAleuysfjPYufHMJI5jYEP7QycO3OiN9TXfN2p4KZe89HHKBWQXypM8Ht1OxQR
-	1iVpFVJ7wfSSMZvcuyW6WRi2lsLKZwUul2P4by1LLx4//Y/cBjC6xglKu3TxzFed1/tlUxd
-	m/nP7r+8O7Evm+wbyRcKWo5NiNF0xDtmwiUVAt+w==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: NvH2zBBgt3uTbHQBI0ANtSRwupee/uwac/ksp539uVSQMlQx6pxLatKi
+	tP0ViUvthglO2HXmyB2DG5CHoL9E2ysBfs3tGR7UceVtrzHYlGmEpq14Xk9HGa7andIijh2
+	WwEXNh57I14JPTJtZTKHlnN14yh+nsEjFJaxqJURsEeAIz62IovLMEWFzAAtwiKomUUBcGH
+	OhkxNhIKJZ/jVAy85lT1diwLWiDqfttMiFEavlOnICzX4XSe6y0Wo7xKb6dJm/SmIO3TfWO
+	iVWeVNyBpYmDgMWMEOl1yIA8rn8czZ6deY7vAP92o8fggj74TISTDWtsvMfwXCrs1B+v/pP
+	Cx/qJQYqQGnsL+62Ck0j8vnDUfQ5FdJI02oS8TRYpr+Z3mNyepmlH7uLKuSXDhL+7jD1wvB
+	lhSGW9vxMynlHqf9Y2LCj8aP5j+xX8KiN2xDf+U7kiMnLZBzqApUBdqDYlMn6kDHNmJJL8Q
+	vONr0VkI2HtA3JFQEgGyl3wvqLhN3FcmbKh8eRbQv3eJv2hked/wCaMeASncbpejXE6QVmO
+	wfAhvssAkEVp1cqyV0ifmNXdMAAtsbk8BC/UwqYeoy7U11IeT6teOTKzXu4sYWic52GpxPf
+	O6M9/pOwPyefLNSaZ4pCFXu/h6V3LMR+FvnmL6WvIVoasCCv4w86iNOWi1SVHu4/L+2qyNO
+	SUjRRqF34yc7yK3wKCyE5USFbN0PGLjUT+C0zmEn6THqCEVTqCFssL2JxFl+xKzKv1eRg5P
+	EFISCBL3NiYzXwMN8N7VbYOFkJDVNoyTdiBWH+kTskvkIRjNVzomOpsdrJ3mkneMRGneUVi
+	4zW4GeRrqgdxY8a+5ko4559dFrQkSliMHBQ8+C5Nr0b2XmCQ8SGMvPs2c9IPTJktMtZ4e7O
+	mVlAdhN7CB5ouiBouWyrvrX1XfI5JU74Zr4k7n+wmlrmX47Pyh5iQIqosDt74ceiBfr4RGz
+	713ZcmwYaVbVV7BCDMj83PdZr2u+CPDmRKjnVqhbIboi1jkz7opT1vb4CoVld0URecWau8/
+	E32khiYWbI8PCAlVSLsZv8uegisHVKLukzOZZbetauIPHTuRQprIti4rVLXYuPWNT2fW/mf
+	SCrnoV3Gsqb
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 X-QQ-RECHKSPAM: 0
 
-On Sun Nov 29, 2026 at 8:32 PM CST, Cody Kang via B4 Relay wrote:
-Hi Cody,
-> This series adds display support for the SpacemiT K3 [1], a RISC-V SoC:
-> a new DRM driver, a new PHY driver and three new bindings.
->
-> The display path is three blocks deep:
->
->   Saturn DPU -> Innosilicon DP/eDP controller -> Innosilicon DP PHY
->
-> New readers will find an introduction to this hardware in the v2 cover
-> letter [2].
->
-> v4 keeps the structure of v3. After v3 I went through the whole driver
-> again, against the comments that new DRM and PHY drivers usually get
-> on the lists, and tested more on the boards. I also went through every
-> Sashiko report on v3 and those of a local run on an earlier state of
-> v4: the real bugs are fixed, and false positives are left as they are.
->
-> The largest change (measured in lines of code) moves the PHY's analog
-> set-up from the DP controller driver into the PHY driver. The rest is
-> removal (a PLL table, register fields and stores that nothing used, the
-> HPD interrupt handlers) and fixes, most of them in the KMS and DP
-> controller patches (9 and 11).
->
-> A note for those who are reviewing v3: patches 1, 4 and 12 are
-> identical in v4, and patches 2, 3, 10 and 13 to 16 differ by a few
-> lines, so comments on those still apply. Patches 5 to 9 and 11 changed;
-> please look at them in v4. Each patch's changelog lists the changes.
->
-> One binding changed since Rob Herring's review. Patch 2 adds a "clocks"
-> property to the Innosilicon DP PHY, to accurately reflect hardware.
-> Patch 3's example includes this PHY, so it changed accordingly. I kept
-> his Reviewed-by; please say if it should go.
->
-> The clock patch of v3 (patch 6 there) was applied by Jerome Brunet to
-> the clk-spacemit branch of clk/linux.git. It is no longer part of this
-> series, and the patches after it have moved up by one. The display
-> needs that patch at run time, but nothing in this series needs it to
-> build.
->
-> v2 ships in the Ubuntu 26.10 RISC-V kernel [3]. Thanks to Sarah Emery
-> for two fixes found there.
->
-> Thanks to Ze Huang for testing v3 on the K3 Pico-ITX with an external
-> DisplayPort monitor, and to James Morris for testing v3 on the K3
-> CoM260-IFX with a DisplayPort monitor.
->
-> Their Tested-by tags were given on v3. Because v4 changes this much, I
-> have not carried them over: no patch of v4 has a Tested-by. A retest of
-> v4 would be very welcome.
->
-> About the series:
->
-> The DPU driver arrives as five staged patches (6 to 10) to keep each one
-> a reasonable size. It becomes buildable with patch 10. Bisect safe.
->
-> This series supports a single primary plane per CRTC and linear RGB
-> scanout (no plane scaling, rotation, YUV or writeback). It does not
-> support DSI, DSC or DP audio, and link rates are capped at HBR2.
->
-> Based on drm-misc-next.
->
-> Testing this series needs a SpacemiT u-boot carrying display support.
->
-> Tested on two K3 boards:
->
->   - Pico-ITX: an eDP panel and an external DisplayPort monitor.
->   - CoM260-IFX: DisplayPort only, no eDP.
->
-> Note: The eDP panel DTS enablement is not part of this series; a separate
->       series will follow showing how eDP can be verified.
->
-> Testing of v4:
->
-> The series was tested on both boards on drm-misc-next plus the clock
-> patch, as modules and built in: mode switching, kmscube on each head
-> and on both, DPMS, page flips, module load and unload, DisplayPort
-> hot-plug, and all eleven plane formats on the eDP panel and on a
-> DisplayPort monitor.
->
-> IGT 2.4 was also run on both boards. Of the kms tests that apply to
-> this driver, all pass.
->
-> [1] https://www.spacemit.com/community/document/info?lang=3Den&nodepath=
-=3Dhardware/key_stone/k3
-> [2] https://lore.kernel.org/r/20260809-k3-display-v2-0-327d7910bf71@gmail=
-.com
-> [3] https://launchpad.net/ubuntu/+source/linux-riscv/7.2.0-5.5.2
->
+Hi Gyeyong and Troy,
 
-Thanks for v4. I tested the series based on v7.4-rc1 on a K3 CoM260 IFX
-with external DisplayPort monitors.
-
-Normal modesetting and page flipping with modetest work at both
-1920x1080@60Hz and 3840x2160@60Hz.
-
-However, I found a recovery issue with the ViewSonic VX2762-4K-MHDU.
-After disabling the output and allowing the monitor to enter standby,
-the first modetest invocation fails to restore the picture. Terminating
-it and running the same command again succeeds.
-
-This tests display-output disable/enable, not system suspend/resume.
-The board remains running throughout.
-
-Reproducer on my setup:
-
-  echo 4 > /sys/class/graphics/fb0/blank
-  sleep 25
-  modetest -M spacemit -D /dev/dri/card0 -s 41@39:1920x1080-60 -v
-
-The first attempt reports:
-
-  no usable link config; leaving video disabled (5400000 kbit/s x4 lanes)
-  failed to find mode "1920x1080-60.00Hz" for connector 41
-
-I traced this to a transient HPD drop during the initial bring-up. HPD
-initially passes the check, then goes low for about 1.4 seconds. The
-subsequent D0 request and training accesses fail with -ENXIO, and the
-driver abandons the attempt before HPD recovers.
-
-A local change that retries link training on -ENXIO within a two-second
-window allows this monitor to recover on the first invocation.
-
-Could you take a look at handling this transient HPD loss in the
-standby recovery path?
-
-Tested-by: Encrow Thorne <encrow.thorne@linux.spacemit.com>
-
-> Changes in v4:
-> - drop the clk patch, applied by Jerome Brunet; rebased onto
->   drm-misc-next
-> - create the initial state with drm_mode_config_create_initial_state()
->   (Maxime Ripard)
-> - build the DP controller into spacemit-drm; use devm_drm_dev_alloc()
->   and the clk bulk API (Guodong Xu)
-> - set the sink to D0 before link training (James Morris)
-> - PHY: move the analog set-up here from the DP controller driver, and
->   take the reference clock from the device tree (new "clocks" property
->   in the binding)
-> - drop the RGB888 and BGR888 plane formats, which make the DPU
->   underrun, and the HPD interrupt handlers, whose interrupt never fires
->   on the boards
-> - other fixes: see each patch's changelog
-> - Link to v3: https://patch.msgid.link/20261121-k3-display-v3-0-ec419e8e9=
-6b8@gmail.com
+On Sun Nov 29, 2026 at 9:40 PM CST, Troy Mitchell wrote:
+> Hi Gyeyoung and Baihui,
 >
-> Changes in v3:
-> - drop the tracepoints, the hardware callback tables and the
->   constant-fill path; the Saturn register code is called directly
->   (Thomas Zimmermann)
-> - one command list per channel, allocated once and submitted by its
->   owner; the grouping, sorting and chaining of lists is gone (Thomas
->   Zimmermann)
-> - deliver the commit's event through the vblank machinery, armed from
->   the CFG_RDY interrupt (Thomas Zimmermann)
-> - power the DPU through runtime PM, and stop the boot loader's pipeline
->   at probe instead of at the first modeset (Thomas Zimmermann)
-> - add prepare_fb: the display MMU table is built once per GEM object
->   and the buffer's fences are waited for (Thomas Zimmermann)
-> - program the plane from the clipped rectangles, and size its line
->   buffer in atomic_check (Thomas Zimmermann)
-> - wrap only the hardware access in drm_dev_enter() (Thomas Zimmermann);
->   release the drm_device when the aggregate unbinds
-> - map scanout buffers write-combining; fail AUX transfers fast when HPD
->   is low (Sarah Emery)
-> - reject modes above 3840x2160, and bound framebuffers by what the RDMA
->   registers can address (Icenowy Zheng)
-> - let the panel supply the modes on eDP (Guodong Xu)
-> - leave the DPU's pixel clock at the rate it has; on DP and eDP the PHY
->   PLL is the pixel clock (Guodong Xu)
-> - do not advertise a gamma table (Guodong Xu)
-> - DT: order the display nodes by unit address; the Pico-ITX message
->   names the Type-C receptacle's DP alternate mode (Icenowy Zheng)
-> - clk: the commit message names the binding that documents the two
->   clock inputs (Jerome Brunet)
-> - MAINTAINERS: add Guodong Xu as maintainer; list Cody Kang with the
->   vsit.ai address
-> - rebased onto v7.4-rc1: atomic_create_state replaces .reset
-> - commit messages of patches 5, 7, 8, 9, 11, 12, 14 and 16 reworded
-> - picked up Rob Herring's Reviewed-by on patch 4
-> - Link to v2: https://patch.msgid.link/20260809-k3-display-v2-0-327d7910b=
-f71@gmail.com
+> On Sun Nov 29, 2026 at 6:27 AM GMT, Gyeyoung Baek wrote:
+> > Hi Baihui,
+> >
+> > On Fri, Nov 27, 2026 at 12:41 PM Baihui Liang
+> > <liangbaihui@linux.spacemit.com> wrote:
+> >>
+> >> pvr_power_device_idle() rejects runtime suspend while the firmware
+> >> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
+> >> idle notification after rejection, so no further pm_runtime_put()
+> >> arrives on an idle GPU and the device stays powered indefinitely.
+> >>
+> >> Move the idle check into pvr_power_device_suspend() and return -EBUSY
+> >> after pm_runtime_mark_last_busy() so the PM core reschedules the
+> >> autosuspend timer and retries until the firmware is idle.
+> >>
+> >> Factor the power-off sequence into a helper and call it from the
+> >> removal path with runtime PM disabled, bypassing the idle check.
+> >> Power off before destroying the job and free-list ID arrays, since
+> >> the IRQ handler can still process firmware commands during shutdown
+> >> and look up free-list IDs.
+> >>
+> >
+> > This looks like the right fix to me. However, testing it on J722S
+> > exposed a separate, pre-existing issue:
+> > - The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
+> >   until it has processed a command.
+> > - Without this patch the GPU just stays active after probe; with it,
+> >   runtime suspend is retried indefinitely.
+> >
+> > I've sent a fix for that separately [1]. I think that one should be
+> > applied before this patch. With both, it works fine on J722S.
 >
-> Changes in v2:
-> - unbind: keep the online IRQ alive until the teardown commits have
->   drained; module unload no longer rides two watchdog timeouts
-> - bridge teardown on devres: reset via
->   devm_reset_control_get_exclusive_deasserted(), pxclk disable as a
->   devm action ordered against the PHY child (Philipp Zabel, Yao Zi)
-> - all five DPU reset lines behind one reset_control_bulk_* pair
->   (Philipp Zabel, Guodong Xu)
-> - bindings: port@1 is now required; the CoM260 board describes its DP
->   receptacle with a dp-connector node; redundant minItems dropped
->   (Rob Herring)
-> - possible_crtcs derived from the input endpoint only
-> - EDID reads through the AUX I2C adapter; write-1-to-clear interrupt
->   acks by plain write; assorted dead code dropped
-> - picked up Rob Herring's Reviewed-by on patches 1-3
-> - Link to v1: https://lore.kernel.org/r/20260725-k3-display-v1-0-6de34d80=
-e86c@gmail.com
->
-> Signed-off-by: Cody Kang <codykang@vsit.ai>
-> ---
-> Cody Kang (16):
->       dt-bindings: display: spacemit: add K3 Saturn DPU controller
->       dt-bindings: phy: add SpacemiT K3 Innosilicon DP PHY
->       dt-bindings: display: spacemit: add K3 Innosilicon DP/eDP controlle=
-r
->       dt-bindings: soc: spacemit: allow eDP/DP PHY PLL pixel clocks on K3=
- APMU
->       phy: spacemit: add Innosilicon DP TX PHY driver
->       drm/spacemit: add Saturn DPU register model
->       drm/spacemit: add Saturn DPU core types, cmdlist and display MMU
->       drm/spacemit: add Saturn DPU hardware backend
->       drm/spacemit: add Saturn DPU KMS pipeline
->       drm/spacemit: add Saturn DPU DRM device driver
->       drm/spacemit: add Innosilicon DP/eDP controller bridge driver
->       MAINTAINERS: add SpacemiT K3 display driver entry
->       riscv: dts: spacemit: k3: add display nodes
->       riscv: dts: spacemit: k3-pico-itx: enable the DisplayPort output
->       riscv: dts: spacemit: k3-com260-ifx: enable the DisplayPort output
->       riscv: defconfig: spacemit: k3: enable display driver
->
->  .../display/spacemit/spacemit,k3-inno-dp.yaml      |  142 ++
->  .../display/spacemit/spacemit,k3-saturn-dpu.yaml   |  132 ++
->  .../bindings/phy/spacemit,k3-inno-dp-phy.yaml      |   54 +
->  .../bindings/soc/spacemit/spacemit,k1-syscon.yaml  |   21 +-
->  MAINTAINERS                                        |   11 +
->  arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts     |   27 +
->  arch/riscv/boot/dts/spacemit/k3-display.dtsi       |  168 ++
->  arch/riscv/boot/dts/spacemit/k3-pico-itx.dts       |   11 +
->  arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi       |   22 +
->  arch/riscv/configs/defconfig                       |    3 +
->  drivers/gpu/drm/Kconfig                            |    1 +
->  drivers/gpu/drm/Makefile                           |    1 +
->  drivers/gpu/drm/spacemit/Kconfig                   |   36 +
->  drivers/gpu/drm/spacemit/Makefile                  |   14 +
->  drivers/gpu/drm/spacemit/dpu/dpu_saturn.c          |  276 +++
->  drivers/gpu/drm/spacemit/dpu/dpu_saturn.h          |   34 +
->  drivers/gpu/drm/spacemit/dpu/dpu_saturn_hee.c      |  677 +++++++
->  drivers/gpu/drm/spacemit/dpu/saturn_fbcmem.c       |   57 +
->  drivers/gpu/drm/spacemit/dpu/saturn_fbcmem.h       |   16 +
->  drivers/gpu/drm/spacemit/dpu/saturn_regs/dpu_int.h |   24 +
->  drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h |   42 +
->  .../gpu/drm/spacemit/dpu/saturn_regs/reg_map_hee.h |   64 +
->  .../drm/spacemit/dpu/saturn_regs/saturn_fields.h   |  286 +++
->  drivers/gpu/drm/spacemit/spacemit_cmdlist.c        |  188 ++
->  drivers/gpu/drm/spacemit/spacemit_cmdlist.h        |  133 ++
->  drivers/gpu/drm/spacemit/spacemit_crtc.c           |  667 +++++++
->  drivers/gpu/drm/spacemit/spacemit_crtc.h           |  125 ++
->  drivers/gpu/drm/spacemit/spacemit_dmmu.c           |  127 ++
->  drivers/gpu/drm/spacemit/spacemit_dmmu.h           |   79 +
->  drivers/gpu/drm/spacemit/spacemit_dpu_ids.h        |   26 +
->  drivers/gpu/drm/spacemit/spacemit_dpu_reg.h        |   99 +
->  drivers/gpu/drm/spacemit/spacemit_drm.c            |  203 ++
->  drivers/gpu/drm/spacemit/spacemit_drm.h            |   84 +
->  drivers/gpu/drm/spacemit/spacemit_inno_dp.c        | 2046 ++++++++++++++=
-++++++
->  drivers/gpu/drm/spacemit/spacemit_inno_dp.h        |  328 ++++
->  drivers/gpu/drm/spacemit/spacemit_planes.c         |  303 +++
->  drivers/phy/spacemit/Kconfig                       |   13 +
->  drivers/phy/spacemit/Makefile                      |    1 +
->  drivers/phy/spacemit/phy-k3-inno-dp.c              | 1115 +++++++++++
->  39 files changed, 7655 insertions(+), 1 deletion(-)
-> ---
-> base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
-> change-id: 20260713-k3-display-e8ffed67e936
->
-> Best regards,
-> -- =20
-> Cody Kang <codykang.hk@gmail.com>
+> Thanks for testing on J722S. I don't think this patch depends on [1],
+> though. The post-boot idle report is a separate, pre-existing issue.
+> So I'd leave the order to the maintainers, and Baihui doesn't need
+> to mention the dependency.
 
+Agreed with Troy and thanks for testing on J722S and catching that
+separate issue. I'll keep this patch standalone and leave the merge
+order to the maintainers.
 
+> >
+> > Two minor things:
+> > - The Fixes tag seems to be missing (as sashiko suggested)
+>
+> Agreed.
+>
+> > - The reproduction steps from v1 (repeated vulkaninfo on K3) are no
+> >   longer in the commit message. It would be good to add them back, so
+> >   it's clear when the issue occurs.
+>
+> Yes, below the --- line.
+>
+> With these addressed:
+>
+> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+>
+> > [1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v=
+1-1-f56572cc8f4c@gmail.com/
+
+Thanks both for the testing and review!
+
+I'll add the Fixes tag and put the K3 reproduction steps back below
+the '---' line in v4.
+
+Since the maintainer also requested some code changes on this patch,
+I'll drop the Tested-by and Reviewed-by tags for v4 and CC you both
+once it's ready.
+
+Best regards,
+Baihui
