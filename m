@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104990;
-	b=abXVxFNmyawo2yeW8/GUpJdRlS4aTsZ1pLlPZXbUrDBqM/hAxuLQACcF+VMD6wCUH9f8
-	 EgVIJKBrylaTEpgNM6PSfSsd9hkkM7H1+IfaG0XaiyjzoNs5Al73BAUDI+mPCX8FzzLM+
-	 cOkkBECersJgtjQ29GEZ4HkrG5yI5iYFaztCYsrN5CfI3tjI1rwxHYGJrOjsLqwF46YiM
-	 8mL4OsGKw1X0zCz6ITs2lELF9PHQAJNI49LO798wG7inypKFgG4p6gXFJFhk9xAhseNad
-	 ypwZd0x9cX+ujcEMi8w7FHL+EseZvpsQ44vx4jRWZ/mHierWjTOeNcDjmNeSS8IQmsA==
+	t=1796105098;
+	b=Wq0UPdnzqwQ8BQuha0PHCP2CsPa2X8IPuWgLiE9fUBmPEdvBvOEnb7nz7mw7VH/jUjLp
+	 k9UrbyUD7vAuw4YARDKBiEoeTWSgxiKgJbI6TW4A2i5HmsTg8tSQxa11diWCRiH4WgP1j
+	 FAhHno2cfayAExMlvf0hTc8EUmlLTGNQvaSzOlrLu1LPc/aok3MeW26mlchV13CCtSuxH
+	 j4ABwQeMe/iCfbPYpOi7wk/ppcKHCsYLUkJ245JaJSaq0JrLNlCNuYoNKZuUs0gIX/qz6
+	 /8dJG0jVXtxVBxMsFdfx0TR0fW49wYQUxRSQrsPuZ5t5/xQ39FtDNi6o8u9y3y3vv6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105098;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
 	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=Udh0KePVPz2P+KEgRFK46HCNnvuPc04sotWantSTAnA=;
-	b=GoFS4yKhB3xaGOEmSi5kzIiQ7lBAaNj+pMKK3Als5qBOeBwZTJt/vtFtIj9mrjbgBugP
-	 FUFDUFGwB0AMmqv/cSjEVW/3HLL7fW9nO4IpdyoMPn6pS2LRU0sk776Gnya+Ard8vVZEX
-	 ll6o9GYU1Ghe+6z8IvrdjRXDuLw4F8OlA+L+6mUD47hdWFxF3s8WkkTHjkEghJGXGM+qe
-	 tFxTD0OID8j66FaM1n26cTgTvbw/8ZDece1jadIUBmZZ5hdYPMtg9ggfMqhHLFXUtHS/9
-	 4d7v58y064n9WNMoFlgta+aCoyAN55lS8xbcp6WN016q4t5gDETD1KbYWlpxrdLti4Q==
+	bh=5hoT0tawANfYNRlTToDt4wHxRnNxhy8CE3SjaWoNWYM=;
+	b=nM4Zeh7E2jV7vn/KX29RJ6fQJ6H8OgjR4+6/u6K+Ub42Cxf1lO2EQ8A7bTi1JU8u/dJF
+	 3z/tZrxGRWosYH3BXVI8vqfAAgvyDFkbV3CvJb4vpz718Cj5vKuZAlMYkjuIhSewg+50J
+	 ROuyo7qqwSKlCQXW8dD0JGkyIOLKomLIAEx0oPFecxAydHgG+5Z5JTzmmnfvbtjCO+BNK
+	 Vdhqd5hTP59fBWjDhB5rXOYWrcgmUWt4sxWgQ/Rbm3XdP9SoqpJ3FwrJG9MGYurRE12Vm
+	 QyEUvAJI4wyZYhOZzv/kL8XCbnkBzxWT3DYBH82mBtgIhm78uB8LDkdyZnjgvHq2YCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=linux.spacemit.com;
 	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=YAA0KzQV;
-	arc=none smtp.remote-ip=54.204.34.129
-Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=ESbeXsKc;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BFD606A31A
-	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 06:03:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BFD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0506606A329
+	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 06:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0506606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=YAA0KzQV
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=ESbeXsKc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796104940;
-	bh=Udh0KePVPz2P+KEgRFK46HCNnvuPc04sotWantSTAnA=;
+	s=mxsw2412; t=1796105056;
+	bh=5hoT0tawANfYNRlTToDt4wHxRnNxhy8CE3SjaWoNWYM=;
 	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=YAA0KzQV1oyz1s+kBSdP9pTYSLj6JR+XP1RKxk7YSwTycC+6o+N/At3xhfh6PV4ur
-	 znwW3E+/S7i+LTbtP6bzSt0/tXrSu9smyFgNFA7Vlud1nQcTWLDmqtvwJ5a8aDTe+7
-	 ghO+IYw6ZDllTQbnwYiDMC0Ovps8DchFByrC7B1E=
-X-QQ-mid: zesmtpgz7t1796104932taca65fbb
-X-QQ-Originating-IP: MS52KnJRYmU0B3+3FFxARVnk3dWTMdr4pc0rKq72y9c=
+	b=ESbeXsKcT5YpgZ5UdQ8BpW9BCGoLP+gPVig2Wh63wUyRjI1kFxHqv+749lfE14Z8F
+	 XYwmiKFthYJw3q/VHoCUNh8cfpqaD1IPv3P7WyFlhReK34fkUfJ3XleBXhNk0b+NSl
+	 ZnOLoifeL0hMh0oIiZDqj0RUmkXMCFTLC9fEFukM=
+X-QQ-mid: zesmtpgz7t1796104937t7887791a
+X-QQ-Originating-IP: HY6AGjaOpRgxUV1wLcG6UUuiVVDG9QaIzRCT/AWY5YQ=
 Received: from = ( [120.237.158.181])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 01 Dec 2026 14:02:08 +0800 (CST)
+	id ; Tue, 01 Dec 2026 14:02:13 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4550521981940924734
+X-BIZMAIL-ID: 16934920113742173125
 EX-QQ-RecipientCnt: 19
 From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Date: Tue, 01 Dec 2026 06:01:37 +0000
-Subject: [PATCH v4 4/5] riscv: dts: spacemit: Add the K3 APB timer
+Date: Tue, 01 Dec 2026 06:01:38 +0000
+Subject: [PATCH v4 5/5] MAINTAINERS: Add entry for SpacemiT timer
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-spacemit-soc-timer-v4-4-738bd5a1f8ec@linux.spacemit.com>
+Message-Id: <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
 References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
 In-Reply-To: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
 To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
@@ -81,43 +81,39 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
  Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1594;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1006;
  i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=7/IY874s/sYEZO78iYDi7Jrey4zx4KW/QQs4LHu1slo=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNl8ScdDrm1Z73n36MI5K7k1jhQam6f/vnmm63Dx8VOi7
- /42i/ts6ihlYRDjYpAVU2TpfsCzrcAnyrZAoNAXZg4rE8gQBi5OAZjI2zyGf6a/f3fY/xVLuscj
- oDZpTtnHRdPzNxo0Gs/IaHQ+1BGvz8zI8ONrXvFU5+nbfwtd3P2Pqc4tImHLAdWtQpFfnTLeN73
- 35gQA
+ bh=HBXEoPOHmDtFT3VPUP7j1kRQRFp1AgaVrioeO5rId9Q=;
+ b=owGbwMvMwCU2g/N9w09jE33G02pJDNl8SceNWfziFHedj3/+NKK58+qDVaEPpom8tuSv5S9T+
+ hpgtUmto5SFQYyLQVZMkaX7Ac+2Ap8o2wKBQl+YOaxMIEMYuDgFYCLJxxn+2Vck3uGdfeX2Wt0y
+ wfszN1ckXIrec0io8hDDK65FD4zvzmJk6LW6Yi0T3inhxhvMuYdhocOUvx+kj23/Wp6dbMmx8HY
+ JLwA=
 X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
  fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: ObFHHlrAm4402bIyQrGT6st6w0fivSEd1nUyVWw5xW5f+yj6xOw1JSBo
-	azlYVsYqAariFoo9B+PIRrSQ7aAA14vn0mgE6HyllUTc7dwxyol/Lc9h3bF4uOmQVWMHmPS
-	LI0w71jA2sUxKK/ebDq8YIcBlJKS+il1q7vHIxYppflIZEyU00JSRL8jUlEuI1Jbg4JHA7D
-	2aHjzVs/9ugO58G/iSZPsQQ84a57ypNy+mXC1pF+jI+5G81nkbuiKKQ/cYynq4Qp9Z36/6s
-	Z0+fZwp4ee+SyunuuyTf6R1wfWb21wH6cAqmjGyzBqtkNacMCffh+0AFfxtZQBAsH4FycUG
-	fn84l1L57HTK6JzzKTWDYxQFphySREtzLfF/COJ7n2oUSremzPaEFZr8SLcVCukqEP/TGpU
-	2BqNEsoYJBN6Z4NLtjwMyqaH9E/o7sIYcLr9Hsu7Ss8Ucjh54fAXBGystdVyDQOKiivsMjM
-	MLyfkbBT8JCGTDmx2Z5ZT3xaQwfwW0UY/Is4fnB2fOP/lHyKzBwYxh0hALSfgR/EkBQwTln
-	TGl1tfpfKVFRJZ+AH5Ye9/LSOQYZ1Il77MKhC0p3y2P20/qq41a0xRtauP/Wc1SGOkdi1Xc
-	L5qgLyY1gHP4crQqXwIPI3vJbzfkAnT+40afCXH6E2rBtnCo0594b+DJG8AOCAhx7j4eQ5f
-	YmJlGiOiY5xZzKymhvTZBmxkvogMThrep7HRffibYynDqZjNvPlwzR0FefkWaqRndLsx83+
-	KAFu/G6GoCGI4i5gqGwTwfMbvsHLbWj3oesb5uHU2g4TJ/3NsMexCcgfokxtqv0U4BFjbhk
-	C3sjIS/r/IlcD/w1m5zjXywoYxcyNYUi0R4BAMxaiq0IWpTHuT4byAy5zagDhryLnCIDceB
-	hF4q8mCMwPBZI9gPibDERCt3yVY+9UqizJ19dmx3UPFpjbKBLPssc6gXZDjVWtRLitlppVs
-	sfIRQXzh7Ms5vJGFbGuTl4K+gAH1KG3hYKtCOnFBVt+Nex77EfjgrWHUWQ1PHRzfRkw6q4V
-	8AYObsCFyTFJeKjq2RTHIRUhvcPAFx+NnMmpzjs+sRYZKxoaIy5QhaARj1ZMyjnwx9CeLHR
-	gjjMw9RbzaOmk8yG8YA4dA=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-XMAILINFO: NMmJpeSXIGQN2+STAnMsYH5y2AWRjm6chjQ8Nlg6EHREwh1oMT5iGJzs
+	Dc56SRC/Rt884E32PLosGBbNHHmDXYil2FY00X2kyw2fwcKectr47P1BeAMa9rXWEEnGnSD
+	I5WkFlIUCYG4y4RPW+65Q80PwB/i8DD/UzVBsRtoL3jW0z3SKthWZOVuyCb6OlUcoblHa8b
+	NaePr00jzIK5zFUhe3KVxLgDA0E27uPZz8mJZM1Dc9bDWCoAKyYQvLGbyVbTL8aJLs/UhF7
+	YptE9W1D60LcfH7vCUYvoXWC5kaq3VuJrHII+21zGfnC39AQ1ycNF90HxwRhkUv1N/MYhF0
+	+XM75sJ6RVtx2XIxBbj57QAXXbOCroBASSKOmrgKSikZwTD7qkXfonIJZz+0MHR+lLu5SId
+	hL810QcK4UlNx4XgiL0ENON03AJ/UjBgURzDT+ugTMgzl9K+dTa+CCW+bfTtSQ5BMFgd0kH
+	jZNyvCGFmXB4Fln2H/l2qvpp6wyvxS0mkGKAs3LpnvGuVoeTPDYK2LZP797UMQTkKcN/QsI
+	IGkg/jghyo6XTaObrK+oHQa1q4rQmMrc9SGAPXsf5I3UTzPEoruvDxWmS9Kyu4Svrrjty7Z
+	VlywZkmqq35ifSbm/smWpdnzrDMCNepfdYSLdsvT77hgXfHnyTnxDxoIG1XFTDpw39TVWs4
+	H5g9y4j8zTmXOyd1ZBvuPh4aY6JsKqp+Da806YH9bMBUJ1DlscwFJf5NxgjXOZBH783BnhA
+	se2jbx7cmUsSzb2k5H2IiMkrVnHfQang8TG7eVE5gXqcgNy5WmJIbh2je6OzNJCTKk3E6mk
+	ankcwCjr5nI4Zt20sFMBr+GJfaz5a2fvQLlRMBPbIM3fO01T4moPEn2JKH9IpvNUoUO8v5k
+	2NYip856Ax1mJR2SqG3pVwgsSl0kOywfb6kSx6tffgmwX8m2rkEzaVQH9R18+cEQAS6KDEL
+	rAznvfnfVE99RdNaGz7tXtgWXCHPXTmn5k5kSCZT534lP2Zp4woTuOqjDY9Ux9IX71LeIuV
+	nZtbg1Dx5pouk6hWizu5iiz9mU6iF4HBnjcPNConKX6RmYXZNH1CKe5nty/D+c/Vqsjov05
+	+81Lqfa9A3pITXCJ2qMJ1m/FTD/DD/sd/Td9M3Jj7VQ
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 X-QQ-RECHKSPAM: 0
 
-Describe the APB timer at 0xd4016000 and its counter 0 interrupt so it can
-provide a shared clockevent. Select the oscillator-derived 1 MHz input
-and connect the functional clock, bus clock and reset.
-
-The register interface is compatible with K1, so use the K1 fallback
-following the K3 compatible.
+Add a maintainer entry for the SpacemiT K1/K3 timer binding and
+clocksource driver.
 
 Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
 Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
@@ -125,32 +121,26 @@ Reviewed-by: Anand Moon <linux.amoon@gmail.com>
 Tested-by: Anand Moon <linux.amoon@gmail.com>
 Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 ---
- arch/riscv/boot/dts/spacemit/k3.dtsi | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ MAINTAINERS | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8c..7c78fce0ebec 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -777,6 +777,18 @@ syscon_apbc: system-controller@d4015000 {
- 			#reset-cells = <1>;
- 		};
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..e607e9cb07a0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26372,6 +26372,12 @@ S:	Maintained
+ F:	drivers/reset/spacemit/
+ F:	include/dt-bindings/reset/spacemit,k3-resets.h
  
-+		timer1: timer@d4016000 {
-+			compatible = "spacemit,k3-timer", "spacemit,k1-timer";
-+			reg = <0x0 0xd4016000 0x0 0x100>;
-+			clocks = <&syscon_apbc CLK_APBC_TIMERS1>,
-+				 <&syscon_apbc CLK_APBC_TIMERS1_BUS>;
-+			clock-names = "func", "bus";
-+			assigned-clocks = <&syscon_apbc CLK_APBC_TIMERS1>;
-+			assigned-clock-rates = <1000000>;
-+			interrupts = <26 IRQ_TYPE_LEVEL_HIGH>;
-+			resets = <&syscon_apbc RESET_APBC_TIMERS1>;
-+		};
++SPACEMIT TIMER DRIVER
++M:	Troy Mitchell <troy.mitchell@linux.spacemit.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
++F:	drivers/clocksource/timer-spacemit.c
 +
- 		uart0: serial@d4017000 {
- 			compatible = "spacemit,k3-uart", "intel,xscale-uart";
- 			reg = <0x0 0xd4017000 0x0 0x100>;
+ SPANISH DOCUMENTATION
+ M:	Carlos Bilbao <carlos.bilbao@kernel.org>
+ R:	Avadhut Naik <avadhut.naik@amd.com>
 
 -- 
 2.56.0
