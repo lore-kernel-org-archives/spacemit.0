@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118645;
-	b=1I70vil68tgyD7JRWWOcKKe+cwMOo3WMGVlwESETqfinuxCasmKOrKRL+KVSK3jEfoPO
-	 uQdfnkTTUNuC7xlYoP1QRTkZfR2tCWTaBmO4csKd2Iiom2I7q84ApJkE7DWQ5/PgVmth0
-	 Hx1MtXeNzISXtrix+iJXEoQlOlYhocAbTlSzwPUOERUs/GKdSESnCFT6E/eKhc7q7Xd9s
-	 P/qfPuSQ0oqp0R22QOG4lq+nohaOM14YjrX2ARuwoynOkTFSoPNcxNVFkw/N7EXHzX7io
-	 +Eqets+m1C9iaLoNIaauvmXI713/hftIHu6VB3eJcmYO3Q08JChuEbhS0BQUbNbKSPA==
+	t=1796118965;
+	b=Pl2pJEMQKyMXmVcDSEAF+e2ZD1PSnu3ifkLk8SLBE38m5UAds+xXO+sp/dR520FMWuep
+	 qHONHX0G7giIyIe45JnBbrrcWT0+BOS6goDH7i35sB+yvQwsky02gKGIDG1T8Bs3ojlgB
+	 jWfgKBjFW6LV3Q8k3zpOcu7+Hms33kHapwpJSgfPISRhIh1JFwys4E9jwiqbPIa3VRvn3
+	 AfD7wglIGcvrMXHd/fbvDXmsS/VkG02a91eKF0B4a2Hnvn5LxGUfGBjm32j1r/F9dgXH8
+	 GIkMSU0ZJoZdmEQlGIz7coH0djxILwQJdGzL8F24ZUdhCJx/fEzr108beX/ins9HyxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118645;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
-	b=lAgOhuAo+zKikgV3JlYm/cTy/H/rlepk27MzHqhgy7FD391ihUCOtVbbV/4B2k4MAP02
-	 tlTjSX2V5hSdZp8R1PTrn0pSed6+lfJqalaDqb87uh7M4SNwaU6nTVh7QRBTxSvWTR/AJ
-	 uTJT+aFz50O2d/pq7krCTPkSDtMj71RjH9nYvpEhIfwDytPg9JlgPO9AvQqBaKRDknwde
-	 yieeaZVRUNH9etn5Qdrp7AgJrplvY2KcrdfvpYawjtU0Fqs+P57APfz5cnkF6PggpNxNm
-	 PUviDMnr8xVrv/UnZxakoWOeTOBKeHrDqyiIlCXE51cy6JYdVq2sLvTkXKM08lfYuwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118965;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=DnvFWrG9d2887cTwBEs9k5oC9nhNKfQiVyrcArmbHag=;
+	b=YB1O8VfRRGZVCN19GccZzw7WLP4Jez+2RQ8eFMN2IzmUoaBb+fQYVnNkXUhjgqWKxuim
+	 2Ql9J1GXBdTjnkPABRDLIlsNzlzpnTOJaCaH1bXloXRSIhfGNq/cqiGdKxSBM8Q3PNB8u
+	 gAFMLmZ1dKxM/7qCvtYk1T2EqGTbNxFOinLxzF48ZothmqMircCwtxV5hc2EsT8Jo/PfU
+	 +MPUiNjZ+iGqBd0MVPvFnxn6rF2cryXKWNULhWaj4xgBSbBLpm0kAwsKlZN+fyQuoYKoM
+	 ph9Gom36o7mhPSRPyJRr+Cp9yF9qN8bQrqRC+QPVXvwXIWXu7FOZyPf1iLanFvJDsog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zknx/+xC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVE38c0J;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5831D606A336;
-	Tue,  1 Dec 2026 09:50:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD540606A33D
+	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 09:56:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD540606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zknx/+xC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DED1F0089A;
-	Tue,  1 Dec 2026 09:50:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118645;
-	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Zknx/+xC+706QKS3oU13ryhXFzL/hmDzNXh7Xz/fIno7EDnQ/VRbNEifFK71hi713
-	 5wKLLw8akK3CU0Zvcxwt+3r7ruR8w7z6ATHfJ0l2wMM4dKW+tJy8txxOVSS7ugNtTN
-	 P/GGJmbzwpiQIa+42lYR8liplQh+rC52AnBTS35FkpXodaqyezJ9H4eeUhDhs1g6C/
-	 b5Ldep92ml+oTTxAeykIjH1RC/4LTTyspLzcvkao7n3Pi5z8ngF6YOZ6q5TTKCTXfX
-	 Vm32FaFo9n1vCPSBF5VlA4RTPEb2A0tX5KOd4i/+AVolE9AEp3kRUuH9I/tjcDLvLL
-	 bOBAtXbOgQJzg==
-Message-ID: <6184ffbb-e4db-4ee3-8078-c178079fa866@kernel.org>
-Date: Tue, 1 Dec 2026 10:50:37 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVE38c0J
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-89d6bd67045so5358157b3a.0
+        for <spacemit@lists.linux.dev>; Tue, 01 Dec 2026 01:56:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796118964; x=1796723764; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DnvFWrG9d2887cTwBEs9k5oC9nhNKfQiVyrcArmbHag=;
+        b=RVE38c0JNRTEO1e7MtJjfhC5W3oy4f0HVf+3DRnO82bx4PvRr3II1qEqV3ZbI0gdyz
+         bqDWhki/v2DfVM2UDYqhaAm6PgRSG9O8lQyGzLv+z4Ed+ciaU126u26KslUisGyZ0KJJ
+         4HnEs8tqghfuoIgpWE7gqOQI9+gR3CSHe07pdH2F6JpHRtLxe/Um2sBAhwq4bLqIMjA5
+         rfcjXIWp9RvXJUkLZlftDmz8/V5JiizV8h27N5TtMt0yL4hbgXWl32oN/JudT0ehiXU5
+         xnruobzimbItCBXkZhor1xgwOiMggLuFHQF5EOQdWkLDu3do46izZ0Ja4E3qsiJpYiA7
+         NKvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796118964; x=1796723764;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DnvFWrG9d2887cTwBEs9k5oC9nhNKfQiVyrcArmbHag=;
+        b=ea3iC/MRNR2GYgprMuwMIL+EgtjQ5Tft3pO6TM40kWO4pyk7s7dxOl+PbOI3EYxZpW
+         fKmFu8CAfaDbr04NXmryyhhgnDG3QotpIDFGi+PX135t5cmjZfoWVOL7/RESmg8n1koC
+         XkGQxZADJQRoX0MAWx19Ikd0NxIbRVUC4V3d4kR/xAl6rkW0f/9pXwN1fYa2qwZPDaJv
+         yYPjUj30NWeGj7QLPzP7Le6Ds0VbfQtfA33E5GoswSI9DvYij7iuIoNSlcgshz7bOW8K
+         8f9gKI2jqKl3iSx3oc8sxsIlkUsgd3mnXiCkNXHPSOYnE0VHW/eBoLO27UUwue+v9AZu
+         n7HA==
+X-Forwarded-Encrypted: i=1; AL+hErEE8s8d7e9Bv9WfFYHvd8r1nphBxFbGGHj5tNYYPwSXqEz/JtL1Feo71h98yEYs/WiVazSV5sECug==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/eAY0BB+GwIdrIVJcBucsI6jx/v4Uj8W31yqWLDE74bIYlk0xs
+	o97swziFAlMjgxO/6Ik/RRwMqRNVAAATHtH03GhUXE+yPeeQFq5Bsm7f
+X-Gm-Gg: AZFdTZfA7BwBFcPbDb4r8mYyNpJSw4C9rrZrTPl6EwMNmLlbkHWst8OJbEcR72Ak64b
+	rls06fA2WHTHaEtSD/cpAD7F03SlDzgo/XHIo7dV4Lfqi8rrTOYyv8+Co0Ne0fVSSLTqNozbNjI
+	rhUF1qGaAeU0QtDV6tmAcg8BDQKO8zRfeGpd1Hh1Mei8W4C1K+3idPfJ9xgQ6SuX5guYrWhJfp/
+	KT/vUpQWKx3trgu/b9NPqOy1ZJB+w/msWP4KCUQhyY3P/V9ttU2yU5yxgbkS0Aj6NkO28n5RSPf
+	pt14A7LZ0SarJSNjNQTzZU74m3ZZFjnr8sFFEhCCkXTMdNCajtzaXp2TpO+B8djGrlZwO61VsBS
+	1eiEIMzj9CzIIjfBPKcOEYZHTJzvwTHvOuHF/uA4+nD332TjV9LR86dJogTIe7o4KwOZOePKT2w
+	M1yPMqRvXeiPrj7YOJyaT9e4dQJl64ubVe3wt5D1q3EXdDass++oa+88m7J6wiONkclGyKr7Nwm
+	z7BGmBqaJd27DBtZx/TO/L8bQNQv0tKinGuol4AUTLS60hLKs2wo4QHoKUCMT0zZ9QHCpPxk7b8
+	P5mo/C1txwjQBLhwh3+9c3M4
+X-Received: by 2002:a05:6a00:1d99:b0:88d:4241:9fa4 with SMTP id d2e1a72fcca58-8c87c486ba1mr21386225b3a.11.1796118963933;
+        Tue, 01 Dec 2026 01:56:03 -0800 (PST)
+Received: from duge-G3-3500 ([138.199.21.246])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4c43bsm19023321b3a.26.2026.12.01.01.55.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:56:03 -0800 (PST)
+Date: Tue, 1 Dec 2026 17:55:56 +0800
+From: Jiayu Du <duge1256@gmail.com>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: srini@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, dlan@kernel.org, me@ziyao.cc, aurelien@aurel32.net, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	p.zabel@pengutronix.de, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/3] nvmem: Add read-only SpacemiT K3 eFuse support
+Message-ID: <22wk65eoc3uetcif3s4tmur5mtmvntrfgbcjo4wbt4d34tgu3l@bheabe7v64w3>
+References: <20261129144250.3212056-1-duge1256@gmail.com>
+ <20261129144250.3212056-3-duge1256@gmail.com>
+ <DN8BH95I9G6U.17LCLAR9QRLPS@linux.spacemit.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -51,80 +101,39 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/5] MAINTAINERS: Add entry for SpacemiT timer
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
- =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>,
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
-References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
- <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DN8BH95I9G6U.17LCLAR9QRLPS@linux.spacemit.com>
 
-On 01/12/2026 07:01, Troy Mitchell wrote:
-> Add a maintainer entry for the SpacemiT K1/K3 timer binding and
-> clocksource driver.
-> 
-> Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
-> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-> Tested-by: Anand Moon <linux.amoon@gmail.com>
-Really, what was tested here?
+On Mon, Nov 30, 2026 at 06:04:18AM +0000, Troy Mitchell wrote:
+> On Sun Nov 29, 2026 at 2:42 PM GMT, Jiayu Du wrote:
+> > Add read-only NVMEM access to bank 0 and bank 7 of the SpacemiT K3 eFuse
+> > controller. These banks contain temperature calibration parameters and
+> > other configuration data.
+> >
+> > Banks 1 and 2 contain the root key and SSK. Keep them outside the
+> > readable NVMEM ranges.
+> >
+> > Reload the shadows during probe and cache the data for subsequent reads.
+> > Use a 512-byte NVMEM space with bank-based offsets and keepouts for the
+> > other banks.
+> >
+> > Signed-off-by: Jiayu Du <duge1256@gmail.com>
+> > Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+> Tested on CoM260 with both the vendor firmware and a build that skips the
+> eFuse reload; nvmem contents match the shadow registers
+
+Thanks for reviewing and testing this on CoM260!
 
 Best regards,
-Krzysztof
+Jiayu Du
+
+> 
+> Tested-by: Troy Mitchell <troy.mitchell@linux.spacemit.com> # CoM260
+> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> 
+> -- 
+> Troy Mitchell
+> 
+
+
