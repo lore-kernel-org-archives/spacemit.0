@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118626;
-	b=QJkmpMNDAhWD0Hf38iqQbfNmsb04UcN5PF3tiAJl9XRq/Ub4jfTP6UKbh1UeAGj76RhF
-	 nOPgfb4rIlgnADG+QwWqEQdqkUvALT3bQKbD/gT9mp+dbvfm3w2AssmG4Up6k8XHCioK1
-	 jxu2U1q/t4WaqZ9dqb2MaRdjfVdO7WKxgNyg/LwrcPi9oL3PTVJTCvmfMJ74RaRVJaRRM
-	 uMvmf/43rzqD0/DKCTV941H/GU5Xm/2qFyC87xBiZIMUyaGeOEqBtZZnmx/vIegAbWrP9
-	 9BdTch3FzIOkjSNKwYpoYuHBI/YjylY2+mWGEfzOepthZH2Kd7Y4LcoeYuxFJzf09tQ==
+	t=1796118645;
+	b=1I70vil68tgyD7JRWWOcKKe+cwMOo3WMGVlwESETqfinuxCasmKOrKRL+KVSK3jEfoPO
+	 uQdfnkTTUNuC7xlYoP1QRTkZfR2tCWTaBmO4csKd2Iiom2I7q84ApJkE7DWQ5/PgVmth0
+	 Hx1MtXeNzISXtrix+iJXEoQlOlYhocAbTlSzwPUOERUs/GKdSESnCFT6E/eKhc7q7Xd9s
+	 P/qfPuSQ0oqp0R22QOG4lq+nohaOM14YjrX2ARuwoynOkTFSoPNcxNVFkw/N7EXHzX7io
+	 +Eqets+m1C9iaLoNIaauvmXI713/hftIHu6VB3eJcmYO3Q08JChuEbhS0BQUbNbKSPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118645;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=bjIbP/0vaRndTUONSgG5uGIGtKOzlT8z8xZXNnE1MUM=;
-	b=Bgj+u8HlyqKHqEDpMb1A2otVorDBlgmiqBmXe1p48+JR9T4lDkYEeUhOz1MPDLRX3t8h
-	 zNAIvv3uZfHHs2xQUzx49QzwRgvG/Nu6kE28A3QOjX3l5jq6hWf7l5VNQnkTVfXw6WUKj
-	 9MZ5BbAgXPCwNBEvtRzUMBDR02u1cQxIkGa8EnPBTNrpITc2VB0OvolTnujue00y2Pw/t
-	 ggSPRx9l8uZbNy1HQozqsJ2k1kaZcbUHObDEefQpynKsu8rb6mYfBBmGJZ59+rwQXA59G
-	 dx9iIM9Yh7OJBNfmfERBRtVTd33V1QpdwBBsKw8cqtNJWVtk0nExw/J+8S6HhSQigqg==
+	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
+	b=lAgOhuAo+zKikgV3JlYm/cTy/H/rlepk27MzHqhgy7FD391ihUCOtVbbV/4B2k4MAP02
+	 tlTjSX2V5hSdZp8R1PTrn0pSed6+lfJqalaDqb87uh7M4SNwaU6nTVh7QRBTxSvWTR/AJ
+	 uTJT+aFz50O2d/pq7krCTPkSDtMj71RjH9nYvpEhIfwDytPg9JlgPO9AvQqBaKRDknwde
+	 yieeaZVRUNH9etn5Qdrp7AgJrplvY2KcrdfvpYawjtU0Fqs+P57APfz5cnkF6PggpNxNm
+	 PUviDMnr8xVrv/UnZxakoWOeTOBKeHrDqyiIlCXE51cy6JYdVq2sLvTkXKM08lfYuwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZT6SAmIO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zknx/+xC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3521B606A338;
-	Tue,  1 Dec 2026 09:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5831D606A336;
+	Tue,  1 Dec 2026 09:50:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZT6SAmIO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D6131F00893;
-	Tue,  1 Dec 2026 09:50:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zknx/+xC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DED1F0089A;
+	Tue,  1 Dec 2026 09:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118625;
-	bh=bjIbP/0vaRndTUONSgG5uGIGtKOzlT8z8xZXNnE1MUM=;
+	s=k20260515; t=1796118645;
+	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZT6SAmIOs4cYkFC8xZWGjxQYjxekvQi9DDcpTyq6etnX0dIW+Avvm+OE23hprh+P1
-	 DlCiQC9Bg+l9g3QXGOlWobrcLmOX2L4qULZs4saUcu6ks9clxCoMXHu6pou44FKij5
-	 v3NtlK3UWX9g8NlZrfctXY5MDvEpE7NTPjt3pP45haMdczdnZtueHEfSr2yD9Hb/ME
-	 NBJGmSz3USrNq3Tui12IKS2cJtUklBLMckm25kzetNKQ5LfBaK19Fp8wx1TDzoJORo
-	 Ac+rwif4FtMbZ5xgacXCpD8GWYDpJQAqS1balwBuNFULllddI/a8BJzTam/jBGcVC8
-	 Mt9zsYQdzwfHA==
-Message-ID: <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org>
-Date: Tue, 1 Dec 2026 10:50:16 +0100
+	b=Zknx/+xC+706QKS3oU13ryhXFzL/hmDzNXh7Xz/fIno7EDnQ/VRbNEifFK71hi713
+	 5wKLLw8akK3CU0Zvcxwt+3r7ruR8w7z6ATHfJ0l2wMM4dKW+tJy8txxOVSS7ugNtTN
+	 P/GGJmbzwpiQIa+42lYR8liplQh+rC52AnBTS35FkpXodaqyezJ9H4eeUhDhs1g6C/
+	 b5Ldep92ml+oTTxAeykIjH1RC/4LTTyspLzcvkao7n3Pi5z8ngF6YOZ6q5TTKCTXfX
+	 Vm32FaFo9n1vCPSBF5VlA4RTPEb2A0tX5KOd4i/+AVolE9AEp3kRUuH9I/tjcDLvLL
+	 bOBAtXbOgQJzg==
+Message-ID: <6184ffbb-e4db-4ee3-8078-c178079fa866@kernel.org>
+Date: Tue, 1 Dec 2026 10:50:37 +0100
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -52,7 +52,7 @@ List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+Subject: Re: [PATCH v4 5/5] MAINTAINERS: Add entry for SpacemiT timer
 To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
  Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
  <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -66,7 +66,7 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>,
  Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
 References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
- <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+ <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -112,26 +112,19 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+In-Reply-To: <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 On 01/12/2026 07:01, Troy Mitchell wrote:
-> The SpacemiT timer block provides three 32-bit counters, each with three
-> match comparators and an interrupt output. Describe its register range,
-> interrupts, functional and bus clocks, and reset.
-> 
-> K3 uses the same register interface, so describe its timer with a
-> SoC-specific compatible followed by the K1 fallback.
+> Add a maintainer entry for the SpacemiT K1/K3 timer binding and
+> clocksource driver.
 > 
 > Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
 > Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
 > Reviewed-by: Anand Moon <linux.amoon@gmail.com>
 > Tested-by: Anand Moon <linux.amoon@gmail.com>
-
-Drop Tested-by tags, not applicable.
-
-Please do not add them blindly, when they make no sense.
+Really, what was tested here?
 
 Best regards,
 Krzysztof
