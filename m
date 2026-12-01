@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093408;
-	b=xcpb9XwO6IdNjY/XPZi9zhkAngAZ5AeSTHkzdJXaSKt01IBUd3dxgTYRZep0sSYb8bip
-	 +LycGp4TDC1/+0ISVUbrbi7L72q4hMbZIc0L0bOnzDkod1sMZ7tcmY3H/9AOPRq+djw6x
-	 iVFiE2Q3LXQTvv7dcAS/QMISuqkJWWhBc13gEVdgfGrCcitbZpV/GxsFo33urc1llDo6T
-	 Mq+5Yl2vb3QRgYvcLyptLqS84qy+ggt0A2iCxiM9QKBtMzIDSxUR7rvO4YdsLf8HL9oOR
-	 p1JXZ8jdjRLl/8YeLXmGyqQzQ/d+JtfmakiopwSpCPLTe+fIEzcnwjkhvTGOGTJsWWQ==
+	t=1796095329;
+	b=wCNkXbvK5SVvOce2/XgbWh1H1h/ijvW/TxBk36+o7otfXrsC2AvsciQY6EZ8thdsRoxq
+	 ewTFR7ZHRHpiFs+XOFs2CjAxBkhKVP9C100DZBndjq3PqcJRGjAM1UoBgyMfGrVJp7PsL
+	 SHy7alhhWHjfrDZVv92plOLGhRN2Fddawr8/nbODsjVyxHEsOBqOkG++TBjX9cjA56f90
+	 QVYSN3jyjfwZ4z6iW7rX98UdPJZ4rFDoUamLkPR3rzLDd+E+If5mQnbUBEZYbzXU4iBrg
+	 TcV4Q4Uor+8zvSKGOTuIQnnf37AwIhN/a9FfY60cBiK8fCvcbi98kKyyo6XkTmp9chQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093408;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=ZxCwrONesqWSkEoVHZGLW4PrbNuIoGZEUWjzfoOSzPw=;
-	b=QO8bboGE55AA/CHmIgez00FFLPfFoHsS618l8XRWVODYYg/Q/n/WnS3XT3GQWt404fCx
-	 M15JLY/DYiuWiDRYmC//HEcRD9RBg9dfZs5kKGEJQiOl9QzGPINb9UlMMj9AA+HoT+Sxr
-	 iqQIVj9eLdFYmDZgHADTkSfX6VRn5OMmaDbkF1XkSGwExEeqJY7d81m8tHicHyYmjuDGk
-	 oPu+y6JKKjvOgMFFt6uvd128Alwx4rcJTgHkjwyK3tzwOzNVIFQ2vKFcZKOC5rETIpmJ7
-	 F0C3w9EjzV1hPdTwFx8KxBsheHNkAT/zcaEpPWo097cwiqF/O/ef1zSLalrfip3r3JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095329;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=acbGL0xgxSHXq+WThcXchl0PtXgRmDzrNwbHilZmLx4=;
+	b=EzCAkClZ5mT7CXRwYaA2N5Re6x5E8QfoU1BmYXzRDzTCHyEN1vKsCmMzZPOkkhNmfT+O
+	 zREuVxszPoomLZeROtHrNzCdJ0tG/aCGk+pbiquU2AswFQwt7KYLB/38AwaRMIVGrjFkW
+	 rm8eW4wHTGItj1xcE6JLn5c1GD6gfusffANRz150ZZ9RtPE5TEB3pGGodKKCPvgOOtfQ+
+	 kjr33j4eWAkSywaMSnyab0ogEW/c7jnkGOHCtpJbK1P8BDWCwUphBH8qeOdFDGWuxXsoe
+	 yxtMssDcgx4k4rN0tdZy+b2wTVuFXgPc8tBKSgkL9YENIKF4qaDeO2ccYyw1ZuVZh2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Muas9AWp;
-	arc=none smtp.remote-ip=54.207.19.206
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlmnztcA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD159606A320
-	for <spacemit@lists.linux.dev>; Tue,  1 Dec 2026 02:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD159606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B47606A31A;
+	Tue,  1 Dec 2026 03:22:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Muas9AWp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796093337;
-	bh=ZxCwrONesqWSkEoVHZGLW4PrbNuIoGZEUWjzfoOSzPw=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=Muas9AWpzpWE6SS1i5qMv0I/7RweV5f46sUR7LD0FTkGMRMxD8xq45fGwBVNVwnBa
-	 IpY5M4ZsAR2K0WsyQYVg60eqUMxBTYrtqdOiqwC2x1qmgtIiKhAzobPMzFKn3ZNxtd
-	 jYPBh/iS8frK/7g8QWQm+M1of8Cd077ZoSlhcC/A=
-X-QQ-mid: zesmtpsz9t1796093335ta36a2332
-X-QQ-Originating-IP: tq+zlmjfgwGP4NDbLUJ/NHjbrswkHJfXErswEEzis5A=
-Received: from localhost ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 01 Dec 2026 10:48:52 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5746957857323035285
-EX-QQ-RecipientCnt: 20
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlmnztcA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0661F00898;
+	Tue,  1 Dec 2026 03:22:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796095329;
+	bh=acbGL0xgxSHXq+WThcXchl0PtXgRmDzrNwbHilZmLx4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YlmnztcA1wgj+nvsbN+csp5YbXlC1q8PUrqkaidysHjImsupEFjls725qw+xKDQgt
+	 g6ZgEZpy+NtSuTY2qTAL1LTlHz4yol7nj9/U+cmx2q4q8Xdxb583KXnl/76XFJwrgD
+	 RbXvE/cDoozS++Z892MlHEJckDSjinTuAPFj9qAK2l6r+Jez/7m8OGAvocmNF9+aif
+	 PgdZBqUQojz5iSly9nP3MTLrhQygoxNYh+hMJORC8OtVMHlpdAdwCmTkDlAQIinLrM
+	 BS426Se3sHaPswJQ4oNcGv2KY0vba1sWwiYmuT0VMDkj/9JbmbPSzSEZ0vDH44xRJm
+	 CA9uHG5VZcpYw==
+Subject: Re: [PATCH v1] riscv: dts: spacemit: k1: describe the CAN0 controller
+From: netdev-bot+sashiko@kernel.org
+To: liucj1228@outlook.com
+Cc: dlan@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ troy.mitchell@linux.spacemit.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, devicetree@vger.kernel.org,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
+Date: Tue, 01 Dec 2026 03:22:08 +0000
+Message-ID: <179609532835.3142.17955646471377248461@kernel.org>
+In-Reply-To: <CH5PR19MB9971565990F421482921CF595DAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+References: <CH5PR19MB9971565990F421482921CF595DAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -58,176 +63,122 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 10:48:52 +0800
-Message-Id: <DN91Y65ZK8JR.11KRIFRFF04PT@linux.spacemit.com>
-Cc: "dri-devel" <dri-devel@lists.freedesktop.org>, "linux-riscv"
- <linux-riscv@lists.infradead.org>, "gye976" <gye976@gmail.com>,
- "imagination" <imagination@lists.freedesktop.org>, "linux-kernel"
- <linux-kernel@vger.kernel.org>, "spacemit" <spacemit@lists.linux.dev>
-Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
- runtime suspend
-From: "Baihui Liang" <liangbaihui@linux.spacemit.com>
-To: "Brajesh Gupta" <Brajesh.Gupta@imgtec.com>, "Luigi.Santivetti"
- <Luigi.Santivetti@imgtec.com>, "aou" <aou@eecs.berkeley.edu>, "tzimmermann"
- <tzimmermann@suse.de>, "simona" <simona@ffwll.ch>, "dlan"
- <dlan@kernel.org>, "troy.mitchell" <troy.mitchell@linux.spacemit.com>,
- "airlied" <airlied@gmail.com>, "Alessio.Belle" <Alessio.Belle@imgtec.com>,
- "alex" <alex@ghiti.fr>, "maarten.lankhorst"
- <maarten.lankhorst@linux.intel.com>, "pjw" <pjw@kernel.org>, "mripard"
- <mripard@kernel.org>, "palmer" <palmer@dabbelt.com>
-X-Mailer: aerc 0.17.0
-References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com> <d16e334b07ae9a1ee986767ed36f20e681e84382.camel@imgtec.com>
-In-Reply-To: <d16e334b07ae9a1ee986767ed36f20e681e84382.camel@imgtec.com>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: Odky5wNUcHo/qa0XbxzhqGsEK3ASLILb44psMHdy2ZbR7G3vB+GuNdxk
-	QG6dt53ArTtAxGDq1DJvGy63qz150vTmriwsqzsOUvY9s+MbdK9Hwjl+XIFFEmGHeO/+Y8a
-	AluGMfl9KQH7JBgnx0dXEH70zrPu3zjcBQNJu63wPbDqOOSxXZvjVVPnbsI9oIC4mzIZvFH
-	RC7dSgJ5vJfQ9VDpecIXHRO8uEdrk4+JVNBgbIMVKo5Thaql5+xi/VK2FhzC1yaFa3M/OZh
-	DVBokrWbY7sPuwDExNKLqnQD92jeM4v04SWBov4qclIa9U4+HKZUlG+EuRoInUgrvO+bX/v
-	8dE1tC4gJ7JxMD/eL0vTNqIALCjG4HpiDHgRa/U0WLlnn3Bre85rg/IPJ2A7qMfUrTAM5VR
-	+H12lMV085ihN57pFQ5Fi9/k9Wf6xU5jNsS2KyUA3QCv2ytTkUHv2i46rIihzsEcM6gnZ95
-	UvDy1AgnTzb5l98jcqJOyP9CDwvxMo9tsdFLxcFEfBS4rP857+tLLW6T+K+wVLfH014cAtd
-	2EmdjqpktYtKhGYkDZi+puDPXOcl03fPhN1v/+5LXilh8Yditj5oh/9efvV/4QBn6YhrUvp
-	bLVjOjg0DMasBraF7KsVB2vbhjZ32zNCi5BS416mfBOmJ3eSgwqjZ0JNRck6z8R2ESw3gTH
-	PCoP7Kd8wHQs72YTFldUxobuOe590A4j35uKZy+UZUjVOxBns+qT5nRAWXyxIAquCly3C+P
-	l/d88R3tbCVnphdsII1q0YB4EskgjsIpV0f8w/1ug9WZq8e1lBS9SLyKu4CkfyELGpn8+dt
-	Kosuz8gXUDVJf5b6MmWN2Vqbu+ksty/Dphm6g24h4XhOx9ampG4shjQQvV06WnzPaYpmOwT
-	pJuYpRkndw6hvfGchaPRCSpKMeJiTM3KvAbapWPl3sbVgYHLzjM/RXzNnuewn2TkIGz21mV
-	s38avzdyHMv1JnfyUFhDTTESea8thi5ibDRggzK68dCeHmm01R3tCQeAK1v0iZL3VR5cjpc
-	mfJ0yo6Ot59YP9g6e03jrBxVVDes1oo7GAeI1GiA==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
 
-Hi Brajesh,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Thanks for the review.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-On Mon Nov 30, 2026 at 4:20 PM CST, Brajesh Gupta wrote:
-[...]
-> > diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/im=
-agination/pvr_drv.c
-> > index 5c965ef0274..bf70cd5c6df 100644
-> > --- a/drivers/gpu/drm/imagination/pvr_drv.c
-> > +++ b/drivers/gpu/drm/imagination/pvr_drv.c
-> > @@ -1469,19 +1469,24 @@ static void pvr_remove(struct platform_device *=
-plat_dev)
-> >  	struct drm_device *drm_dev =3D platform_get_drvdata(plat_dev);
-> >  	struct pvr_device *pvr_dev =3D to_pvr_device(drm_dev);
-> > =20
-> > +	pm_runtime_disable(drm_dev->dev);
-> > +
-> >  	WARN_ON(!xa_empty(&pvr_dev->job_ids));
-> >  	WARN_ON(!xa_empty(&pvr_dev->free_list_ids));
-> > =20
-> > +	pvr_power_device_shutdown(pvr_dev);
-> > +
-> We could potentially drop the interface pvr_power_device_shutdown by rear=
-ranging
-> code as follows (please check my other comments first for this one):
->
-> pm_runtime_disable(drm_dev->dev);
->
-> if (!pm_runtime_status_suspended(dev)) {
-> 	int err =3D pvr_power_device_off(pvr_dev);
-> 	if (!err)
-> 		pm_runtime_set_suspended(dev);
-> 	else
-> 		drm_err(drm_dev, "Failed to power the device off (%d)\n", err);
-> }
-> pm_runtime_enable(drm_dev->dev);
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Agreed, will inline it, and keep the drm_dev_enter()/drm_dev_exit() pair
-inside pvr_power_device_off() as suggested below.=20
+- [Medium] The `can0` node in arch/riscv/boot/dts/spacemit/k1.dtsi
+  selects CTRL[CLK_SRC]=0 with `fsl,clk-source = /bits/ 8 <0>`.
+- [Low] In arch/riscv/boot/dts/spacemit/k1.dtsi, the new node `can0:
+  can@d4028000` (lines 1081-1093) uses `compatible =…
 
-> Please add following comment from the description to the code as well.
-> "Power off before destroying the job and free-list ID arrays, since
-> the IRQ handler can still process firmware commands during shutdown
-> and look up free-list IDs."
+--
 
-Will add.
+riscv: dts: spacemit: k1: describe the CAN0 controller
 
-> >  	xa_destroy(&pvr_dev->job_ids);
-> >  	xa_destroy(&pvr_dev->free_list_ids);
-> > =20
-[...]
-> > +{
-> > +	struct drm_device *drm_dev =3D from_pvr_device(pvr_dev);
-> > +	struct device *dev =3D drm_dev->dev;
-> > +	int idx;
-> > +	int err;
-> > +
-> > +	if (pm_runtime_status_suspended(dev))
-> > +		return;
-> > +
-> > +	if (!drm_dev_enter(drm_dev, &idx)) {
-> > +		drm_err(drm_dev, "Device is unplugged, cannot power it off\n");
-> > +		return;
-> > +	}
-> > +
-> > +	err =3D pvr_power_device_off(pvr_dev);
-> > +	drm_dev_exit(idx);
-> > +	if (!err)
-> > +		err =3D pm_runtime_set_suspended(dev);
-> > +
-> > +	if (err)
-> Change to 'else' part of the if condition.
->
+This commit adds a disabled CAN0 FlexCAN node to the SpacemiT K1 dtsi,
+along with a pinctrl group for GPIO75/GPIO76. It selects protocol clock
+source 0 and sets the per clock to 80 MHz for CAN FD.
 
-This one goes away with the inlining above =E2=80=94 the function is remove=
-d.
+> diff --git a/arch/riscv/boot/dts/spacemit/k1.dtsi b/arch/riscv/boot/dts/spacemit/k1.dtsi
+> index 5d5f7f8a393d3..64f554aa9aab5 100644
+> --- a/arch/riscv/boot/dts/spacemit/k1.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k1.dtsi
+> @@ -1078,6 +1078,20 @@ uart9: serial@d4017800 {
+>  				status = "disabled";
+>  			};
+>  
+> +			can0: can@d4028000 {
+> +				compatible = "spacemit,k1-flexcan";
 
-> > +		drm_err(drm_dev, "Failed to power the device off (%d)\n", err);
-> > +}
-> > +
-> >  int
-> >  pvr_power_device_suspend(struct device *dev)
-> >  {
-> > @@ -378,15 +422,19 @@ pvr_power_device_suspend(struct device *dev)
-> >  	if (!drm_dev_enter(drm_dev, &idx))
-> >  		return -EIO;
-> > =20
-> > -	if (READ_ONCE(pvr_dev->fw_dev.initialised)) {
-> > -		err =3D pvr_power_fw_disable(pvr_dev, false, true);
-> > -		if (err)
-> > -			goto err_drm_dev_exit;
-> > -	}
-> > +	if (READ_ONCE(pvr_dev->fw_dev.initialised) && !pvr_power_is_idle(pvr_=
-dev)) {
-> Check for READ_ONCE(pvr_dev->fw_dev.initialised) can be dropped from the
-> condition.
+[Severity: Low]
+Does anything in the tree handle this compatible yet? It only appears in
+this dtsi. It is missing from the compatible list in
+Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml, and the OF
+match table in drivers/net/can/flexcan/flexcan-core.c does not have it
+either.
 
-I'd rather not drop it as-is: pvr_fw_fini() clears initialised and then fre=
-es
-fwif_sysdata (pvr_fw.c:566,593) without NULLing the pointer, so on the prob=
-e
-failure path (pvr_device_init() -> err_pm_runtime_put -> pm_runtime_put_syn=
-c_suspend())
-this would be a NULL deref or a use-after-free.
+That binding also sets additionalProperties: false and does not define a
+resets property. Would make dtbs_check then reject both the compatible and
+this line further down?
 
-How about moving the guard into pvr_power_is_idle() instead?
+    resets = <&syscon_apbc RESET_CAN0>;
 
-> > +		/*
-> > +		 * The firmware has not drained the GPU yet. Refresh last_busy so
-> > +		 * the PM core reschedules the autosuspend and retries this callback
-> > +		 * until the firmware becomes idle.
-> > +		 */
-> > +		pm_runtime_mark_last_busy(dev);
-> > +		drm_dev_exit(idx);
-> > =20
-> > -	err =3D pvr_dev->device_data->pwr_ops->power_off(pvr_dev);
-> > +		return -EBUSY;
-> > +	}
-> > =20
-> > -err_drm_dev_exit:
-> > +	err =3D pvr_power_device_off(pvr_dev);
-> drm_dev_enter and drm_dev_exit can be moved under the interface
-> pvr_power_device_off to simplify pvr_power_device_suspend interface.
+flexcan_probe() also has no reset_control handling. It reads only
+clock-frequency, fsl,clk-source, the ipg/per clocks, the regulator and the
+phy. RESET_CAN0 is a real reset line in
+drivers/reset/spacemit/reset-spacemit-k1.c:
 
-Will do, together with the inlining above.
+    [RESET_CAN0]	= RESET_DATA(APBC_CAN0_CLK_RST,		BIT(2), 0),
 
-Thanks,
-Baihui
+so nothing in the in-tree driver would deassert it.
+
+The notes after the commit message say the binding is patch 1/3 of a
+separate CAN driver series that has not been merged. Does that series also
+add resets to the binding and a reset deassert to flexcan_probe()?
+
+If it does not, this node would still fail validation once the binding is
+merged, and a board that enables it would leave the controller in reset.
+In either case, this patch has to be applied after that series.
+
+> +				reg = <0x0 0xd4028000 0x0 0x4000>;
+> +				interrupts = <16>;
+> +				clocks = <&syscon_apbc CLK_CAN0_BUS>,
+> +					 <&syscon_apbc CLK_CAN0>;
+> +				clock-names = "ipg", "per";
+> +				assigned-clocks = <&syscon_apbc CLK_CAN0>;
+> +				assigned-clock-rates = <80000000>;
+> +				resets = <&syscon_apbc RESET_CAN0>;
+> +				fsl,clk-source = /bits/ 8 <0>;
+
+[Severity: Medium]
+With this setting, does the protocol engine clock end up faster than the
+bus clock?
+
+With fsl,clk-source = 0, flexcan_chip_start() clears CTRL[CLK_SRC]:
+
+	if (priv->clk_src)
+		reg |= FLEXCAN_CTRL_CLK_SRC;
+	else
+		reg &= ~FLEXCAN_CTRL_CLK_SRC;
+
+flexcan_probe() then takes the CAN clock from clk_get_rate(clk_per), and
+assigned-clock-rates above sets that clock to 80 MHz.
+
+The ipg clock, CLK_CAN0_BUS, is modelled as the 24 MHz crystal in
+drivers/clk/spacemit/ccu-k1.c:
+
+CCU_GATE_DEFINE(can0_bus_clk, CCU_PARENT_NAME(vctcxo_24m), APBC_CAN0_CLK_RST, BIT(0), 0);
+
+The other APBC bus gates nearby use apb_clk as their parent, and so do the
+K3 CAN bus gates in ccu-k3.c.
+
+The NXP FlexCAN reference manuals say that with CLKSRC=0 the oscillator
+(protocol engine) clock must be slower than the bus clock. Every in-tree
+user of fsl,clk-source = 0 (imx8mp, imx8qm, imx93, imx94, imx95, imx952)
+pairs a 40/80 MHz per clock with a much faster ipg clock.
+
+Suppose the SpacemiT IP keeps that rule and the bus clock really is 24 MHz.
+Could register and message buffer access, and bit timing, then be
+unreliable on any board that enables can0? Of the 20/40/80 MHz rates on
+offer, only 20 MHz would meet that rule.
+
+Is the vctcxo_24m parent in ccu-k1.c only an approximation that should be
+fixed, or does the SpacemiT IP not have this restriction? Could the commit
+message say which one applies?
+
+> +				status = "disabled";
+> +			};
+> +
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CH5PR19MB9971565990F421482921CF595DAC4F2%40CH5PR19MB997156.namprd19.prod.outlook.com
