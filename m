@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208532;
-	b=uvyGY9ugyJgl5X25wAD01e3r4RlsX8TvPKuF/1+ShuicJEVbjD89zf7AesYOPXfO8Tj+
-	 Th2XpP0H0Tzm6hulFRiqaJFwn81MRwOepiLvo+dej2J9FzxE3KmSJrcSFFTfdRg32iNDw
-	 b8WitHX8A6MicOP+KmbXXe3333/mVAeK/KCh0UzVsMXrD0y1d3ik7lXSViIPXgPRWzu3R
-	 TzjTGtSKQa0+W5xT0vHCiz8NbjAFGKUmN1i9+OhNxgJMTnGPlFL48ciOtRg8Gt+hHHM+r
-	 IPhmU7Tp3TSJnACdw6Lw9y0GogyLxEFTe/17TtLH0SbbYRjX7yXe+xk+XCfK2kpR7fw==
+	t=1796209449;
+	b=Ck19nfA5f7RO4Yy6Bi3ZXp6fRR/eV8dKW3K4Xn3VYrgfN+KSb2RABdsA7DJlm2gJsJ+j
+	 p3xmjclvP1+jgvsNqxxNbKUheubsnmiSbsi/pSKuNu3duI0vK3DZfaLEaCxg8iQInUSeT
+	 TcYwz3e+p/gFv/BPdXDLWhv6f0bIYFLCt/TKIHScV5CILxmAgH9LcuXhw6luRl2qKHnjm
+	 L/O7psKYLPAc9eboVunlD1W4eblop0mX8TZq45d90PQFikPPNXWJJzrxnIxI7zUgxfs0O
+	 mmPA3yVGhx0xbLvWpKuxjj42mE/hz/g/uDunrtVhvEmayxcNXA8UGo8kFEd3jPcdBsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208532;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wifkTwpCm4FRZ61JOD8VDToyoxXmWIp/Zajfe3gI+vU=;
-	b=thRiMr1grYmBaCCCgFMEmE004Cfg9U0dshOwWyAJGIi6e0JyXHiUBJN5RjASgdL1HJjw
-	 m/sZJmrAsUZy6Sfc/NSZngKvY+R3XOPHQJ5e0D6pkN4/NVMsQpAYDq7/MtPApEWC7X+Bn
-	 i0i8DQZLyEpzeP0Fu4woPM2aYF3zFJbqKtX9XwEbiLbDw0xzwhULcwGSLyLhTs9X/GjWL
-	 IGrD1h8oS2Y0erNm8o1PkMpS7rVnXSIc/wsQDP74AV+f/PZQyiwKf+MZ4EmQePsTzC9op
-	 DC+hJvN9O50ibq8sByqIGDLmoyWDfdLYCBVfHxZZBozNc+aX/pzcB11lnfB5qzOY+gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209449;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3YAYAQV5CZoWhsdOmBUZhCdypXqCrx2EZN80XkBkMtc=;
+	b=FhbOXppBlNW/m68tqjNUtac/5PF5Msn0bsFZhxw5/DRc/wrBmY9KMehKt0RPyxbanLy+
+	 0BauKZaxNRADhsQ1UUVPUuIyQujPFGF+txyddK1qivsxQqoh82UQPbCu7U7JWAWGQxp04
+	 6vW+1xzhv3H0/vmVMpg+fYNeycLiwwRLgiVHTt/nccoy0JIzNL06Pxnotr8hoTKc1dILn
+	 CDPsca0Xh8X4QIs4zXh2m8UNG9MIPPcnAU4B5VZPh9Hk0h8rx2khfopxxgNFGmXjeFYxM
+	 sAiZa9SiYugLE5izEw8t0aOeGJA+yFVZIHl5VroSJDulvJpSRXpAPBwdZaQ3i2zv6Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQD+QkBI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl0zWd2Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4C2606A330;
-	Wed,  2 Dec 2026 10:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4786606A33A;
+	Wed,  2 Dec 2026 11:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQD+QkBI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED7871F00899;
-	Wed,  2 Dec 2026 10:48:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl0zWd2Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12121F00899;
+	Wed,  2 Dec 2026 11:04:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208532;
-	bh=wifkTwpCm4FRZ61JOD8VDToyoxXmWIp/Zajfe3gI+vU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RQD+QkBIZn+3dVJflZQ0ILIDP3YXFXF6aBA7ockM3u+y/o5VNg/GmC7EqV78fzXdj
-	 ezs7503VibqEtt7HkyG9m2uQGAturCFXOs9PAF6CXq2IM/PqfITwslObixZ4NJxxNJ
-	 Z2ayNCBl/qjLB5OtLoU/NG9RBQnqVxOwThNMTUA1euZjU1DU6BYu0NepYLZi0ydVYK
-	 ttPTeHImHFT8rt+qs7XIjpNslXOSZWO1Xx4BHDF6J/y1evPdfZPB1Y9hyfhhay4Skg
-	 BkKMn7yB7eGp+NSYAVpEjWvyPyPBmv67qqADvnTysmG1b7mnD+U/sdZ2/p1FW9Asrq
-	 T0tn/a1elSHGw==
-Message-ID: <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
-Date: Wed, 2 Dec 2026 11:48:42 +0100
+	s=k20260515; t=1796209449;
+	bh=3YAYAQV5CZoWhsdOmBUZhCdypXqCrx2EZN80XkBkMtc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gl0zWd2Q5nh+ubqYU0ku4vTf42mHNchltJf1qEvlOdTUbX2R94CBmFsle4KwWhnZT
+	 3hk1WhYn8GcgGpwhn7ZKp/w/Pvd56gVPU/5XWrtVY320rszWCW26E4hn9GSJL1bXlt
+	 E3zsZKys+XOFIcxPvbTQEwQthXTunzZ14nXS0yvhHM+JHM6Q2HdJapcYPw274aYEdV
+	 r9+IG95U1lotEwS0jYzo9W7x7S1fjIfM4Vj0/pPu3TZ5Lalht/5sOM/n0KEUO9TpDY
+	 4xgUr/DVaYNw05UJvnA33ihZ0zGNIUcGb0Afc/ZOnDMX+XMne5mVsvy8nsc1+Lv9a7
+	 DjhyNe4K1eWcA==
+Date: Wed, 2 Dec 2026 11:03:56 +0000
+From: Yixun Lan <dlan@kernel.org>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Guodong Xu <docular.xu@gmail.com>, Yangyu Chen <cyy@cyyself.name>,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] spacemit: k3: Add support for BS01DCMA RV2768
+Message-ID: <20261202110356-GKA92780@kernel.org>
+References: <20261113-k3-bs01dcma-v2-0-3f0de4a3e1ca@linux.spacemit.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -51,92 +61,69 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?=
- <frederic.mahe@cirad.fr>, Iker Pedrosa <ikerpedrosam@gmail.com>,
- Anand Moon <linux.amoon@gmail.com>
-References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
- <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
- <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org>
- <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261113-k3-bs01dcma-v2-0-3f0de4a3e1ca@linux.spacemit.com>
 
-On 02/12/2026 07:07, Troy Mitchell wrote:
-> On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
->> On 01/12/2026 07:01, Troy Mitchell wrote:
->>> Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
->>> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
->>> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
->>> Tested-by: Anand Moon <linux.amoon@gmail.com>
->>
->> Drop Tested-by tags, not applicable.
->>
->> Please do not add them blindly, when they make no sense.
+Hi Troy,
+
+On 14:28 Fri 13 Nov     , Troy Mitchell wrote:
+> This patch series adds initial support for the SpacemiT K3 BS01DCMA
+> module in the SpacemiT Cluster Server RV2768. BS01DCMA carries two
+> independent K3 nodes; each has a K3 SoC, 16 GiB of LPDDR5 memory, a P1
+> PMIC, an EEPROM and QSPI NOR flash. The RV2768 carrier only connects
+> the modules to PCIe network cards.
 > 
-> Sorry, will do. I'll drop them from the binding, the K3 DTS and the
-> MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
-> which is what was tested on the BPI-F3.
+> Enable support for the serial console, EEPROM, PMIC and QSPI NOR flash.
+> 
+> ---
+> Changes in v2:
+> - Split into a k3-bs01dcma.dtsi for the module and a
+>   k3-bs01dcma-rv2768.dts for the RV2768 carrier (Emil)
+> - Add the spacemit,k3-bs01dcma-rv2768 compatible, with
+>   spacemit,k3-bs01dcma as the module fallback
+> - Describe BS01DCMA as a module instead of a board
+> - End the uboot partition at 0x700000 and add a read-only var
+>   partition for the EDK2 variable store (Sarah)
+> - Add vcc-supply for the NOR flash (ALDO2, PMIC_VCC1V8_QSPI)
+> - Link to v1: https://patch.msgid.link/20261104-k3-bs01dcma-v1-0-794025247e4a@linux.spacemit.com
+> 
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Paul Walmsley <pjw@kernel.org>
+> To: Palmer Dabbelt <palmer@dabbelt.com>
+> To: Albert Ou <aou@eecs.berkeley.edu>
+> To: Alexandre Ghiti <alex@ghiti.fr>
+> To: Yixun Lan <dlan@kernel.org>
+> To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> To: Guodong Xu <docular.xu@gmail.com>
+> To: Yangyu Chen <cyy@cyyself.name>
+> Cc: devicetree@vger.kernel.org
+> Cc: linux-riscv@lists.infradead.org
+> Cc: spacemit@lists.linux.dev
+> Cc: linux-kernel@vger.kernel.org
+> 
+> ---
+> Troy Mitchell (2):
+>       dt-bindings: riscv: spacemit: Add K3 BS01DCMA RV2768
+>       riscv: dts: spacemit: Add K3 BS01DCMA RV2768 support
+> 
+>  .../devicetree/bindings/riscv/spacemit.yaml        |   5 +
+>  arch/riscv/boot/dts/spacemit/Makefile              |   1 +
+>  .../riscv/boot/dts/spacemit/k3-bs01dcma-rv2768.dts |  19 ++
+>  arch/riscv/boot/dts/spacemit/k3-bs01dcma.dtsi      | 264 +++++++++++++++++++++
+>  4 files changed, 289 insertions(+)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261104-k3-bs01dcma-467fe26c462c
+> 
+> Best regards,
+> --  
+> Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> 
 
-For the DTS they should stay - the are valid. Only the bindings and
-maintainers file are non-testable on hardware.
+Reviewed-by: Yixun Lan <dlan@kernel.org> 
 
-
-Best regards,
-Krzysztof
+-- 
+Yixun Lan (dlan)
