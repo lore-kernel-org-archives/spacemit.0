@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191811;
-	b=nY5x9vPaB0YNFmDuHqavVydzSOw9yTeGol7iw92xqRw9ZokRHy6Hl6N+JiVCNdAcy1Hm
-	 djsXwXtVqOuE63CpWvIBJAIibe9OFrv0Jg4c3tczMWTirqLYsPvgc5akcSF63CzanV2xz
-	 u9E6kBzG24/14hwCucZztVVA2FUM+Qk8h1xu1EHT0dTRf8bvZ0WkPCJtgKPBsxuObmWCR
-	 BsQO/DYIPsrWISYYgHIS9G/HIkL+ydblrwR6qpH8K7t25I3TLJchA9r3OfAnXFUSMxyso
-	 7TtN1/I2ONqAwNM6AvI3I0m6Ju4q6rOYzHambFxJrrCg+ufazMMdkSUeFIQTPi5yKkA==
+	t=1796192839;
+	b=IyNO2NEr2NxN9hktm44hRewusK8xyvi0Y4f9zBxx7qm6StrCSgGHthlJW7rkJ3uB9F0B
+	 77qMlm/+ng+9pHYvd4wi+P4Pl6Myg3ySABNOCrEwEU1OPE9cK+A7uFODw9qCSAd2ZOKm4
+	 egL5u+aLyCQO+6+gHRuep2o8V9quRdNQ8lDXO3J2XR/M6ctSWgTiiOh8ZOpZxLwkX/oGd
+	 /vJV+nCBCwcGHvNft338+91Df7CLLUHPZefbgfYy+YpbH+KjPM+zQip40aaJ1X1eOWDtO
+	 ZrKJ1GvLu/7rFOzA2Eh82PB7ZcL9GOcejoYHLAwv45SWMJ9TmagOpzFIC13mZFJ3Giw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192839;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:
-	 Content-Transfer-Encoding:In-Reply-To:References:X-QQ-SENDSIZE:
-	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=G8fu8mxhRvK5dqmavKkCQpJBIgIZ9LB0wIWu68vQo1o=;
-	b=FhF+G1vtSYMMoP5bvUtX5bVJzIt2KKv19OPt13n13Zsa091MEyvFc2yzH1IKCD2IpiNk
-	 r5KAsPQTVYlxta+LjbYu7AsY2I3MldPJ1l26ZWOORog06T7kjIscfQ6rXfJlEx5PBiEmP
-	 QxAhxZBagj/hbCXLWhyOCC05mh7iMBR7tQPi5PLg0DZv27t9EgHqv/xPTPkyptrCyUeZF
-	 jwSlGmfEwZff7zT92ceBG/b2Fvc77l48dOAsmtdQdtBNZUykZo538uIzM/obRcMl36xMZ
-	 yX2OIo/CNLHawbeooiavjfCp+lAiYNQ9Peza1tRb19GNjPR4t5EkF39+d3mLbrtqZCw==
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=AT8YbzANYLbHvkPq32Rte4SyePqJc3LvDJz3vZrEN5o=;
+	b=brOMz492Iv4IPox64tUjWzHwmziAnCzKywVS68dRzE5bKJXBzG5V2XoAxZFCfFnnsdcZ
+	 bL7P+nzYRrMlcgnbAFDDd/sJYAPyuJS6NNk8f8eFhYVtEu3HNgGGXKAR7KOcCdLHEKvEm
+	 FLwmyFqvQr8A4xjAxM2C81KSZ1OoP/oCDtyjU3W1d2XX6x1aRZR41zhPKCQaI3YTsZHim
+	 dAenrALzVKS0e+2wQQltyVXuE5uSe7J6y+LznE9e77ldXmZnffO2LhHDFQyeL1AoRj0e/
+	 TcpYnCO3L1YStePm3HtVFX5xudIFm4Yyje5FZghNdHtWtoPZWc8pNjU67znLFOSOpDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=linux.spacemit.com;
 	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=tkMbfz8B;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=yVnRWSAf;
+	arc=none smtp.remote-ip=54.207.19.206
+Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A7B606A31A;
-	Wed,  2 Dec 2026 06:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4A7B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A17606A31A
+	for <spacemit@lists.linux.dev>; Wed,  2 Dec 2026 06:27:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A17606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=tkMbfz8B
+	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=yVnRWSAf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796191763;
-	bh=G8fu8mxhRvK5dqmavKkCQpJBIgIZ9LB0wIWu68vQo1o=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=tkMbfz8BMK1LQbs3BadscXwKYQv3qs00VAZJj2mfn/hxi+NmZK0jiygQqWL0t352Q
-	 pZwnPKG9PsW+Zbsj86x0JISuU1vLaq510Dw2yxSluvQBfAWiyuUpXpI2M/MzoWyUEm
-	 ISllpZ57GyJgm9xwkJaI+Nl8KlkOz5j/bQafsQqk=
-X-QQ-mid: esmtpsz19t1796191758t654d0b10
-X-QQ-Originating-IP: 0k92JWbGxnnYt8HbGsIfeMv16pS1FnPrAD/eKPZOKg4=
-Received: from = ( [183.48.246.22])
+	s=mxsw2412; t=1796192824;
+	bh=AT8YbzANYLbHvkPq32Rte4SyePqJc3LvDJz3vZrEN5o=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=yVnRWSAfgoi32QTPfjXP5pbKkdLQwp4ELlxs0KWBFXuJFWCEpkcWKsKmMu5nUdS1S
+	 OxOt3UzCwm4sNXUkZSqa7OwNQREctS1nUpv48iFmUAC8J2OIl+hR1zg3mNyacuZf8N
+	 /Iyweye9+u4N4TlLMrDfH4jEoYxToGowXmtme7AI=
+X-QQ-mid: zesmtpgz7t1796192819t4ca0b601
+X-QQ-Originating-IP: ljw6ASjfRgvtBnATKEyu+DQBRs2NZOz14hjISQLE/Ns=
+Received: from [127.0.1.1] ( [120.237.158.181])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 14:09:15 +0800 (CST)
+	id ; Wed, 02 Dec 2026 14:26:56 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 6977545265845611448
-EX-QQ-RecipientCnt: 19
+X-BIZMAIL-ID: 13635085942873492102
+EX-QQ-RecipientCnt: 17
+From: Peixin Xie <peixin.xie@linux.spacemit.com>
+Date: Wed, 02 Dec 2026 14:26:36 +0800
+Subject: [PATCH v2] riscv: cpu: Fix incorrect cached machine IDs on
+ secondary harts
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -58,78 +63,113 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Wed, 02 Dec 2026 06:09:14 +0000
-Message-Id: <DNA0U4DLEMRX.26XHY3E3Z0Q3I@linux.spacemit.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
- "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
- <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
- <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
- <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 9/9] riscv: defconfig: Enable the FML13V05 EC keyboard
- modules
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Wang Yang" <yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261118085742.1817536-10-yang.wang@deepcomputing.io>
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
-	<20261118085742.1817536-10-yang.wang@deepcomputing.io>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-riscv-marchid-fix-v2-1-df424036f330@linux.spacemit.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX8X07BK2aDGefA/DobaLrJGfdKHBE
+ N7dgneP32Tmm0UJBSZR18OiAkUW7rsE+nhQrrHdk4B9YqVzbRDxAoHFRWhtcA17qHmGgmxhSu2
+ RclJpNwRK8e68Vz+W6fEiN26irdGwjH347KcRt94/f0RAMN6UZe38+WTw9uZumjMZrKOWx8z1r
+ arWdf0CkJLCdc0AAAA=
+X-Change-ID: 20261118-riscv-marchid-fix-3ea3672d1e0e
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Guo Ren <guoren@kernel.org>, Conor Dooley <conor.dooley@microchip.com>, 
+ Charlie Jenkins <thecharlesjenkins@gmail.com>, 
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
+ stable@vger.kernel.org, Troy Mitchell <troy@kernel.org>, 
+ Peixin Xie <peixin.xie@linux.spacemit.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796192817; l=2271;
+ i=peixin.xie@linux.spacemit.com; s=20260727; h=from:subject:message-id;
+ bh=q2LdxfaH2ZD6MxKQ9IXdBNQpp4h50bdjb2KyPOd+Ui8=;
+ b=1skyGy2z3Fd6rZtcqn9G7Wh9ZFNAhKUNP2HoNHMG98Iz4oUY0/KZszImMgHBcwfolbESv4Mts
+ xoIBZjM8NFgBIkJd9kWJsikCmjeFfBkuwFomqwzLB836Z92Ny7Jwf2f
+X-Developer-Key: i=peixin.xie@linux.spacemit.com; a=ed25519;
+ pk=jczO0FmEQZBoClfXslkwCsHKDmSRchQ1hQr8W7yiiXg=
 X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MShfLn39PbN28YYtqQKdnUCI4Xx19jxqdMfGwE7EjZyWrE4J/lNrZGU9
-	+/hqd9DYGNV05cgSDU2YhOTufbpcD/f1jzzu0TWaFuNzC36Hyt1WgjM+HIpRcBoVhJutc4a
-	RW64mpPNgp8xcvqFxdhHqdZQxT5u0w85yM4+nCTk1XEuUjhvYYZGqc1tGBJyLL+JtoWMPzl
-	H2LDAYXfSZgvfUCbyjNWdAhU95blL0swzky4/W0D9/T+XOyJsuGAxIlXoCXq1foATPN2GeJ
-	F6300w1CaoH/9ba+pCf2V6dd3Q5U435saKIGUeGlJB9P7VqrxPm7qsxpFFDZh/lW5mFjHBo
-	kMBWKfznA2zKiV79aGoRWbrvKDMWvUdPX1TUQC7+eO+jbxrFZ3FAEu3YRXnVc/mqBTMosMd
-	UroGLjv14ADiUq8uwsAA9a2bKvsUhMC9N8qQmQnkwzL+bxZUnATlvV8/R7uMLYQdUfs/0Fb
-	cIprqVx+WmM1twuVIA0y50ztZDfkX8uvANoSWDVsABttZfR+miZgPE52e/Va7C5GPp7X9tt
-	2XcSjdcv4zebvPS71wkysulcfYPAgbm3fAgocN7pU7OeBSiQcUSZ88HLM6rDK++MknBtO5R
-	wM/RYCYiHYGAdIOb8LB6nO18Ek7o1jGv0JHke2bN9jqlplwOSwU8pXGdAHh5WH1VTmoBC8b
-	knxgKfOvyP9+hjQ51rMsZNC8kDO7J9G0SARSzS3oQl/JvC5XLiMv8g0whfyOn4sFJee00lA
-	3oplSxuTuji6UlW3KqPr7X4uz2/rEtsxiPESSVfniQ8UjkHAT+BsRt41e4jztEQlNsGQ0Dh
-	BsOaISgb19541dn9jV8aY774TqkAfMAalaHWQPAqjwbPXnBgIhtdAc4rTycL9hEwJ/owUCi
-	uZCPshOjnIMUCQvriMWGIS1JBCQkYJjSzRz1uGp+xbZe6U/hyBkSe8YSasv0NPytZupUCMq
-	M3R76+ZthV8tOKFX2VUSUi0vaAt7BtOeD4OoSBlDh3yagidJyHizorOqldTJ2+1P4nViZGp
-	19dqXP36rw9sAmF2Y2ZTVYn/AYgrKMdET4aP8fsXAu8K5GXjrYIKIU7qEgsYA=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MGQsPUAtswmvK2QjJHuZMDzhjlOU8tVrVXy29dDGrIAwwCGWefW20HdW
+	Uf68uNRdL7Jc4agfKxVToNUiTgT1+j+Vc+fQ8Kpg8fJqzXwZxmiekg9ObtS3s2o4YnTUbDt
+	4tJfa6HuqI99WnJ2uvUCovNI//hfN/PmKwHciSD733TUp2AZcrPPlNk0tVr48hT54t6IAkC
+	a/Dq2//RHb9XwMG8QTxtKf4MnfET6cLsY3YMABxTPmjPC71atBJsuIGEEs5dqZd3Z/PvRM0
+	6dwn7B2mInsRrumjS/ehxFOFPEMny4vZnnPddRziu6f/JgZ2kyO08ZkFSzdWrYtmgLqKe6D
+	wPgzyzQ0oYMaIU6JmOKxYwS48bWtBl62mJGl9FqBc+wJNbxns9h+3QW9b6T6P+MN6HQOEfX
+	EbZGZsZ+hPMRgUFWAy5nzJ3iTzBtl9RMp99PB4aI9fImb+fetIV/MPTH/kflmOO7Z/z6iYw
+	DkRSBw1bvLB5trf9VpQhOw86crqaFUU2ByGj79+QqWuKFZBhdbNAgD5/LXMiXOFWob59jdT
+	d4VHJStgMe0SJEcKxWOXIBMAVvI6cWU3tCt0HuNIfEt7MK2d7wvSq4/Y1DIe9P0omaaoMbg
+	FEOrd1F5v1quHtxDpE2gz8VyHGzMMHcn7USVKPxg+dZpSDkcwDLPGpLO8SRieDjNB6VbKP3
+	Vjje4p58jtY8Y2v43R9mDElPV5vIHFo+JtZ8np8cZxfFRaO1VDSjjQNtZFOhW317TouHgLg
+	i5rMg5LsRJEuxU4fLTroH+Z/KrHkWqBxrY21YO8TkurAZz2hDlBEsSp5dDqgIlXnuOb1Ss6
+	KyuisIZxVVyQRyhI1jmo8wS2WIlnzlLGkAGpRzzZKnG1NgBmzG+DZwHYYQ+bRelAkkB1M93
+	ol6+ySW0ypcLVplGhdfEqH2elhtrGY0t3VT0H8QcdJv8g5IeYLFNiObZtQKMmz8RweBMzzt
+	R6loBi8Q1rXuiBSARSQUaUcPPAOH3sQqvd50H7XBtXxYiGFTqCt/zDqdMJiEUqApgyxAIlY
+	g5ECwJ0iQwgHGlZQ8IbxWy3vqfXCbBGqRf5dKkXdJnkyh3xqv6RdRArfTorLI+9MFNcFowx
+	saMY42xDxbMH4vzpqRHLwXf3fcZyiwhl0EUYEosnr3XgVloKSqCF8V4tz7chrZRWTbKDKhP
+	f0Uw
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
 X-QQ-RECHKSPAM: 0
 
---31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+During early ISA-string parsing, the boot hart stores its mvendorid
+and marchid in riscv_cpuinfo. This happens before setup_per_cpu_areas(),
+which copies the static per-CPU data to each CPU's allocated area.
 
-On Wed, 18 Nov 2026 16:57:42 +0800, Wang Yang wrote:
-> @@ -145,7 +145,9 @@ CONFIG_MICREL_PHY=3Dy
->  CONFIG_MICROSEMI_PHY=3Dy
->  CONFIG_MOTORCOMM_PHY=3Dy
->  CONFIG_INPUT_MOUSEDEV=3Dy
-> +CONFIG_SPACEMIT_ESPI_BUS=3Dy
->  CONFIG_INPUT_EVDEV=3Dy
+When riscv_cpuinfo_starting() runs on the other harts, the copied IDs
+are already nonzero, so it skips reading their own IDs. As a result,
+secondary harts can retain the boot hart's IDs.
 
-Did you use savedefconfig?
+Read mvendorid and marchid unconditionally on each hart, as already
+done for mimpid.
 
---=20
-Troy Mitchell
+Fixes: e482eab4d1eb ("riscv: cpufeature: Fix thead vector hwcap removal")
+Cc: stable@vger.kernel.org
+Reviewed-by: Troy Mitchell <troy@kernel.org>
+Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
+Reviewed-by: GUO Ren (XuanTie) <guoren@kernel.org>
+Signed-off-by: Peixin Xie <peixin.xie@linux.spacemit.com>
+---
+Changes in v2:
+- Collect Reviewed-by tags; no code changes.
+- Link to v1: https://patch.msgid.link/20261118-riscv-marchid-fix-v1-1-6d677fcd5461@linux.spacemit.com
+---
+ arch/riscv/kernel/cpu.c | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
---31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c
-Content-Type: application/pgp-signature; name="signature.asc"
+diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
+index af84b97af3a1..64c0c83eff76 100644
+--- a/arch/riscv/kernel/cpu.c
++++ b/arch/riscv/kernel/cpu.c
+@@ -197,16 +197,12 @@ static int riscv_cpuinfo_starting(unsigned int cpu)
+ 	struct riscv_cpuinfo *ci = this_cpu_ptr(&riscv_cpuinfo);
+ 
+ #if IS_ENABLED(CONFIG_RISCV_SBI)
+-	if (!ci->mvendorid)
+-		ci->mvendorid = sbi_spec_is_0_1() ? 0 : sbi_get_mvendorid();
+-	if (!ci->marchid)
+-		ci->marchid = sbi_spec_is_0_1() ? 0 : sbi_get_marchid();
++	ci->mvendorid = sbi_spec_is_0_1() ? 0 : sbi_get_mvendorid();
++	ci->marchid = sbi_spec_is_0_1() ? 0 : sbi_get_marchid();
+ 	ci->mimpid = sbi_spec_is_0_1() ? 0 : sbi_get_mimpid();
+ #elif IS_ENABLED(CONFIG_RISCV_M_MODE)
+-	if (!ci->mvendorid)
+-		ci->mvendorid = csr_read(CSR_MVENDORID);
+-	if (!ci->marchid)
+-		ci->marchid = csr_read(CSR_MARCHID);
++	ci->mvendorid = csr_read(CSR_MVENDORID);
++	ci->marchid = csr_read(CSR_MARCHID);
+ 	ci->mimpid = csr_read(CSR_MIMPID);
+ #else
+ 	ci->mvendorid = 0;
 
------BEGIN PGP SIGNATURE-----
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261118-riscv-marchid-fix-3ea3672d1e0e
 
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw+2CiEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+7zwD+L1usKt+P18wN
-WoDPlXJLDFbXpRnHQKWFao4gjV1AK0YBAJPwRBzx4J3ww0f/Vn3Y7Aul87SxoXjo
-sGBDbq1+JocF
-=yVtN
------END PGP SIGNATURE-----
+Best regards,
+--  
+Peixin Xie <peixin.xie@linux.spacemit.com>
 
---31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c--
