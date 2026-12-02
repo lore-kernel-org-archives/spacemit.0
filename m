@@ -1,87 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796232816;
-	b=qtvdw1EJV3zTsA3G2pdKhO26kVl/FsgrgXAaQB1JrhceecAEkDyNqb7hBoUjXcUDCed6
-	 4w7lZey4dNCC0ONhG6nG/4ImLmHgsZ1WCO8OncNl3PbhgAyXD1NQgLKM2zeO0V6ZtB54e
-	 Hqn480lrcrN6ZmVSOr4A9gUpqdSM6+ay6G3aop+bEJrbe5pEGCXQzaN8xSStxENITG9Ub
-	 yQ6BaGcXutE1HUQXVw0ucEFvNs3jkK5On1ndD+JG5NJ7TJYcgnkanSdEa8yZLiZeslVXM
-	 DHQghGoscAs+9FwbgCJBwP31S+RDDGfw60UxEGFa/Y0nHhFyVoBF3CO61bg3q9ZYK7A==
+	t=1796235524;
+	b=ZsAAhzkK3tYtOWeZeGr0m2xkGdttwVqXf2xfVJt8OuhjkrNMiHHtXdq5L+qvV9Z+hQFl
+	 TPpCNOvOzwQcliXBWIVg7TZoZGgCw9JNjt9+UWyfQVkscXx0/dshMHVuMiLNKT6CNULHH
+	 UIRtakVwY333NXNZYsO7HoV1FP0bOvtBYgVzFxfVin12scjY8KfjHlKO9pr9IQlkw86Cp
+	 UlJEauA8LA0e5lot65o39Z3Mm4yfqVIya2Nio0vSZeRoasYprGtTbVAfcWt05UuVreLPG
+	 QwQCUAkbROsIDPKsKOiUI2GCqEwQy2y+DQoTxIIA5ZIJ8rRQrSWmkqJI6C4MAClM2wg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232816;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=21sgcIe34uabMJsrs3buhY9IFT2BlRgsdznSkcYC4JI=;
-	b=mAABUkrXXZjVczinFnm5yHpvJPYtek/cfIEePbB83Jw/UpQSSho2RbnlwJ4Chd+9/cwA
-	 q92/DHuUNINncOPjaxUGUO6mw3xXZhuObYKaWJB9X9PYY2baqLIaz/ziqCkZwtQgMr+V1
-	 PsSLXqFt+OwfMTxka3/9aZzR8b4NFRGGuYR+Hr8uWDFbAnqEBgsxeZUDXkqmvHH7XJYYX
-	 rxxZXCIxM7sh80utEEZa1ODVWPsLezJYRyf8rZC5qoulzSU6R75iqBD1Ov4E9JsXuphtx
-	 wfDjjjBUDDc3ryrCyj8nnynJ9/hxl6y8xfPwkYAm7S/O3fwF2spVQgJwmmIGYth4eGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235524;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
+	b=AD/jqNv/lpdcZVakzgO8Fw8jLBFnKtbOGdR9NSnKDazN6BgdTA0Nl0rFHbPdqwDqMwmI
+	 9qNxasrEN7zCmvZ65GKnHrNPrlnU7A0gq3QPwvydITwhLuip6GmiAU6Iyz3KJ+Ud+B8Mc
+	 z9XyG2PuR0fL+zbLTu1kkbGsgBAOz22TWAdwGQEAMfm7ly8TIOQuhx1DpGQE7p6oK/UxU
+	 hDr19LUy1jzWRuJpPdqJPhbVES698kuWcL24/Wb2qWT3ZdtPyQgnoxW3Bc7OhGh45B2c1
+	 Qkz1OdJ0xB04eSs4tgHOa6z6BywQ2zbQJNydHhBVyyobI7WBXffCkrU6N4Ca+b/3yMg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Y3aJhY4m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9tn875u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D538606A323
-	for <spacemit@lists.linux.dev>; Wed,  2 Dec 2026 17:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D538606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE0A606A322
+	for <spacemit@lists.linux.dev>; Wed,  2 Dec 2026 18:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE0A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Y3aJhY4m
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C0E49200EBD;
-	Wed, 02 Dec 2026 18:33:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796232809;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=21sgcIe34uabMJsrs3buhY9IFT2BlRgsdznSkcYC4JI=;
-	b=Y3aJhY4mCsMtDXB1guRsalZtZZR8cwCBb+KJnxLEO5hjgQCYESdg77K8ounVIb1zCjDrln
-	0R8MIVgJK3aXTwVhI5MSlDwe4Q4IlZNtMAgCZ1ShGMt6ylBPrroM49H1xehbzaU1VBqF31
-	gjM7m3SYKubz3P8mldIXWO9+7ySi3uYXFazGtp+DyDV3+WxDw7e3O5vDLP04EtGigsc45s
-	Yi7qLDwg0k+N7BVvyCYNhpTRtiUo4JOrcyC+VdBYGmV+nuB1Dlhl+iOzNPQQ3esdjfClR3
-	UCvjTM3c7N2p0RByBPN6cTQxynK+B32eLk6cXBX72uZ73euR34MKAA2hdVq35g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796232809;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=21sgcIe34uabMJsrs3buhY9IFT2BlRgsdznSkcYC4JI=;
-	b=c4D6/e/ln0UV8tfLToMqXXUxGyshbWnL7b/CpnCi+dIy0z1HBc7jmZxoCQ8HHMEFXQHuUT
-	7Q3fQrFZhGBOOps6NvuARl9d003dohvGeBDGUZT4zLyMEjz1TWAGsXrzSnu6Cn6jgWVwHO
-	K4cLHqlB07WjoXhZ+XSgYwNqQt8gRfu9jhCDR3lbbvhd8J36xwoHkOJx5igsdPElHTtYVa
-	NLecYj2F6Ujtn9U4NHA7Vexzxmz715BTiEJ0nN8pIIKSyTb/7semTH279i3bEXAeEo1mUb
-	1JCewkGm1sz3vkP3FrvI22ZFU8nMUsSQIREYdPYDVuZ9aPUMgORIjUyO0BKbEg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796232809; a=rsa-sha256;
-	cv=none;
-	b=dwglRVS31uCEkj25fvmY7C0JFghEfj7B9s57yfFTAfBbGZEHfZvJdaeX2/G4AH0XSeKlpC
-	WFxLr3TI9shTsQvu+RTVDjXJ204LHyDQ7qU2/6iHCq+rALC9V6SFYBm30lYQiNK6DWLn1a
-	qVWwcptHdj1JkSVuz7A7TfoqPkQnpB8zqMT9SsDQrHPETZkgbVDAhhVebzK59SaGGhnBQG
-	K9pCNtmGk6Hpy7ngEZerM0A9WoKcVPwpyjMBUR6Pn9bkAXenl2b6n7pbqTF77OSQnMuZox
-	/rLbhg0yLeH1njm4GuAFeRt+Xvu8aQPKXasgZWStaSX0kParsTQVD64mzGIiww==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-Date: Wed, 2 Dec 2026 18:33:27 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Liu Changjie <liucj1228@outlook.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>, 
-	=?utf-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>
-Subject: Re: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
- hardware features
-Message-ID: <20261202-hopping-alligator-of-destiny-6d8b38-mkl@pengutronix.de>
-References: <CH5PR19MB997156F41FAD95AC9CE2D38588AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
- <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9tn875u
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04bea9a93so117512105ad.3
+        for <spacemit@lists.linux.dev>; Wed, 02 Dec 2026 10:18:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796235523; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YlNcyQM4VhLwhE9tLaa0sswqTvjFAJEl2aEqVJqdH0Yb6W665yopjB4igIK4L5JPKL
+         ERE7rX6deOHPfGiv/P5GEDgbHgM+TFxE/YQqHXWYGWEHF4tEi3BPnHDENXr6u0o9HR3q
+         sNS06xderlS3NFqUakeZXRKxX92RJGxGawchuZk2DCZy1rT/ShOgs7xFT6rT4ugtnXxP
+         LTJQqb1r2fnPSFTnFOTwfq9Z0KbKvl5FlW2AxD/0nZZ/hdlwfCX/eR6EiZFrkccshQ6G
+         yCd/qEStRjHkS68omCv2/TjhnMMXwZ0vH/BkGNiVDQWlDsljIiqr0gPv1rlGpjwFSMNh
+         CI0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
+        fh=8ZAJ6Kx9gtas8exlKkEQnGrqa+bsEQdKQlHcc8cZuxs=;
+        b=XOFzvbrE2HMNB5n9gNsgUiE1SHbnbPh+YIY4nZvMmYvtg7EwqFeyHmOL0AQpCTff+C
+         ks4c+LQWZormJryMvLb1liT30JRL+RQw6CUgq1Lgy73DPDC+ubmcw9grc5tNmQR2ikUT
+         cT4j/n6d1U7SXJEgL23JdH/ul9OY6ijvuzc4HsdWatNbCtkPkE6xpVdCR4RQgWT8iHKp
+         9vGgpMvA2k8DoVcaZfyxpA5VE49x/hw1p/HZ8BYBnGzFU1Sr7HqFXuLNdrm+cpFc2vGy
+         W1VaSXVCrHl14BCpxMBcwNi+zgbdi0QGXXFi1BEeGJ+uBA+oyYI8s1HaaXJEFz5Ryznb
+         GNMA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796235523; x=1796840323; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
+        b=u9tn875u/iMkBb4YtmSVd6FYnEqaQRttOKcnE3WYHoc9PDYXOX4pxko3ypvb7CBOiP
+         Ftma9BiqgC83KCu49ePrylmTG+xQOvHDCHG6+cfkyy9BigSujRg3lgGAJLvFKe+jbJ5I
+         NTF3cKaLGK7UbBy/JnFWIdD5hPJjlj7gIBT2Q0d+tqElhxWiINPgDDFR2FjbQO3/ChQt
+         sa1b658QMZKJu9rrUY9Rj+lYQv1WvXsL3GcGSOoh5/cNOHUmBeNanLVk11VMdHejvatt
+         obUy9QHdcDlH/IhAvQnX6ul8P1GX0No5ggfyalMVEFTQMOtVv5fNAhIAlJFZrUSWwTOG
+         ihzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796235523; x=1796840323;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
+        b=fS4DNBV3j4EVWYN7Ars7KX28gxq3MzSImPL5AuoFTc+hLGleD0Ei86FcKxIykDiwJL
+         rtZeqyu+VAD1N9qb5Ct8oDE3XXyTXYBNw+zKCZ/UK9QYXoWwROBy+sxaaCZWoqchDw64
+         NZzqf97w+8CQ9gAsW9St0uZtbJIg5sWYdf+ep6oHr76BN4N8EKEM3A8BL6ViwRc4n5i8
+         IypXo9407XGy7Ed631+cGO1f19JNF+t3c0chdBuhxvGn9EpPsb5tPHKNLqGJT5M0LYa3
+         9s7Jd9GaISvx05La9siEOp0UI4upTw+X4B2e8r6G+6zoPGPWezrkxu7fTcjCBeDRDjIc
+         jQkA==
+X-Forwarded-Encrypted: i=1; AL+hErGCo2EhlqSrQxpU1t3gQag7FyRgut7lWzLKrBKH/ASfGo8vloyduM1DVWlqWBj/kG3zaebURe2XbQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8THaTePB0psv23H9dRcT7HWF4IoK7XgyWh1s2591p2MCc8wYlK
+	3rTpnsfc2MYLGErXboCs4m45LmgX05G57XpSgpfXRq5rCJdPOnm0O+FA1ya6H1oDVxFu/yEiv7I
+	m7e/TNK4bb8WRUUIOh0QhTNsplvl7ZEw=
+X-Gm-Gg: AZFdTZeGlgx+rl1Q4t/yxDgE3ddXVLXM4Bbz0yTSJ3qjfoxHg1f2Bnk76DNKZ8QEkDk
+	XhYB13yyhEk4BkeOTKnUeLZ4ku8dS0TPQgn56W5dBLfpjI+4Q/Yqbiz8Y9ae9hmD5S2BnVzW0qy
+	w2xR5zssF8qsbZJY0jGtfP2DvVHvHNG/VZoBoPaaVJBu+balByU2n17fCyLr746oQLmclMIxxYb
+	eCrDePwNY1rovU6axxeF0L1ND4gQ/QuKFIksxE8UglU3Fh/d+waj0Uzp+aawAOoeOJksvvlYNAc
+	e8bcvdrWG/tH3+jRXZZFoxTTXxQHjwnn2QvrpunCODQyIxU7ekjzkvclIdW91HQflbtOcWGLKRJ
+	bv2awAahlilgcl9/36FDW7wgNu6q2LIT7kPVc
+X-Received: by 2002:a17:902:ec8a:b0:2f0:446d:30cb with SMTP id
+ d9443c01a7336-2f0446d312emr467209525ad.15.1796235522902; Wed, 02 Dec 2026
+ 10:18:42 -0800 (PST)
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -91,74 +104,46 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jyjpypy6zkwp7eg5"
-Content-Disposition: inline
-In-Reply-To: <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
-
-
---jyjpypy6zkwp7eg5
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+References: <20260902-07-k3-sdhci-fix-v1-6-b15c5d0f64fd@kernel.org>
+ <20260907155300.1411173-1-alan.tseng.cs@gmail.com> <CABdCQ=Mi3M8vGCYjURicNWy-Bh22qN199jOdHA5rEfTzui2b_A@mail.gmail.com>
+ <CACwt7EYh9+MZHC7Qn910iOxvnjd42u_NoSX3+YpjQCxCxtY=6Q@mail.gmail.com> <20261201063004-GKE27669@kernel.org>
+In-Reply-To: <20261201063004-GKE27669@kernel.org>
+From: Iker Pedrosa <ikerpedrosam@gmail.com>
+Date: Wed, 2 Dec 2026 19:18:00 +0100
+X-Gm-Features: Aa3M54r4yLPLy-QIEHzBUGv5ej7KEmocitB8oHaHM9aXm5MMBZp26dziP8WqDtY
+Message-ID: <CABdCQ=P6ZxREgBDfdFyuW7TMuuXJLB-PJ9Ry7z0J=7Rv+Vo2Kg@mail.gmail.com>
+Subject: Re: [PATCH 6/7] mmc: sdhci-of-k1: Improve RX tuning window
+To: Yixun Lan <dlan@kernel.org>
+Cc: alan <alan.tseng.cs@gmail.com>, adrian.hunter@intel.com, ulfh@kernel.org, 
+	long.wan@linux.spacemit.com, linux-mmc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
- hardware features
-MIME-Version: 1.0
 
-On 02.12.2026 22:57:34, Liu Changjie wrote:
-> Add K1 to the FlexCAN feature table. The K1 data sheet lists 128
-> message buffer slots with an 8-byte payload. The current driver uses
-> 64 mailboxes in Classical CAN mode. Leave the IP revision and glitch
-> filter fields unknown.
+El mar, 1 dic 2026 a las 7:30, Yixun Lan (<dlan@kernel.org>) escribi=C3=B3:
 >
-> Link: https://github.com/spacemit-com/docs-chip/blob/06f141f49e02003f18c6=
-07056233822a7b1665fc/en/key_stone/k1/k1_docs/k1_ds.md#can-fd-interface
-> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
-> ---
->  drivers/net/can/flexcan/flexcan.h | 1 +
->  1 file changed, 1 insertion(+)
+> Hi
 >
-> diff --git a/drivers/net/can/flexcan/flexcan.h b/drivers/net/can/flexcan/=
-flexcan.h
-> index 16692a250..8e0edccb6 100644
-> --- a/drivers/net/can/flexcan/flexcan.h
-> +++ b/drivers/net/can/flexcan/flexcan.h
-> @@ -32,6 +32,7 @@
->   *    VF610 FlexCAN3  ?               no       yes        no      yes   =
-    yes?          no     64
->   *  LS1021A FlexCAN2  03.00.04.00     no       yes        no       no   =
-    yes           no     64
->   *  LX2160A FlexCAN3  03.00.23.00     no       yes        no      yes   =
-    yes          yes     64
-> + *     K1  ?         ?                ?       yes        no      yes    =
-   yes          yes    128
+> On 19:58 Sat 19 Sep     , alan wrote:
+> > On Tue, Sep 15, 2026, Iker Pedrosa wrote:
+> > > A jump from a minimum window size of 3 to 50 delay codes is quite dra=
+matic.
+> > > Could you clarify how 50 was chosen? Is there a specific hardware spe=
+cification,
+> > > phy datasheet recommendation, or test dataset across multiple boards =
+that
+> > > justifies this exact number?
+> >
+> > 50 is not my number; Yixun would need to answer where it comes from. Wh=
+at
+> > I can add is what the vendor driver does. In SpacemiT's sdhci-of-k1x.c
+> > (bianbu linux-6.6), the defaults when DT says nothing are:
+> >
+> The 50 number is a configuration suggested from vendor, which should work
+> for all boards, it's still an value derived from statistics, not caclulat=
+ed
+> precisely..
 
-Please align the columns, if you re-spin the series.
-
-Thanks for using b4 for patch submission. However don't use outlook to
-send your mail, it breaks tooling. There is a web endpoint to send the
-mail:
-
-https://b4.docs.kernel.org/en/latest/contributor/send.html#configuring-the-=
-web-endpoint
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---jyjpypy6zkwp7eg5
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxBWZAAKCRDMOmT6rpmt
-0q9eAP99loukQrbXDXvarqbDL0rXEEwYriAQqcptCw4xHZzNJgD9FnDlSUuG+KDn
-bvt6vOFRFlEGiVckYLONv3rGMeVd4QQ=
-=djLo
------END PGP SIGNATURE-----
-
---jyjpypy6zkwp7eg5--
+Thanks for the clarification. The vendor's explanation of how 50 was
+chosen addresses my concern.
