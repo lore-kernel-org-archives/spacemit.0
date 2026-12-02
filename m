@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178709;
-	b=cHjAjL0WcBx6ppXLfzvMzTB9ZikoAUL28VEbtBo6ksjN1l7COS11bJFZ7GJ/ESZ/1z9N
-	 VDJboMjia7o/5jvy7UbszR3QTnmzt46Z+w1C41oVv16XyEqsenDRh7o87ToqKXqhPxx0d
-	 9E/gU7PrB3u7DHWpXr0BuVynUiFkUmb7JpT3ZpuWZEWGD6OK0u5+CM7JASxxCuAjN0+vW
-	 mTU/mauG0IiVjtQ3byD65Wk0RBfC5bL6F1o64Lvt/wJkYfMeE5qehRR2oQHtjfqMMk0Ae
-	 PA43ES4AmwZOe1xtOZvOFYSjAeicCzH3qCZMva1DgkGopiQA6wLGm7FNSXz6ZZue7nQ==
+	t=1796181360;
+	b=3Zz6gKERfSVw5Ik/9EPVNV7IFF6bguL3PLzocVr65ywdr+dmClExxRZJcSvI3gWPBONJ
+	 iNuds0HCf54dh5/ZDI2vKS/2BpuUUFl1jwH3nblR+M/+Kdk038z+wJfdFII1UCliQOAv0
+	 LpmHlj77F32FNCOkf+vnMPCtqIlj5eD5N9iONuH5201SZB/YxCbJTrmUfXP8wp3k2+yGZ
+	 Evx6gwjjld4EwPd9dngm5pNDOggHXkxP/Y+RNmyg8xMm/PSzapb4p3bVFZ5jLglIq6ice
+	 x6/lEh1apDnf5bWyuIML9SEf6X1qLydL2vIKL4PqBj/G1I5gjHoj1nu2uLCAz0hsrmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181360;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p2IyNRmE6DaTBC3XkRu8AUuHlNQt/uPmSMM6SqLElTI=;
-	b=VrMN15NY4SKLoyZ0jY5md163n+OxY1+Qb7CNf04RRIA/y0dKqS332Xx4HO0Nr7Yi54TM
-	 T3NYnotJLbpMut8+epwoF4iF1Y/yQlJef04WcZF/BgV+VQ4yxUX2KYbff8S8j2wkxTPLb
-	 EWXotsVMlLx09URmXwflRcsLS4AKKH/enOfQaXt+BM34N9wsqE/aKmyZORJRwqNGXdXcx
-	 U99t/zJSshthUNEd0eVelD1V0w3VEgOd/8wxhkIV7igryOyBuesp6rpVaV5IqooQqFFuL
-	 XhyT+ubIglFHveccn+z162UOBTJ3jtpbKI6kE0tUoCVmmPAQ5XRnU0pYqkpzGBbRCvw==
+	bh=9+I2NeWQY+OjcahzhOt6ZwdaH6r+cFQb/8fdrTGezKg=;
+	b=lJB0TletFx0YwZX3Va/XR77t2O9fd14iUtp7bKr8viXh/efa2bkiJRUas6o+nLd21jzD
+	 maotdgCLRVvMfFcffQzXH944zbhaZ6uCA0v9rqG6VWxN8xvFPHSH6KE5IxnmtuE2uUX3w
+	 HQIKVUL65CbNoIRm1tVbdVBCkacqnKxQhqj2sw4AEQ1Jxt8jN6J5j7k5FmdZ/9KUT23cN
+	 3Be6pj0dnkbWYBQjmlfEGKmPkrFRXnRqRgw3FWsEraScToBLZp6GspoUzNlAbUuojZwUb
+	 PweTVqQnQbUXYRA3NitRVvRnqgO7CQ60Ms70IkLvDrk8VYpNP/Y7intauV3ZgRUZV8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lhee6e30;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZmEOAjm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FCD606A681;
-	Wed,  2 Dec 2026 02:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0FD3606A339;
+	Wed,  2 Dec 2026 03:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lhee6e30
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D241F00893;
-	Wed,  2 Dec 2026 02:31:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZmEOAjm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E588D1F0092A;
+	Wed,  2 Dec 2026 03:15:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796178708;
-	bh=p2IyNRmE6DaTBC3XkRu8AUuHlNQt/uPmSMM6SqLElTI=;
+	s=k20260515; t=1796181360;
+	bh=9+I2NeWQY+OjcahzhOt6ZwdaH6r+cFQb/8fdrTGezKg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lhee6e30QojdmRLZbIJR+4qsD511abHF3KcHpBvysVvSo5A+TT0ygn0xaKkHDykeO
-	 XZWt/s32CzoxhX1HhzQSI3zuQANdPTlu4JrZvWFd3WOfGp2Wq3I9cvGJH47Yz2J9hK
-	 zjCgAv9TAYJ1vsD/Xiy+L+iaA2XvIHQqgvQMP18Y+e/PdrDVLrqpspxG1BpEESzD4l
-	 9eRh1Q0IMW7M4HhtACTpFcuiiDQLkLlTTsxLd08Do0NXnjiih1glOcwiquZEt+lZVo
-	 761V/pQhlMkWjKbfPfuD17R5FVi3xdbpwStLB7s3C8DaUIiEF+qEf8oM3McOnN5X2c
-	 uoUbvVVVyLj2A==
-Date: Wed, 2 Dec 2026 02:31:46 +0000
+	b=DZmEOAjm2aOlXb1xR6olOBn4Q/46LNnDNnIFjLE813Cb1X6hxnMjbbNusbNEoANq8
+	 7dMR9195r/cEqNFU58c2fTBbqO4gcAmC/VnxsD7hD6wMMIT56KBL2+jPErprZqcpSn
+	 /YFMcwKE44+HIOMl22ydfTBsFFRsXNiW0C1hmDexaDFuk2dws7gXjpbjxE+K5B/SBV
+	 t4MX9rkPO4PCHZfyv25rPePcNp9Y4M+LtWAcU4q9TPG50hhdxctxEE7RJVxtc3vdbN
+	 Ox53TX+3GGNcm049Yc2sqSCyx4GK8h5pqOgdxXwKoibDx2wEiXBhvXpHnzZsVozr2D
+	 VK3wCIOOFu2OQ==
+Date: Wed, 2 Dec 2026 03:15:58 +0000
 From: Yixun Lan <dlan@kernel.org>
-To: E Shattow <e@freeshell.de>
-Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
 	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Guodong Xu <docular.xu@gmail.com>, Yangyu Chen <cyy@cyyself.name>,
 	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
 	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes
- bootph-pre-ram
-Message-ID: <20261202023146-GKA26959@kernel.org>
-References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
- <20261124231909-GKB245721@kernel.org>
- <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
+Subject: Re: [PATCH v2 0/2] riscv: dts: spacemit: Add K3 CoM260 TQ support
+Message-ID: <20261202031558-GKA92497@kernel.org>
+References: <20261117-k3-tq-dts-based-on-com260-v2-0-68b337bd8938@linux.spacemit.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -67,86 +63,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
+In-Reply-To: <20261117-k3-tq-dts-based-on-com260-v2-0-68b337bd8938@linux.spacemit.com>
 
-Hi E Shattow,
-
-On 16:49 Tue 24 Nov     , E Shattow wrote:
-> Hi Yixun,
+On 08:48 Tue 17 Nov     , Troy Mitchell wrote:
+> This series adds device tree support for the K3 CoM260 TQ board, a
+> K3 CoM260 module on the TQ carrier board.
 > 
-> On 11/24/26 15:19, Yixun Lan wrote:
-> > Hi Hung-Chun, 
-> > 
-> > On 17:25 Sat 24 Oct     , Hung-Chun Tseng wrote:
-> >> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
-> >> that stage sets up DRAM. This series marks the nodes it needs for that
-> >> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
-> >> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
-> >> the PMIC rails and the SPI NOR in the board files.
-> >>
-> >> The vendor confirmed that the BootROM itself does not access the
-> >> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
-> >> sets up SDRAM, and DRAM cannot be trained without it.
-> >>
-> >> Testing: all K1 DTBs build, and dtbs_check is clean for them with and
-> >> without this series.
-> >>
-> >> I used Claude to help read the U-Boot SPL and the device trees. I
-> >> checked the changes and ran dtbs_check myself.
-> >>
-> >> Changes in v3:
-> >> - Reword both commit messages to describe the hardware instead of what
-> >>   an SPL does, and drop the U-Boot paragraph from patch 1 (E)
-> >> - Tag i2c2 in k1.dtsi too, as every K1 board has the EEPROM there
-> >> - Tag eeprom@50 on the OrangePi RV2 and R2S, missed in v2 (Sashiko)
-> >> - Drop the Assisted-by tags, see commit 1e035297ffda
-> >> - Keep E's Reviewed-by on both patches, as the changes are the ones
-> >>   discussed on v2
-> >> - Link to v2: https://lore.kernel.org/all/20261017180141.3477743-1-alan.tseng.cs@gmail.com/
-> >>
-> >> Changes in v2:
-> >> - Tag i2c8 in k1.dtsi instead of in every board file (Yixun)
-> >> - Rebase onto the spacemit dt-for-next branch
-> >> - Link to v1: https://lore.kernel.org/all/20261012235624.77993-1-alan.tseng.cs@gmail.com/
-> >>
-> >> [1] https://lore.kernel.org/all/20261021083425-GKA125937@kernel.org/
-> >>
-> >> Hung-Chun Tseng (2):
-> >>   riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
-> >>   riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
-> >>
-> > I'd not put this series on hold, we generally could address other
-> > remains of issue/improvement later. so with
-> > 
-> > Reviewed-by: Yixun Lan <dlan@kernel.org>
+> The board uses the CoM260 module description for the UART console,
+> Ethernet, module EEPROM and PMIC, and describes the carrier's Ethernet
+> PHY LEDs.
 > 
-> With regard to mainline U-Boot use of devicetree-rebasing there is a
-> robust method in U-Boot build system for overrides such that we may
-> adopt these proposed changes there before they are accepted in Linux.
+> The TQ carrier board comes with one of two power schemes for the CPU
+> clusters. Both are the same hardware otherwise, and the system currently
+> relies on the bootloader to set up the power scheme, so a single
+> compatible and device tree cover both variants. Once the regulators are
+> supported, the power schemes can be described as overlays applied to
+> this device tree at build time.
 > 
-Yes, I'm aware of this, and that's fine by me
-
-> With changes-requested all addressed for v4 I expect the shape of this
-> will be good and it is not holding back anything in Linux kernel. The
-> hold is only due having to ask for what the closed-source BootROM is
-> doing and waiting for this confirmation now instead of having access to
-> see its code directly. There are intellectual property warnings
-> published by SpacemiT prohibiting reverse-engineering the BootROM so it
-> cannot be expected to proceed any more quickly than asking and waiting
-> for a reply.
+[...]
 > 
-I don't fully understand your concern here, neither bootph-pre-ram nor
-the Device Tree will be used by BootROM, there is no dependency between them..
-
-> If you would like to abandon the approach I suggest of considering the
-> effects of BootROM peripheral configuration as a hardware environment
-> needing device tree description and bootph-pre-ram hints for
-> constrained-memory SPL, then that topic can also be discussed. Please be
-> clear what your expectations are, thanks!
+> ---
+> Troy Mitchell (2):
+>       dt-bindings: riscv: spacemit: Add K3 CoM260 TQ
+>       riscv: dts: spacemit: Add K3 CoM260 TQ support
 > 
-As my knowledge, the bootph-pre-ram property is used by the filtering mechanism
-(via fdtgrep) of U-Boot's Device Tree to retain necessary nodes in the SPL phase.
-You can check final result spl/u-boot-spl.dtb.
+>  .../devicetree/bindings/riscv/spacemit.yaml        |  1 +
+>  arch/riscv/boot/dts/spacemit/Makefile              |  1 +
+>  arch/riscv/boot/dts/spacemit/k3-com260-tq.dts      | 44 ++++++++++++++++++++++
+>  3 files changed, 46 insertions(+)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261015-k3-tq-dts-based-on-com260-37d5d99a2b9b
+> 
+> Best regards,
+> --  
+> Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> 
+Reviewed-by: Yixun Lan <dlan@kernel.org>
 
 -- 
 Yixun Lan (dlan)
