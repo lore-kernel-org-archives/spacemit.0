@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796195213;
-	b=JuwPptZw4y/KoNlCNfetaWHSUcXHRyHq92M/bQudbKirJQaNNsqjJDsT76PUPTQVPPJs
-	 EKwGE+V11PCtbOVaJ9dnnYfJSQeGoGDW0LoCpz/559QUXAFICxH4yOZf+jPKoI4vtlu6m
-	 7sDty03SMuhmpUZ6qddXj0rilzsvRuHOEaM+7XDrL+6ChD6WhzA/+T0i2XNJfmBzkRW3p
-	 h9igRejznKMRJmDhNP0JZo1x0VlW/d0o72d/S8H7UVJbNU2tmKq+1lpLUVSedqLjkmnRk
-	 bhKVPmc6c9sd+OeK7IsRt21IyxOJjSySUJtkVrcqjeKvmvra9r8vPkz9VOXqcXrU5Vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195213;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KTwzfNo4budaix/NxBTg9lOdMY/eQhHMHVmYkqiNOLs=;
-	b=SVh1rEG2MnWGJpXM+0hi8QZ8b4ar9lwTG3MxECo+s/p+p6E/jrzVP1JESbOO4Z143Krz
-	 QrIyh5YeWv1MEHt1myVC2SZ7nuOT+wCRa6x+SFwxoH/BweTcDw+vChltnM74cKh1W+SnD
-	 u5TMnwI619B5Udpu/Fw/9zztbPZVljWICsBkaEtdEp0tCEnUPiCWjj55rHLTTbZRFTAF4
-	 ysfO+EgBoc/gP06HG4dcjclOKAhAQmPJpL6r/OIBpYlW8im2NZHS3FQRqLUwGQY0rEVNQ
-	 EAyZCZ8FZO1+ooH1JBj4DcM8/uQXu9yBIVzbZ4aowVQKa2pENFDVLXPgpx2QCcmQsYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L7jHtUx9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.202.128.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796198997;
+	b=IiQn0DxoqmeFirmV2QZg8YTuVI4ifY+akyMlNr0cdbQuB1zV62yWUb91mZlNZpvRCOn9
+	 5Vgc2mvZOl3OqlVBAIK7WZ8ZrfLYmN6rD4pfsHPiRmPTWHoyZ+WtgUVgl/jhbh3plAhI7
+	 S+91wVdLdHeHZ7A8M1rQgscw6rLD59cF45tVvQtI2yrYDv7t99RKuJ4bCjEybVPj8ozoR
+	 NKVrlh1GANX1E3dGDAUsJOYcMCa6pS7AmDikkBWlukzk8EmSPQ4sGpeB1i+TIEDeIz2xP
+	 ZKDI/YdTQ1wqvaFLP9J6XsQs+N94NS7OeIpjAcNQy+UupQmTX+k+EKzRKh15v7VVT/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198997;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/CAT/u4oO98UBAgsQRmS/dLEcEJN8dG7XPO3VS7iBhI=;
+	b=naEVTOSPiPqjzYzXASziyIin7J12QEFV3WkUod6LmlXgZoHBhzX9r+mZmGSHGtUK5UBT
+	 9tfpyAc5aPHGoCQXRAdBtC5swDc7xk9vHimdddmRV9K2Fzd82LiedIPDRUZ4uoNWUI6tm
+	 bTJy277WHT7Z/KwdJbty5cLboDCGyA48nOmJKM/ZLTp/3xWff+wtUv1Z5qXaSPD9BBwZx
+	 72PfKxwXTYUPqYkpy8C4caiSPugUuJiTqtVIDy9fW7YHid18vKmeisiWzmvyKpiKlYDvI
+	 WAW0T6+Xa7iLzg34m37b2Y28tM+zBoVjWL2r3rMtbYmOr8byPWYAKySCbydM4l7o0mw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=freeshell.de;
+	spf=pass smtp.mailfrom=freeshell.de;
+	dkim=pass header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=Pn+J90rz;
+	arc=none smtp.remote-ip=116.202.128.144
+Received: from freeshell.de (freeshell.de [116.202.128.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D37606A323
-	for <spacemit@lists.linux.dev>; Wed,  2 Dec 2026 07:06:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14D37606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AA92606A322
+	for <spacemit@lists.linux.dev>; Wed,  2 Dec 2026 08:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AA92606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=freeshell.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=freeshell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L7jHtUx9
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5786e099cso13129855c88.0
-        for <spacemit@lists.linux.dev>; Tue, 01 Dec 2026 23:06:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796195212; cv=none;
-        d=google.com; s=arc-20260327;
-        b=K18UWqkZabZ5fLSMwr8LQ1c1E6Q9K8m9GHR9PKidreYGuQ4gI6+oETRi27uynsgbXf
-         SzcBwHq2wDCpmgpd9DMnjQHTAAz1RnvHrmXWwbWtHgsZABsvEQNoDNyA0AEl2DfVw52f
-         KaAJn3MH7yuim9ZXzRhXQeAOsTNl/MDWio/niqzeXGlZcCQxZgC2gDk9SipBI6W/fVMJ
-         HPFnzw50JWlDDK5QVe6U+N/ZzQkjQQ/FSVSZw4E8hVr6j3xRlwTB/dE4I0HUKD9k3Sai
-         OT4l1BsFvoI1GQP3/HrZ+xXiGcUHNn3HG/d+eNApTV9EPj6zIDSGzPBiS0Mg+rSHJLsM
-         bjUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KTwzfNo4budaix/NxBTg9lOdMY/eQhHMHVmYkqiNOLs=;
-        fh=Wn9wIWxjQlGLt3c6O0RNT29J9kjkvsHthv6au2eohrg=;
-        b=IUiWO+gDNxrTOKPsFdlXKLCjhhL8WmMBcADa0WUu3EjDfmwbxaghq2cELDuA0GMlsj
-         Lr923Dt8QSkzolde6/pAUJQtp786ppP643BzU6WcbF635tLkCf8KGWCisatex2NeFQuX
-         q2+ob+0jUlypRhKwqgU84mYrqoyOa29OMXoJ3ox5+iVXvKpQIU3TTbH0lJsS8JNxzEqx
-         gaZXtvwwfhyyocNCoUdGaBJSCiyJD4Cems5bPj8BBa8xS5TfRAeOXT3w34guljCppOK4
-         gsd8dEhZXEvW7GQ5cFd/QmxQow5FL10NGQk8Fzqk33X7f+ctEaz7Ti8sRwJPQT0SctVl
-         Y90g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796195212; x=1796800012; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KTwzfNo4budaix/NxBTg9lOdMY/eQhHMHVmYkqiNOLs=;
-        b=L7jHtUx9QQ9GpvekOG+W5eiN3opkTZuPkVFgGiBppFzWTGAh+ZwAwItDW7Ubvb+W0w
-         bnoJdgn1ZTnYLydfmnXCD9+RQjPvtm9ESAYlb/4spzS8It3FFBsSHYI6dxNs8AHnOZ7L
-         YFVEeec20HVVa7DUomJSX8sxU36VNykv61NVuvCfIFXPYHiHdMymk9N4GPhYHXXBIiXQ
-         boPmUG4whCphD4fbAFNIW+ntW6rx7JSG9tOR3q7kQK/IAKp+1q5LOjighis5L0ZG32yI
-         gxPcEKcuqOC9N1YVE/ZhYbcIdhCxPxvMLQiuv/7MLirgRFH3HdCDUGw8S/UYmzRGOxAr
-         bpWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195212; x=1796800012;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KTwzfNo4budaix/NxBTg9lOdMY/eQhHMHVmYkqiNOLs=;
-        b=0ak4pUtLLnx/1VH+rqs7JFjBflj/hg+Hpyt/sJ8GDaQczT0RYgY2i+svUvuNecgxG+
-         tFKm8kDfjAEDprzs+zxy/grjhpdOJ0oMM4EnMcxOAhCx3dG/lECun6QyPfUts+4800ya
-         33dWr5JVMfo6r8HqyywEcQTVTShyxSJmTKp6zIo/KeVWDfXhsJ/OC6wPoUXvYqtJGAaB
-         B4mXtbaBJ1z9LExUb4hCLsqzbpK5bMCL2tMMOxQN06VRUEPCXYmZSn3dHb6456oGWlMF
-         8N4CQ6anOYr2+j5cCTtnm7VbXHIHr/yu5Muadqc1AOFpUJX88TuCft11Ke8N2ACDelC7
-         WQ1A==
-X-Forwarded-Encrypted: i=1; AL+hErF0LfzbHZGHL/I5gEe67Pd8arXr/8Jgf0Hr1wE6TmMP4wQBHg/YXkgO9JhPpJeLoq5jZgbUFiAhXQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/Zrz4NQAOuxQtWVVl95Ph8Aj/+2kUFR6fqrebfSEtC+qWEMrff
-	kAkOM0ahbKirVRQ3D0p5hYME+6yoM3XsxZpuezzGYkyY+CKgQg7gQlhUUO7QPkaM1IrKBPm1aya
-	aACUNyzQVjbM0VajT1aWkLhksn5U0JzY=
-X-Gm-Gg: AZFdTZd6Od88NcPNM/8UM2xywYejvlQKRvwvKLUID8lH6LPmyyPJoOq6743SLyV8Erj
-	/lcIU+m/d32dllbeVkMY0F3f6o9FmxYW8LSvw8LLI7tGQKYtmdJsSvQ+JXYKQ+JEbbb1ab1YffH
-	kLkwfdnvKeD3n5TqGvAzte0q0/O+3pboXgce5j8IBWfKONBwkSwt918QfTlo5nzO+Homcn/vU1I
-	ZTZDTeudK9JHJGPyjlOEpRvo56Viwk1Y5SowU98OyU3VT1R3chaAyfNV40vX9+EQhzLva1XExYC
-	YxwuTnm/Q75xnbp+B6d7b3Sd8HcVvBu8Stv3B/SRGHSbk1kVRQenQsWBOSaI00McYvMcrJXV9un
-	t7BO1yGs3vqw70nYHN0zua6TYTiH+ZQQ5QKk=
-X-Received: by 2002:a05:701b:42d4:20b0:1b5:43d8:b82a with SMTP id
- a92af1059eb24-1b55689e7b7mr37464637c88.9.1796195211350; Tue, 01 Dec 2026
- 23:06:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=Pn+J90rz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=freeshell.de;
+	s=s2025; t=1796198956;
+	bh=/CAT/u4oO98UBAgsQRmS/dLEcEJN8dG7XPO3VS7iBhI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Pn+J90rzCM86Ww4uUQrq4JOLpp5tQ7HS9rBPeugII57lLNZE7r2gsEWxjjbxNgdx/
+	 jSI7VTOiSm7Q2K8p/cBACHW971QECZvB0fKLDuPP+yAZfEYsJpbsStrm2nGimPRY2K
+	 imAee6/+B9GJGYAmOW0vMTYArjphgOSCg4aQFSCAdbHups3GJQredHheRipqHHzfy9
+	 n95S0Bv9H8ZBwQMEcsQD5lCvpfHHF3F+h1VbFDMaQwIABB1J2eFtLsqGjBBWfvBxrC
+	 mhVSLdhdJ1BZomiWmmcfKOrYOZuZPxdGcgaQd1cPoUgJyBdYIw/3jkqyeHmdaHj6q9
+	 JAegKMiJQwKiQ==
+Received: from [IPV6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc] (unknown [IPv6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc])
+	(Authenticated sender: e)
+	by freeshell.de (Postfix) with ESMTPSA id E1702B220FC3;
+	Wed,  2 Dec 2026 09:09:13 +0100 (CET)
+Message-ID: <485f9dc4-e958-4b7d-ba45-3ae0294c6f01@freeshell.de>
+Date: Wed, 2 Dec 2026 00:09:05 -0800
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -104,67 +58,148 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-fix-bpf3-eeprom-v1-1-df8cce6ef2b5@gmail.com> <20261202064313-GKA94693@kernel.org>
-In-Reply-To: <20261202064313-GKA94693@kernel.org>
-From: Zixian Zeng <sycamoremoon376@gmail.com>
-Date: Wed, 2 Dec 2026 15:06:39 +0800
-X-Gm-Features: Aa3M54rcxf3VO91Q510yDl5IueJk_DfQUPPrktH6Fsp7NAIQ4wR5OWsv1N4JyFs
-Message-ID: <CAKyUbwWLm=0-e7HatfeXx9Chbbuk=9K-PMCDzcm-x3Gmyr1XBQ@mail.gmail.com>
-Subject: Re: [PATCH] riscv: dts: spacemit: k1: fix the EEPROM page size
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes
+ bootph-pre-ram
 To: Yixun Lan <dlan@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Aurelien Jarno <aurelien@aurel32.net>, 
-	Vivian Wang <wangruikang@iscas.ac.cn>, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Michael Opdenacker <michael.opdenacker@rootcommit.com>, devicetree@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, devicetree@vger.kernel.org,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
+ <20261124231909-GKB245721@kernel.org>
+ <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
+ <20261202023146-GKA26959@kernel.org>
+Content-Language: en-US
+From: E Shattow <e@freeshell.de>
+In-Reply-To: <20261202023146-GKA26959@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 Hi Yixun,
 
-On Wed, Dec 2, 2026 at 2:43=E2=80=AFPM Yixun Lan <dlan@kernel.org> wrote:
->
-> Hi Zixian,
->
-> On 12:41 Mon 23 Nov     , Zixian Zeng wrote:
-> > The bananapi-f3 carries an AT24C02 compatible EEPROM GT24C02B [1]:
-> > 256 bytes with an 8-byte write page, which can be found in schematic[2]=
-.
-> > The device tree declares pagesize =3D <16>, which does not match the
-> > eeprom chip datasheet which declares pagesize 8 bytes.
-> > EEPROM pagesize of k1-bananapi-cm6-io[3] and k1-orangepi-rv2[4] changed
-> > together, based on the chip model shown in the schematic diagram.
-> >
-> > The TLV EEPROM on this board holds the base MAC address and the MAC cou=
-nt,
-> > so a corrupted write leaves both Ethernet ports without a MAC address,
-> > which is how this was found.
-> >
-> > Link: https://www.giantec-semi.com/uploads/20230414/GT24C02B.pdf [1]
-> > Link: https://drive.google.com/file/d/19iLJ5xnCB_oK8VeQjkPGjzAn39WYyylv=
-/view?usp=3Dsharing [2]
-> > Link: https://pan.baidu.com/s/13UTY_qM4gGuVxsZ9U7_Xpw?pwd=3D8888 [3]
-> > Link: https://drive.google.com/drive/folders/1pcI_U0C3VJKTCg8A1zj08CwNb=
-ohnONSR?usp=3Dsharing [4]
-> ..
-> > Fixes: bfce75e2345f ("riscv: dts: spacemit: add 24c02 eeprom on BPI-F3"=
-)
-> > Fixes: 46a8c01700ac ("riscv: dts: spacemit: k1: Add Banana Pi BPI-CM6 I=
-O board")
-> > Fixes: ac436e6879f5 ("riscv: dts: spacemit: enable onboard eeprom for O=
-rangePi")
->
-> Can you split the patch and have each Fixes tag applied to its own board =
-dts?
-> then, it would be more easy for stable tree to pick the patch independent=
-ly
+On 12/1/26 18:31, Yixun Lan wrote:
+> Hi E Shattow,
+> 
+> On 16:49 Tue 24 Nov     , E Shattow wrote:
+>> Hi Yixun,
+>>
+>> On 11/24/26 15:19, Yixun Lan wrote:
+>>> Hi Hung-Chun, 
+>>>
+>>> On 17:25 Sat 24 Oct     , Hung-Chun Tseng wrote:
+>>>> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
+>>>> that stage sets up DRAM. This series marks the nodes it needs for that
+>>>> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
+>>>> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
+>>>> the PMIC rails and the SPI NOR in the board files.
+>>>>
+>>>> The vendor confirmed that the BootROM itself does not access the
+>>>> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
+>>>> sets up SDRAM, and DRAM cannot be trained without it.
+>>>>
+>>>> Testing: all K1 DTBs build, and dtbs_check is clean for them with and
+>>>> without this series.
+>>>>
+>>>> I used Claude to help read the U-Boot SPL and the device trees. I
+>>>> checked the changes and ran dtbs_check myself.
+>>>>
+>>>> Changes in v3:
+>>>> - Reword both commit messages to describe the hardware instead of what
+>>>>   an SPL does, and drop the U-Boot paragraph from patch 1 (E)
+>>>> - Tag i2c2 in k1.dtsi too, as every K1 board has the EEPROM there
+>>>> - Tag eeprom@50 on the OrangePi RV2 and R2S, missed in v2 (Sashiko)
+>>>> - Drop the Assisted-by tags, see commit 1e035297ffda
+>>>> - Keep E's Reviewed-by on both patches, as the changes are the ones
+>>>>   discussed on v2
+>>>> - Link to v2: https://lore.kernel.org/all/20261017180141.3477743-1-alan.tseng.cs@gmail.com/
+>>>>
+>>>> Changes in v2:
+>>>> - Tag i2c8 in k1.dtsi instead of in every board file (Yixun)
+>>>> - Rebase onto the spacemit dt-for-next branch
+>>>> - Link to v1: https://lore.kernel.org/all/20261012235624.77993-1-alan.tseng.cs@gmail.com/
+>>>>
+>>>> [1] https://lore.kernel.org/all/20261021083425-GKA125937@kernel.org/
+>>>>
+>>>> Hung-Chun Tseng (2):
+>>>>   riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
+>>>>   riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
+>>>>
+>>> I'd not put this series on hold, we generally could address other
+>>> remains of issue/improvement later. so with
+>>>
+>>> Reviewed-by: Yixun Lan <dlan@kernel.org>
+>>
+>> With regard to mainline U-Boot use of devicetree-rebasing there is a
+>> robust method in U-Boot build system for overrides such that we may
+>> adopt these proposed changes there before they are accepted in Linux.
+>>
+> Yes, I'm aware of this, and that's fine by me
+> 
+>> With changes-requested all addressed for v4 I expect the shape of this
+>> will be good and it is not holding back anything in Linux kernel. The
+>> hold is only due having to ask for what the closed-source BootROM is
+>> doing and waiting for this confirmation now instead of having access to
+>> see its code directly. There are intellectual property warnings
+>> published by SpacemiT prohibiting reverse-engineering the BootROM so it
+>> cannot be expected to proceed any more quickly than asking and waiting
+>> for a reply.
+>>
+> I don't fully understand your concern here, neither bootph-pre-ram nor
+> the Device Tree will be used by BootROM, there is no dependency between them..
+> 
 
-Sure, thanks for pointing that, I'll split it in v2.
+There should be a confirmed description in device tree of everything
+that BootROM code is capable of interacting with. Much of it is already
+there and there is no "bootrom" hint as such to commit to the source
+tree. BootROM hardware is proprietary so we should prioritize this and
+get it done while we have access to SpacemiT vendor to answer these
+questions.
 
-Best regards,
-Zixian
+Additionally, and not in-place-of, we tag all of these BootROM-adjacent
+nodes as pre-ram because that is an accurate description for peripherals
+configured by a SpacemiT K3 SoC BootROM which does not set up DRAM.
+Logically everything this BootROM touches at runtime is pre-ram hardware.
 
-> --
-> Yixun Lan (dlan)
+I have made the mistake of describing this in the confusing view of what
+the SPL could expect:
+
+1. It matters not at all if BootROM *uses* device tree, because *BootROM
+is hardware*.
+
+2. It also does not matter *what* the initial SPL does actually, be it
+U-Boot or something else, or if it ever does things that BootROM does
+not (DRAM setup).
+
+3. The application of bootph-pre-ram is *not limited to* the
+BootROM-affected configuration. However it is the starting point and we
+have access to a vendor willing to answer questions, let's do that now
+and get on with the rest of it.
+
+In the theoretical situation of unlimited SRAM and no need for DRAM then
+I would still want that all the peripherals that BootROM touches
+described with pre-DRAM hints, and a record of conversation on to the
+mailing lists or commit log and/or vendor documentation for a clear
+identification of what is possible to be touched by BootROM just prior
+to the initial SPL code execution.
+
+My concern (summarized) is we should identify clearly all of the
+potential peripherals, clocks, everything that BootROM might touch, and
+also as a matter of how this affects Linux source tree to then give this
+all the pre-DRAM hint for device tree description.
+
+>> If you would like to abandon the approach I suggest of considering the
+>> effects of BootROM peripheral configuration as a hardware environment
+>> needing device tree description and bootph-pre-ram hints for
+>> constrained-memory SPL, then that topic can also be discussed. Please be
+>> clear what your expectations are, thanks!
+>>
+> As my knowledge, the bootph-pre-ram property is used by the filtering mechanism
+> (via fdtgrep) of U-Boot's Device Tree to retain necessary nodes in the SPL phase.
+> You can check final result spl/u-boot-spl.dtb.
+> 
+
+-E
