@@ -1,57 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205612;
-	b=G6zUEqKjJ0q9BAp52PkkIjsveTzHF22BGmkSKLAX3PcKz2gcfDOy5ng7QHlVxOu2n7FR
-	 FHTLf/xXq8MZvcR3/inMnpy6jHfWLbVJkg4sYxQCQ9cK0g0mXUGa7BKo5tHzCHVoEQXsC
-	 pEWEmnrOdffEIxtzwNqhspDHXa5S4s95nMPFICy34wDy0OCS4slYC1mSHyL1CyslpamjK
-	 Ig2Uor+KbNfU8OVKT1isIRicN67FAfvy0Rfu3/sGtIfBeakSNfIhfp2/expi9OAf5ndrc
-	 F5yI4Kq9leYpTZXTexc8pT5VXaJiIb5nxuxdYF5m1qp4HW84Q2LKLazfXDYonSbSoGg==
+	t=1796208532;
+	b=uvyGY9ugyJgl5X25wAD01e3r4RlsX8TvPKuF/1+ShuicJEVbjD89zf7AesYOPXfO8Tj+
+	 Th2XpP0H0Tzm6hulFRiqaJFwn81MRwOepiLvo+dej2J9FzxE3KmSJrcSFFTfdRg32iNDw
+	 b8WitHX8A6MicOP+KmbXXe3333/mVAeK/KCh0UzVsMXrD0y1d3ik7lXSViIPXgPRWzu3R
+	 TzjTGtSKQa0+W5xT0vHCiz8NbjAFGKUmN1i9+OhNxgJMTnGPlFL48ciOtRg8Gt+hHHM+r
+	 IPhmU7Tp3TSJnACdw6Lw9y0GogyLxEFTe/17TtLH0SbbYRjX7yXe+xk+XCfK2kpR7fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205612;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status;
-	bh=cK1ak4xJ20CyQ0X/rgWdI6I55FqiSUbIOUfHh9ZfUtc=;
-	b=SgX9nbs7OB8B2j/zAZcORb83vCuTSWaf9Fq6RxIoQrSjl9ugLR3k2fuBN70z9euy+/XP
-	 nshw4iKAGDZHrR2Vqo0z4JDaNQKU9AWbXriR3sjnCJ1oWukC/7LhfIba2RfPJO5Bl7ztj
-	 392t1Yo3PuLT9CeQIme7o1GjlM7ZS0KUBTLi4i+DDQ7VTSaQVlJjlLNxK2XJW+bx/3K3M
-	 sCk85hH8l6Ijgv/nvNr8zGS4fVZFSkhl1yfB/Dhp8O2ZBLtjiKrVv8XNuPwUSrM/BnoFC
-	 W0GzLUMV2x4YgtdbDsYU49sgd+cJCKQrUeoKc4Teh3pzQGY+w/fmpD+cmmwgIiRVgLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208532;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wifkTwpCm4FRZ61JOD8VDToyoxXmWIp/Zajfe3gI+vU=;
+	b=thRiMr1grYmBaCCCgFMEmE004Cfg9U0dshOwWyAJGIi6e0JyXHiUBJN5RjASgdL1HJjw
+	 m/sZJmrAsUZy6Sfc/NSZngKvY+R3XOPHQJ5e0D6pkN4/NVMsQpAYDq7/MtPApEWC7X+Bn
+	 i0i8DQZLyEpzeP0Fu4woPM2aYF3zFJbqKtX9XwEbiLbDw0xzwhULcwGSLyLhTs9X/GjWL
+	 IGrD1h8oS2Y0erNm8o1PkMpS7rVnXSIc/wsQDP74AV+f/PZQyiwKf+MZ4EmQePsTzC9op
+	 DC+hJvN9O50ibq8sByqIGDLmoyWDfdLYCBVfHxZZBozNc+aX/pzcB11lnfB5qzOY+gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jmu.edu.cn;
-	spf=pass smtp.mailfrom=jmu.edu.cn;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQD+QkBI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 771F5606A322
-	for <spacemit@lists.linux.dev>; Wed,  2 Dec 2026 10:00:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 771F5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jmu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jmu.edu.cn
-Received: from Vostro-3710.. (unknown [14.220.232.40])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56d1ff3fc;
-	Wed, 2 Dec 2026 18:00:08 +0800 (GMT+08:00)
-From: Chukun Pan <amadeus@jmu.edu.cn>
-To: Yixun Lan <dlan@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	Chukun Pan <amadeus@jmu.edu.cn>
-Subject: [PATCH 2/2] riscv: dts: spacemit: sort nodes on BPI-F3
-Date: Wed,  2 Dec 2026 18:00:01 +0800
-Message-Id: <20261202100001.1278152-2-amadeus@jmu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202100001.1278152-1-amadeus@jmu.edu.cn>
-References: <20261202100001.1278152-1-amadeus@jmu.edu.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4C2606A330;
+	Wed,  2 Dec 2026 10:48:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQD+QkBI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED7871F00899;
+	Wed,  2 Dec 2026 10:48:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796208532;
+	bh=wifkTwpCm4FRZ61JOD8VDToyoxXmWIp/Zajfe3gI+vU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RQD+QkBIZn+3dVJflZQ0ILIDP3YXFXF6aBA7ockM3u+y/o5VNg/GmC7EqV78fzXdj
+	 ezs7503VibqEtt7HkyG9m2uQGAturCFXOs9PAF6CXq2IM/PqfITwslObixZ4NJxxNJ
+	 Z2ayNCBl/qjLB5OtLoU/NG9RBQnqVxOwThNMTUA1euZjU1DU6BYu0NepYLZi0ydVYK
+	 ttPTeHImHFT8rt+qs7XIjpNslXOSZWO1Xx4BHDF6J/y1evPdfZPB1Y9hyfhhay4Skg
+	 BkKMn7yB7eGp+NSYAVpEjWvyPyPBmv67qqADvnTysmG1b7mnD+U/sdZ2/p1FW9Asrq
+	 T0tn/a1elSHGw==
+Message-ID: <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
+Date: Wed, 2 Dec 2026 11:48:42 +0100
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -61,99 +51,92 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?=
+ <frederic.mahe@cirad.fr>, Iker Pedrosa <ikerpedrosam@gmail.com>,
+ Anand Moon <linux.amoon@gmail.com>
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+ <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+ <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org>
+ <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa236327d8803a2kunm76ffe0d24bf184
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGhpPVk1LGB5KSUNCGE5PQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKT1VJSUtVSUhJVU9LWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
 
-Sort the nodes for DT. Also reorder the properties of the sdhci0 node.
+On 02/12/2026 07:07, Troy Mitchell wrote:
+> On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
+>> On 01/12/2026 07:01, Troy Mitchell wrote:
+>>> Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
+>>> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+>>> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+>>> Tested-by: Anand Moon <linux.amoon@gmail.com>
+>>
+>> Drop Tested-by tags, not applicable.
+>>
+>> Please do not add them blindly, when they make no sense.
+> 
+> Sorry, will do. I'll drop them from the binding, the K3 DTS and the
+> MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
+> which is what was tested on the BPI-F3.
 
-Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
----
- .../boot/dts/spacemit/k1-bananapi-f3.dts      | 56 +++++++++----------
- 1 file changed, 28 insertions(+), 28 deletions(-)
+For the DTS they should stay - the are valid. Only the bindings and
+maintainers file are non-testable on hardware.
 
-diff --git a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
-index 32b62f9522e9..4a9f8b0aa326 100644
---- a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
-+++ b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
-@@ -166,16 +166,6 @@ rgmii1: phy@1 {
- 	};
- };
- 
--&pdma {
--	status = "okay";
--};
--
--&qspi {
--	pinctrl-names = "default";
--	pinctrl-0 = <&qspi_cfg>;
--	status = "okay";
--};
--
- &i2c2 {
- 	pinctrl-0 = <&i2c2_0_cfg>;
- 	pinctrl-names = "default";
-@@ -366,6 +356,34 @@ &pcie2 {
- 	status = "okay";
- };
- 
-+&pdma {
-+	status = "okay";
-+};
-+
-+&qspi {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&qspi_cfg>;
-+	status = "okay";
-+};
-+
-+&sdhci0 {
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	cd-gpios = <&gpio K1_GPIO(80) (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-+	disable-wp;
-+	no-mmc;
-+	no-sdio;
-+	pinctrl-names = "default", "uhs";
-+	pinctrl-0 = <&mmc1_cfg>;
-+	pinctrl-1 = <&mmc1_uhs_cfg>;
-+	sd-uhs-sdr25;
-+	sd-uhs-sdr50;
-+	sd-uhs-sdr104;
-+	vmmc-supply = <&buck4>;
-+	vqmmc-supply = <&aldo1>;
-+	status = "okay";
-+};
-+
- &spi3 {
- 	pinctrl-0 = <&ssp3_0_cfg>;
- 	pinctrl-names = "default";
-@@ -421,21 +439,3 @@ hub_3_0: hub@2 {
- 		reset-gpios = <&gpio K1_GPIO(124) GPIO_ACTIVE_LOW>;
- 	};
- };
--
--&sdhci0 {
--	pinctrl-names = "default", "uhs";
--	pinctrl-0 = <&mmc1_cfg>;
--	pinctrl-1 = <&mmc1_uhs_cfg>;
--	bus-width = <4>;
--	cd-gpios = <&gpio K1_GPIO(80) (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
--	no-mmc;
--	no-sdio;
--	disable-wp;
--	cap-sd-highspeed;
--	vmmc-supply = <&buck4>;
--	vqmmc-supply = <&aldo1>;
--	sd-uhs-sdr25;
--	sd-uhs-sdr50;
--	sd-uhs-sdr104;
--	status = "okay";
--};
--- 
-2.34.1
 
+Best regards,
+Krzysztof
