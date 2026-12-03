@@ -1,66 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262040;
-	b=gFIIrH23AdQYOLjwBqLy3CReIiwEms/sZGOVwWUHBvCErmJUgRAI+EaDXnB+v5p+kfwO
-	 xZ037/ZXhy45Guqaj0LMoh62mr8jqbqqewsI0yCtSOKzjm4Lilz711yz032wIJejkXW4d
-	 E4p8J0G1L+TBGm71uUfTrztLhuvsk1mUOazCjJLyTCC1Tsv3+9O6A3JTanhiY+hJB4WNd
-	 gAujor8vvfmIYRzKuQ5c0qSulCK7sqBNkFB9Aqa8Dk7+r5vfiySZGaoeBJCZZi//tYqGh
-	 GIg7DHlLpbuKpKegBX+dH8bIBR3tUj4qtFHrTO1G0sx8Grbg88mUk0ti7P49VKt++xQ==
+	t=1796263018;
+	b=g715Kniv6D0vggmLNSIUfjCN+YKzxO773UGHkA34NSKb8o/O14UEhp4bA99yQJzMZmHb
+	 E/fAPXfPizfOw6Hgjzszs27uchYU71xsNxvfPD7U+3NVDjoXNT2vsTqqQoLfOYMK0a/NT
+	 dHVyLXY1t31ElA2rUeS9gq0L6k9HVE2t1Ztco9pArf7VErGEk/XeWGS9ahJGERaBE9Bx3
+	 vyllkHEyr5W0yH7XaKi/smrZs0kgXSrN3PJ1YheUgWgK/2/at8Fy4g3wdRDOCdQ4nyA0Y
+	 C7OoDMZDCbt1sW3iZgaY0/89Bd13ofHAXh9+J5gk3z+iOalJigyOKt2ea006hDn13Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263018;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=huC0mFuE9hgIizHPyb9CsOzvHs54HVj3+0iJOPmXQNs=;
-	b=s2U4JI9thkMESj5Jd5tuk0YdPVFHS2xkEmymUVzBp4WcY7m3RxGnk0jjVPwDRYjHlO+O
-	 ic9kjBJqxy1z7hnJUeSdh3kPhpAFa2dKMRklxKKuPpR0cnostAgeAgerc53Fz0cOGZwud
-	 G1mvse2fEWBKcAh95rUfvdwKyKOGho32VuERYmv11hw5yElRR+iyWSORRNImRGlhoFFoU
-	 +m7efLYfnScfnBnC6kEKEsK01kTZ+kjVHt6cUDtAyDwTl6ct/jpHncvV+siJjHMvzE0+3
-	 1325vQ8gUH7yV/8caWqiWEVGLMzSScJAkvEdVnyiLaJpVPY5QoWrwSykLb7jmpuFk7Q==
+	bh=67CmDDKDaHSn28PhT2q0mJzmUfhwmLDhCDmhlbEEgI4=;
+	b=3Eq1sk1/K+dyGhoRHDfFXFLZqvn93vG6aOagQxIjdqN0PtweiY0PBRT2XFpCUtuGYSwB
+	 m41V1pZf7kKpbZgAsxfG8bx3ZhsFOQuUNesFkIetbaj12yUSQRGOo2Gzu1DXEBmfrNShu
+	 DrvCGYdwj5O/DQAEhtpquNnM/5pbt9fDiWFGvQ6Y7b1MPKjQP9waMrjgtz5KogVgLCpCw
+	 /kTSZta3qEdm0/aYplagb20PitsEZAWz1EPQOi4fZ2A3xhpyfDiXbFJ1GXSZ/KgJq8WSx
+	 GjrKf/bVdKo/cwjZV3Tw7w+gS4NmUfREK27ERDLo/hPM7KAcdNoxupo4uJtkxfHYY8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPHA27A3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjcSSLjk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBB6606A322;
-	Thu,  3 Dec 2026 01:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5E7606A322;
+	Thu,  3 Dec 2026 01:56:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPHA27A3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DA731F000C1;
-	Thu,  3 Dec 2026 01:40:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjcSSLjk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2C51F00893;
+	Thu,  3 Dec 2026 01:56:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796262040;
-	bh=huC0mFuE9hgIizHPyb9CsOzvHs54HVj3+0iJOPmXQNs=;
+	s=k20260515; t=1796263017;
+	bh=67CmDDKDaHSn28PhT2q0mJzmUfhwmLDhCDmhlbEEgI4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iPHA27A3ZlnIyveI2LKt5bTUWYwuG2Ok/io7gsNnr3XIGXMPe3ynWQXe6z3pWGYAh
-	 7kdd7aejanOpCpKAj1iENAwN4rdD/BLIvbCoWE+IvDx4UZ0fZfo5Al8oqO+e7/z72e
-	 RxEcmhd/i6+vU2njwIV1oWgn1SESTCL8Qbszv9i1lOWd6cThxdNWeFEy0Qi6pSFnf8
-	 tqCuaAvxAIncSKZq8TppPq7iais0aeNmtNfeLPH7yNQ4hPDPh8qpQKDAFT6oSCKNm9
-	 6WQn9w8aeBpKTXZAV2/jZESj5RwmvfqMPo0mfqD8GXP0aCIYOIUPUIMEv3quMpGwhd
-	 G3VjDKbhCkIyQ==
+	b=gjcSSLjk7theHIeReDnKARYkftY9glGjzVmB4dSrV52c5WU0fu1JHMNBlKeKrDBHi
+	 ayvZpJy3tC8GEzd/r9Ro+2dzuEX0uH0XnTfCK24V7LOVgo/Tmj8UfEV4ic95rHshMz
+	 FKHhMoIN0ICd+1nQNVU1fdgJ9SS3G1aEnNYR0YDTbINrTlPpsALTpmAPx0EFjyaUv4
+	 Ra5jHflta5GWAlDbb169rOX/QHFL2LXr4WQkKIOeaSG4aOXgoF9Sjk7aAsyvp8ZkNX
+	 6meeiOPqi5+lhRcDmOnoUS7hLu1iBNbnn6Rd1FmjXbyFWCHXHSrukU8IXb1T3JqGSx
+	 FWIb4uyigl9mw==
 From: Yixun Lan <dlan@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Hung-Chun Tseng <alan.tseng.cs@gmail.com>
+To: Vlad Banea <montrealtango@gmail.com>
 Cc: Yixun Lan <dlan@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	E Shattow <e@freeshell.de>,
+	troy.mitchell@linux.spacemit.com,
+	wangruikang@iscas.ac.cn,
+	guodong.xu@oss.qualcomm.com,
+	jyc0019@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
 	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	spacemit@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes bootph-pre-ram
-Date: Thu,  3 Dec 2026 01:40:34 +0000
-Message-ID: <179621270331.1046624.5197123054883667308.b4-ty@b4>
+Subject: Re: [PATCH v2] riscv: dts: spacemit: k1: give each PCIe port its own DMA window
+Date: Thu,  3 Dec 2026 01:56:48 +0000
+Message-ID: <179626257418.1486840.13614782804229175990.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
-References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
+In-Reply-To: <20261113023158.2872492-1-montrealtango@gmail.com>
+References: <20261113023158.2872492-1-montrealtango@gmail.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -73,28 +76,29 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-
-On Sat, 24 Oct 2026 17:25:56 +0800, Hung-Chun Tseng wrote:
-> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
-> that stage sets up DRAM. This series marks the nodes it needs for that
-> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
-> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
-> the PMIC rails and the SPI NOR in the board files.
+On Thu, 12 Nov 2026 21:31:58 -0500, Vlad Banea wrote:
+> On K1 a PCIe master only sees DDR: bus addresses 0-2 GB map to CPU
+> 0-2 GB and bus 2-16 GB to CPU 4-18 GB. A root port does not forward
+> upstream an inbound access that falls inside its own memory window, so
+> dma-ranges must skip each port's own outbound window; the other ports'
+> windows reach memory.
 > 
-> The vendor confirmed that the BootROM itself does not access the
-> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
-> sets up SDRAM, and DRAM cannot be trained without it.
+> The shared pcie-bus skips all three windows, bus 0x8000_0000-0xb7ff_ffff,
+> which leaves CPU addresses 0x1_0000_0000-0x1_37ff_ffff unreachable from
+> every port. Give each port its own bus that skips only its own window.
+> On boards with more than 2 GB of RAM, each port can then reach another
+> 512-640 MB without SWIOTLB bouncing.
 > 
 > [...]
 
 Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-[1/2] riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
-      commit: bfce125f1a9d61b3120973caa02f464d61d2d6aa
-[2/2] riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
-      commit: bbc743e6ff16746fc2ec9654b64d64906151552d
+[1/1] riscv: dts: spacemit: k1: Assign PCIe port its own DMA window
+      commit: 35ecd04bc97e15cdad049cfcdee43418e68fd280
 
 https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
+
+(With slightly ajdust the commit message)
 
 Best regards,
 -- 
