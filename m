@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263967;
-	b=aKeuB+bwtjqP+u1zdrnFbZS3rLv7gziusBOKT800Q3ioiheBmHqE9bD35nt/cqx/hNnp
-	 QRnzzEMJ2Dn/8F4abiPZnODAXszjpubg9A5rgwpBm3bMpP0GCRGi3sbwlg2KovKpvS67d
-	 DldDJPq/6NSsq2izcqw5BdDWcjBiPQP99fktAwmT84FaRqsHH6Od9GHTysf/A9ENhDVqE
-	 XFrWoigK6B89br/ANulNHpzyN75nGWd3kHZZZrhYYHJWPGsqF5AwtrGnsmt2uVCpDAyss
-	 +Ypjy9HminwbKcBn3O40874PuQTGcQiy9fEp1F+yOdLaK4/6dbIjfTW0YwtulhiB2kg==
+	t=1796264050;
+	b=NvLhfB0AOhW2clYs/o/dMOgKNJOutckXJ2dh37O99TWQqQhrRv8Hj22yEYlR7vqEHixd
+	 IfVzhLFMsv6SvmtlZp8Vfviyd6gYQfTIbcfnz5GPiz4DciE3V/ApDVsKatBKwGvkVaC0o
+	 YQxY47R3KE6sr4bwoIA6wHv6N3aIfAi8WxuSLRBDcxAnQe4R8dMlaFQ9wSwmhNbpPpEUV
+	 al9seocN0gf7cqLJjj7ZFARBLhqCZjAvCanLubvqh63C0dxD/hY8Jdz40bPY1ttRao2ef
+	 6/yX5aglCu9aR04ObX1NwMdGQGGkO+DPRhBdx5EsgTYixskgBDnUkx7EyoEXm5cC7/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264050;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5q/k/KKQzB/j6TnuLNcckkJe3eXdTdlIUhGiwVyrOZc=;
-	b=Fx4CEgWDylnXuSzlYY2CejyShUa7MtaAgN5clKyWVI2y/wyMgfP3qRBSavDm5x+Y4v9d
-	 nABW9UJ9B7t2JY8Bbcz7a473+vcgaekh8a8J37LmE9WN+EoB9HZbVUa0z+jbrSiOKZVw6
-	 bR12ifLtqC9pzqAGjBnP8bREI0TO2zKLilOk0vSR6Y+uPRSmyKl9Cu0lrGDE20nOtZzem
-	 dnn9fL2FKMA5TKRuYxfj0FyKD0V1KHVHJ2/DwznXXwlQfhn1+qyEzbYEg68kMnyf57l/+
-	 6eX8iEB8nbWg3wtJLDU16LJNHR9vPoe/UHma9INJdyWbDwV4z2J4hcEBHro9L7HJFXg==
+	bh=8YjokoRel06DnOA8MkzsNJGgNqabKmARInfR5ZvwXPw=;
+	b=pptb79wazAlM8RcCOmy+xh62yqCL7n3savCBfFgYqWlXa2Oyykl29l52xYoBOVRbAHO0
+	 WMPijZwX+YaA/AoIe4Ul/0GY53iRlbM7RKNTeC3FvLDWnLy1/WLkq7W/SjK/9t0rkK8ug
+	 +JJ/IahnNE9M7g7hN0RnyESAffHG+KXmQj3etcPKHM4VZAG3LL8mu7whBTH2tSc2GnK3O
+	 4OjbQTbUbGnf6VRAfffa5HXEQYjK+5B870nfHE4Fr1pEXeob9tYqwP+4KVo8xp/Tn4axm
+	 OTRIZQffoBVMZJIGGfyQ/Cbcv5cSK6HwRB/Bkq3CBXRkBsAx0EZd3YTabCpusuPN6lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMtHh4kr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTWjlz7W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDA1606A322;
-	Thu,  3 Dec 2026 02:12:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D630606A322;
+	Thu,  3 Dec 2026 02:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMtHh4kr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59BDF1F00893;
-	Thu,  3 Dec 2026 02:12:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTWjlz7W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D2F1F000C1;
+	Thu,  3 Dec 2026 02:14:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796263966;
-	bh=5q/k/KKQzB/j6TnuLNcckkJe3eXdTdlIUhGiwVyrOZc=;
+	s=k20260515; t=1796264050;
+	bh=8YjokoRel06DnOA8MkzsNJGgNqabKmARInfR5ZvwXPw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oMtHh4krQfW9WGF90p5TXTMlcLwU2UX5GxnM3UkW3oGKu73vizG2c/S5Jb6pBf8Fn
-	 4PN11Mydk6X2W1dctg9ZrSmgsK1jjJMx3Q7s/yChjFjX6s7LyeiEYCtF+pEhRAK2pC
-	 9cxJYyBO5kMLTKr6HI7b8CxGgd+7GMruzdMplR66cMhkMGwGfz2+1a6gJDWDxr7W9g
-	 6uE7cnL6amhfFGaNa2Haxfuve+zOVsSw5HWHpc7Pbucwyqh0qzHLizoasmXR/MlIrR
-	 IDkkGUKdlFBn3D2T9+X48a/GFeWr/icW7+trCxrzvTSyh43/Q1zKjE9q/S5Q+Yx+Ja
-	 v+QDSpx/rueiQ==
+	b=hTWjlz7WeTyi1vZtgSWmufyW1Zy6oWIS5bMerVx/3WYboc+fxqS5RB2p4LPQHh4Pu
+	 dkejzcLxiEQ0c0orBfraCo+xH4s4nkRnSZYl+Xi63amDEmoZ0CeRBM+HeszImKOet9
+	 cRYNcmgHJUXBVQ/Q+pUfucQrTsXfMh0GkgbuvPyfOmeVLBgoGzFXBlw4TsLKhsR1Vz
+	 ax9bsSIT50z6+RZ7hr9mg1cR40ldJDNmG6Sj1eLSCCFxagP8wX9na8O/Hh7TrYGV5S
+	 DCaj4+z73bgFVAS7a1742CZL5EunUwq0NBIB5biKPInT0fQQMVUz7HgfBQFAG4p5b1
+	 Eku3TTkhnkOKw==
 From: Yixun Lan <dlan@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -48,18 +48,18 @@ To: Rob Herring <robh@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
 	Albert Ou <aou@eecs.berkeley.edu>,
 	Alexandre Ghiti <alex@ghiti.fr>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Yixun Lan <dlan@kernel.org>,
-	devicetree@vger.kernel.org,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Yixun Lan <dlan@kernel.org>
+Cc: devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	spacemit@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH 0/5] riscv: dts: spacemit: k3-com260: Describe SD card, SPI NOR and MAC
-Date: Thu,  3 Dec 2026 02:12:39 +0000
-Message-ID: <179626379345.1499685.12049951132211865093.b4-ty@b4>
+Subject: Re: [PATCH 0/4] riscv: dts: spacemit: Some minor improvements to K3
+Date: Thu,  3 Dec 2026 02:14:01 +0000
+Message-ID: <179626398284.1501460.692683073389952154.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261105-k3-com260-module-sd-nor-mac-v1-0-138b39d74602@linux.spacemit.com>
-References: <20261105-k3-com260-module-sd-nor-mac-v1-0-138b39d74602@linux.spacemit.com>
+In-Reply-To: <20261125-09-k3-dt-minor-misc-v1-0-dd887a8eb326@kernel.org>
+References: <20261125-09-k3-dt-minor-misc-v1-0-dd887a8eb326@kernel.org>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -72,29 +72,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 05 Nov 2026 08:23:45 +0000, Troy Mitchell wrote:
-> The SD card slot and the SPI NOR flash of the K3 CoM260 module, and the
-> MAC address stored in its EEPROM, are part of the module, but they are
-> either described only in the IFX carrier device tree or not described
-> at all.
-> 
-> Fix the SD card power description, move the SD card slot into the
-> shared CoM260 device tree and describe the SPI NOR flash there. Enable
-> the AT24 EEPROM driver and the ONIE TLV layout in the RISC-V defconfig,
-> then let the module's Ethernet controller take its MAC address from the
-> module EEPROM. Every carrier using the module inherits these
-> descriptions.
-> 
-> [...]
+On Wed, 25 Nov 2026 07:46:13 +0000, Yixun Lan wrote:
+> Some misc changes combined in this series, the first three
+> patches are quite minor and obvious, the CD pin patch fix
+> an issue in U-Boot side which request explicit bias settings.
 
 Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-[1/5] riscv: dts: spacemit: k3-com260-ifx: Drop wrong SD card vmmc-supply
-      commit: 24b91bbc03531421ac0db4eb5f07e7ccffca6f6a
-[2/5] riscv: dts: spacemit: k3-com260: Move SD card to the module
-      commit: 5b7b0614ab0550c704c411e4213d9a3405399a60
-[5/5] riscv: dts: spacemit: k3-com260: Set Ethernet MAC from EEPROM
-      commit: da3f64e708a342ab2804754fa26fb4a132dc1809
+[1/4] riscv: dts: spacemit: k3: Rename PMIC node
+      commit 7014d2653ac9309118a71fa8002acc9f8c04d0da
+[2/4] riscv: dts: spacemit: k3: Use Pin Macro
+      commit c3e12d0df93a3b5750b2d99b10b4100ec3fd4485
+[3/4] riscv: dts: spacemit: k3: Add alias for MicroSD Card
+      commit e1b2bedbc5143380458e1945b50ce5adc1996047
+[4/4] riscv: dts: spacemit: k3: Set CD pin bias
+      commit aecfbc28a7012c0995e8d384ba17966b08fc81d4
 
 https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
 
