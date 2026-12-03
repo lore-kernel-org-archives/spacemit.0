@@ -1,61 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263170;
-	b=EeqTRbA7d5aaBDoFJ0fF6ujh8/pO39F01kNnKj5OJhOhrjK+m+aosSeCVfFMe6rhOOa0
-	 UV3+TqjvQMuK6A1dwe2LXfipLpS02HIHtzCEbao84X50QUlETdM4qrWi9amF9ODjOFPcb
-	 V5lEO2Rtg3icXjnZ/BCwhEbnSAljp0UwzC3LXcyqBNtETuiISHepjqTiqek5BVrt8NIex
-	 yiA1/Z6YOTglUfYQLN/Nv/MEDB2F+hQhpIBcV8hHnlh2bpfxg9SiifbJeSJzSf0tEbRgF
-	 8R4KL/+nnGXEdXwTFPk9wXuyeNxgs2JgqgO0MTNC2s6r+Y3JgFUEv7Pd3kElHcFGKUg==
+	t=1796263629;
+	b=Hv1q81jBtqqn7NcyP873A6ZLkQ1EIEahMczXEpJJKZAwFuVWSgpma9li0yy8CAmnzhmC
+	 aQp8nVjrqGP2lCxzlpTaUFEmMpJwECEs98pMnk5zGkoJ4NQBf8jWNN8qg5GcuWEqcsac7
+	 dzsI9uLvQxMAXAFfluvYrTqd3k9a3uxRx7OImmrADPhW92010zFfZpb7IEp+QNGGJ9NyP
+	 a9xRb5QqeODaU32WTiRX6UEuN06WGxtmeWyd9G6rrQDZ01ZpBttIlHF7wn0vWxjs5ikEF
+	 XHd21Uw7RW8ek3gqGKG0bNdTgASsA4eCFeEj6pZ8n/r+AhKh8JUJCFmCiO1KKVdSc+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Os/Ph165i9WvetBlj4xaxXrGtLfVouk9r8I8Z7KKRbo=;
-	b=KNBlz6A9aT0irgqybgG9K0YnHau5ovSo2k/hw9vGINd6wFPQsutFy0iB86m61vvmmiHu
-	 LDnJ1Ew6qZ+qVgXiejWZZ3N3vZxxGDsPzcPa8cT5AeIuGUlc2trpq33m3mCTd8WzbCIZk
-	 x8JJbk1uIuHwrg/NZz+Cvx38EQs42PP4F1ztWS8nmSExsOIJNdzBY4y4akK9+FDQNMu7w
-	 GEzU5v8HPmS4sY1Hkf5PUjAYhXAtPZkq/CQ4xyZshYjWtEpN6SlaFGOkB6RoffU2MbZIl
-	 XSQHEjMoyy0Cu+Dep9BUY+ACTRXpu7teoyw7moyecsa0EKOxyUjpOcy0wtFYCE9Cxgw==
+	bh=DpUZIRCVb57f0CPrKccHz0Go7ycSgcHUqObm51WBnHs=;
+	b=MbKV2V+opmoMNsaxIN+e+x2sH+GM96ClmRlHupWIG1pJr9bm59fOjy6CIxfMj1CE9wDZ
+	 6TjfMhpUS49EJjA1JiTbqikPXfkHAUQJCb+v2NJF9YyFM6szhN9xCoPGVtFqPqNB4qR1F
+	 O1ZJi9KUSyqRrsVWmwSPcP769Ggjf2efQZnvEGzoPxBwgGiDc3tL868Jj7VE+ZLvuy2m/
+	 fq8V5+zSinCREbWAfQVXiwfEyhw6FxKkJeUhEz0JPGiM49H4aQwxnyBKM39wNGUeYQY5g
+	 NMe2DDfiSlANq5hMt0kPBNGz0fxbfM2OqbFUMzkmI4zDvLhyKjeEz3EznubAgwGM8Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrwNxUwt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+u96osi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F239606A322
-	for <spacemit@lists.linux.dev>; Thu,  3 Dec 2026 01:59:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BA7606A322;
+	Thu,  3 Dec 2026 02:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrwNxUwt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131F01F000C1;
-	Thu,  3 Dec 2026 01:59:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+u96osi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7011F00896;
+	Thu,  3 Dec 2026 02:07:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796263169;
-	bh=Os/Ph165i9WvetBlj4xaxXrGtLfVouk9r8I8Z7KKRbo=;
+	s=k20260515; t=1796263628;
+	bh=DpUZIRCVb57f0CPrKccHz0Go7ycSgcHUqObm51WBnHs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LrwNxUwtp1LjO+YVbTgisNT0XX6LLn1XWrcSinEHZRF0Hn5AwrjIcdgAERucm4CDr
-	 1IPHcbYqdqy2hdqYy4vVzH1MS7h3DkeNg8s1UJ864GM5rjA9OFk7gG3qvfdkCSTfO5
-	 zRLNrQ+4o55UTVIC0keTyRh7jpiSezkRk3oyTNIsp8POff/ksYdCygudeTfb5taomk
-	 UGo42tzaPnK6OiEdp15o5+SnyW32SS8w84SyYZuL4kDjjcecikmTm0RNSAuDLXL7so
-	 fPJpkgIMqwOJQeHfbY3sVkuyMjLBu//6PtmDR2yBZbVz4UIBH1xkOI3xUh1xpL+C9c
-	 mls1kQO1qSB4g==
+	b=O+u96osiPLgb0tSrFcrPOFnswRQMide1sO8rLbxiQzo+QaWYMh8QUfvd3spmF9V/x
+	 5vEicbrmdYvLmlpSoqaZktHEN9aziP9oj3xi3varKc7d6PkO+ekD1W8FpK+DPDvQhZ
+	 9vb2clb113SuRwBM/L7IjyO7yWpX0H9WQXUqpC2KM4tIPq5R06UV4VL26gRTX+U9gj
+	 ENpkNfwPI+3wYSerBL5WwDqqajGs8MMtRZA4jrg+svYzixMhYQ5HWU1nBK6BUges8n
+	 fQzTLvci6flq+a0uB3ye/azwlV8nN2aFj7DN6LFeRjA0yFqmtbbs7tn+O8tcOvWfsG
+	 EgjBY5guH04gw==
 From: Yixun Lan <dlan@kernel.org>
-To: Paul Walmsley <pjw@kernel.org>,
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
 	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	E Shattow <e@freeshell.de>
+	Sandie Cao <sandie.cao@deepcomputing.io>
 Cc: Yixun Lan <dlan@kernel.org>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev
-Subject: Re: [PATCH 0/2] SpacemiT K3 use 8gb memory size on CoM260 and Pico-ITX
-Date: Thu,  3 Dec 2026 01:59:25 +0000
-Message-ID: <179626306151.1491709.2726071524822410220.b4-ty@b4>
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/3] Enable USB and SD for Deepcomputing FML13V05 board
+Date: Thu,  3 Dec 2026 02:07:02 +0000
+Message-ID: <179626343260.1495621.4156333199166387085.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261115195112.32120-1-e@freeshell.de>
-References: <20261115195112.32120-1-e@freeshell.de>
+In-Reply-To: <20261117054324.1048767-1-sandie.cao@deepcomputing.io>
+References: <20261117054324.1048767-1-sandie.cao@deepcomputing.io>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -68,23 +73,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Sun, 15 Nov 2026 11:50:58 -0800, E Shattow wrote:
-> Adjust from 16GiB to 8GiB memory size configuration on CoM260
-> and Pico-ITX for compatibility with 8GiB/16GiB/32GiB configurations.
+On Tue, 17 Nov 2026 13:43:24 +0800, Sandie Cao wrote:
+> This series updates Deepcomputing FML13V05 Device Tree: Add P1 PMIC
+> regulator tree, add USB controller and USB phy, Enable SD card.
 > 
-> It is expected that the bootloader will read EEPROM TLV value for
-> ID of the EEPROM part and adjust the device tree node accordingly.
-> In the simple case where adjustment is not performed however, then
-> the previous 16GiB range may overflow a 8GiB DRAM optioned board.
-> 
-> [...]
+> This series is rebased on next-20261116.
 
 Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-[1/2] riscv: dts: spacemit: k3: use com260 8gb memory configuration
-      commit: 620188e57e867ccc3da82454fadd3d2075c829cd
-[2/2] riscv: dts: spacemit: k3: use pico-itx 8gb memory configuration
-      commit: 2fd3e011589d0a340c31884d59d1df3403ce4526
+[1/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add P1 PMIC regulator tree
+      commit eefefe2fbae8f84f023f77e69026894f08a5b6b9
+[2/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add USB controller and USB phy support
+      commit 019be69ebeb5e52f2a98522b7941ae281710721d
+[3/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: Enable SD card support
+      commit 7b981cdebdf658387f03632b343b78702b606167
 
 https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
 
