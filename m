@@ -1,98 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796380247;
-	b=c3YKu77k9bPHPk+vaE3IYz4RoH9rD94cthywrLTP9qBUoDljLLloXQfzkXvKlXK7kD0X
-	 wY3CxvGnA96CqyBeITSBOyGjHc8SxNU6yQpK0XLT7JqElcpJlOxWx3u5uyuLmvFQ8NvBU
-	 ozGBAn4KGoHZWhKYUCl6CBrtMjol8qm7mG38/jy+wLsdyY9Tdh9G//nLisx/IPcXrjrhw
-	 eGi+h/5jtyrs3qChlz9RuPKLm65NEB2eMHknMaA/UPMKfj1d7nohecFMoVkS/lFIT0PJ5
-	 /9wM+X2u+YkXb6fNQj1MUm7PKjIwD62+WcEU1dNAe6/EK9hJgRt9s/sxZiSpAStbVeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796385430;
+	b=hJAqioPNW1JfJPP6/oicVdbDg+dbo3WZdLjuDS21BGp9q8GyOxqk96EvuTZ7rVkUZb2V
+	 mT7ULPFWS4USSxoTYIrDtfw0K6tlZl+rT1KRDJ2o8t+HUubrqYdpDotRFh5GxECm24YXH
+	 6y6zz/tsXocVd9ialI6J1JVwhFalMHkWOMcnaToz0WhGXcZO9CdmayqE2k37Y8l2WE9lx
+	 Fdk5uthDzBTxIZs+5Zmg4doMtQd7+u4hwtXDFYGNqPUlTlS4Z3bNIDXUcfGY7e+RPquk3
+	 uXt7U/mbxwqEvpH0M4+NZcYp0qXqZS5U7O4rxCnozabqvA7oho510Yb5pSQsMMYCb7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385430;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ZkqTDjEnZXtoniVOlvnUdI70P1kifhMUdHrWziNZLiA=;
-	b=zizSF67QA/VqS3C6Qqa3BdnAE6AuBhVsDZsesu94MzxbiQ9OEBdQRNuL7gBd7F4juPxp
-	 EW5th6WycfLLVyY9rXKo844Q1ogmgP5kmwmxsE2JIBu0ReurQ6P8+Bj2GY9PTe8RFmTKz
-	 mv6RBOS3V+4wG259Ft05xwgM0Jhm4oUsePBJR4Dlao4lOWtiq+XmbUI7idDmd0NeOkNyK
-	 JuoEZEv4VALtr+gves/vN85TW/81fbdA4sw8Xg7BQOkh5RlDWc0G146Qzrj8XzHuUkYuc
-	 Xi54rHJxl5UCNaU6xvQXHMUc5BzQxkj1UKaIr+XGGAk4yl7oc6ApL8SfBK5SwtW0ZTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=exein.io;
-	spf=pass smtp.mailfrom=exein.io;
-	dkim=pass header.d=exein.io header.i=@exein.io header.a=rsa-sha256 header.s=google header.b=WCKEadOQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UotlfwNXyvkiWoLmq2h9VyLz9Jp1JsH+paai3/WNlNs=;
+	b=MNCvkSAZLSSfyodQHZfKMFC+KxUoN1tWnleUiNYGeaTsIYKQjLwf1g6J1fDNK1S51XIV
+	 2iLmUAiUnbdoMRFbrHRCjKbJ3qjmbHxHP8G4znTkeZjuUxOBqod8bd6kf4j/xIKy1m7rm
+	 oTSDXFOagoH3jFiFrWTLdWe1OWnS7Fh4CQyrNWSFBYZFlrPbLOvLhC1VdtzkzsMgnIf9o
+	 NzJq0Y9zJEn8cikQrAPF8e4Afdw9F16xYse4jWQP05iWj76YCr5HEakGRY9JpoxPKbR9s
+	 OMEcp/5RyZ2xCI+aMr6bgJ+JjtdEOmFeg4e0Vkl+OzWxVlO19odDlqCIAeB5kl+YH4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=doSUwTNk;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7386606A32F
-	for <spacemit@lists.linux.dev>; Fri,  4 Dec 2026 10:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7386606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exein.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=exein.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED61606A330
+	for <spacemit@lists.linux.dev>; Fri,  4 Dec 2026 11:57:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ED61606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=exein.io header.i=@exein.io header.a=rsa-sha256 header.s=google header.b=WCKEadOQ
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so1120702a12.1
-        for <spacemit@lists.linux.dev>; Fri, 04 Dec 2026 02:30:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796380245; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AEYDLxll/JHOYnJvYX61dx5/MsuOLyvLIYfuSY6UxuTp3tObbSs0SkOnTstUyBWRJE
-         vtUCzBxOaHSia5sP3j0IQ/UEMM5t6oDo+0++LSfQn70togS0c146r8kIGTlGak3ZCb+N
-         Mda924BzOVfoXxlekHd54ep1q6+C2vpxJsrUrgXZJQM1Eu48H3nykUz/lNVWn0S8oYps
-         2utn6VIvvIL07/I5Sa1/erMkyRJnqB7Hq5yEZ0Ca+pbx+kVikmqu0J1gqOM8cmeqQq5t
-         MxJwsIq2/v6LEewP/GiDHq9hTfGiON+OVmj5k/3B11wfxvImqFQ73rDpyAdCeKK5qkIj
-         1/tA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ZkqTDjEnZXtoniVOlvnUdI70P1kifhMUdHrWziNZLiA=;
-        fh=JdNaYL0r3FhNxTUKaa/fUAT6Ya7trnKgwJusxsOuehw=;
-        b=TRbJU0aorKCIGNBMVITtw1CSGIy27B2GixJgOdSkl4bHZlszylNRlyVO0+uMC5DWeU
-         3owIFyVGiE16v8QoGbWQKv8AD0d5IIN0Og4O3Iejl84l7G4Z9ibt+O0kfOUujfnrt63E
-         WQ6hN9wr5bExBlNMFTUNPCV8N1k26FjtM+ZupFuswE3xMDNJmUBzByrHE4F6MRVtJkni
-         PvMf/pIcNLYtp4B4iFUsZIYsj1G8dlly6ts5hDPN5Z1dZovesjfEy+Ae29x58IJBn0X/
-         vQ6VdOL2HcZ9WjHFwPgN6rUD+GJjqtP+VPg+OeqyNOubv8tmMTkKrVTAeambR4Mo2QJU
-         G4EQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=exein.io; s=google; t=1796380245; x=1796985045; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZkqTDjEnZXtoniVOlvnUdI70P1kifhMUdHrWziNZLiA=;
-        b=WCKEadOQgHw0QI0+UMjCDY3BJQxKtzaxdjoEo0Z9DX7lD2OYUM35YaCVE4dRULszNI
-         niVuqSImKIIyDs/vahDlz/sVECa0K7GVHWfVO8LVzLm98WigSjvlLY2E19lPs/0Y08G9
-         Vl2qJFAnLBK6vYHumaCaFEddtO/gEonB12meY=
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=doSUwTNk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796385429;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UotlfwNXyvkiWoLmq2h9VyLz9Jp1JsH+paai3/WNlNs=;
+	b=doSUwTNkfl1P93r32/8j/uC/jLQghNVvytOxfJ6FPq0YW5YZAdPvGa4SfnNkNOr2Oii/sG
+	jFuyyX6EVvNiWTcWIY4bCl/KRWy9J/WWSLRX51436a3GHhMsPRd5Fj0uL+ltm2l5xNPhnP
+	J2Iao9P96ap1c+tin9QH8ZtDpsPXR4Q=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-554-juqjCKU6Mxe9y9prOqCreQ-1; Fri, 4 Dec 2026 11:57:07 +0000
+X-MC-Unique: juqjCKU6Mxe9y9prOqCreQ-1
+X-Mimecast-MFC-AGG-ID: juqjCKU6Mxe9y9prOqCreQ_1796385426
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4a7c864000eso666260f8f.0
+        for <spacemit@lists.linux.dev>; Fri, 04 Dec 2026 03:57:07 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380245; x=1796985045;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZkqTDjEnZXtoniVOlvnUdI70P1kifhMUdHrWziNZLiA=;
-        b=n3MkkunEPM63IrBB/QmY/Qsaq+rd+D5t4kxOzyA81qAIV2jds9S/Qg7OeaO6mzFjZ0
-         GeB1GFTM43F9RIV2XMfb3mUNJ3qJBFX5l59afSCULHdx7729jpQQRlOsRBUN0s/akquz
-         wqipyepjEzfZWkRIfGwKc18przEHM6JJ/fPelYw1qQ0c6X16YxiB4SvOd0P36dP5+es9
-         ugBFIPH2SJQtcZjbanCGOSPUWsCU8C3K7PJEJXEhlizcAUy89zlDK2yN6xG42GdE53ce
-         oEVlq1i2WVLwJX9m7YqCaI8S3vAmABFnU7FAvQ9QU/dhx6GF2AT0g+IF+LgXrtAmiOPu
-         UKlg==
-X-Forwarded-Encrypted: i=1; AL+hErHu9NX5H0MeYzAC2bGm09wYh24ODmhynKA16DX/ufRayqKoMDT/PmNeSIBXksMdK+AwgcmwhX02hA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+LJ5qd+YQYJlbDUvho3vW0UNc7DbapDCWG0FdYPBDZ7B9ULao9
-	hiZUdQ+tmfn3JTH7XOPRX7Tebkte/qk9xNBqeRWl0y4tvDMc+oS9Ntp9Yu0zgLyXQPfnRURCX8s
-	9LfEfoDETmgjCTD0NuBtv/D8qtJjJw3WH2LMsHWuL6w==
-X-Gm-Gg: AZFdTZe9lhK47U1yoihfP4mmZ581q3G4mQLLYKlB0z17Cz/vfkD5vuU9rr6ose0Z337
-	eAOGJov64GLiK6gq+hMxOv3Qy5HhffPK+05Gyh/3JbvJ5dAvhwQtQFPsInIFJaaSOfE4aX22H5L
-	Zny7KHJpqL0ZLC8GWH0lCXJm+tuhm9OCPihX3b1YNmlPkmmV4eooe+3N2DAowuLXiOBWWqbTMGa
-	W649vsUwQxoBy/3Man+nn0nK7/Vc2gWqB5LUxLnOCeNycmbxLOsnQla7YEF9/MhTWgCf7Dh5x/s
-	kQ//CTxATNbNFV5A9psvAd7Ou+rxaluXvajL4JbUAiKsatYpchHhaRQhsVX7K9TYqBsraFlJf5A
-	crJiTxoMRVvhnA64JDaQ09g7K8eNmSYLjW6tldqeq9bZyPlVghM7i6b2YNQohWUz+zlOzBm4dLM
-	SRQurnuN6JtpRMCso05gLEmU/H42nPWxoDOEz1npglm57rMCvb04PUzVBFpFgtMXUFqVW0E/HRq
-	ALEHIOeAg==
-X-Received: by 2002:a05:6402:4441:b0:6ba:139c:47b2 with SMTP id
- 4fb4d7f45d1cf-6bcc11418b0mr1035877a12.25.1796380245078; Fri, 04 Dec 2026
- 02:30:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796385426; x=1796990226;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UotlfwNXyvkiWoLmq2h9VyLz9Jp1JsH+paai3/WNlNs=;
+        b=o/6q4UJJhetOaL2OH9mjjkgOaMg+MCymM3ZJqFs2S0DZWAs2T3cZTYPSYtsHhMJBkH
+         RwTljoMsbglM4UTfi1Om3MMkwULt4lZVqP87sc253PNOpxFge4De/dMxTLmz2sYOMaDu
+         chopRUnunPASy/LcmEfPz9cF4PkUeYPP8TJsEfKRPTw4tnP0Cp5EC3YMtSMdLgDRyrNd
+         SfmtqnX9Qtnc9r3Rl34jUEMQ/bsU9QIZtzETfaLdZuCTKipaSm6muk9Z8PlABtGJ8fHv
+         scnwoU9MNuWDffMZnbvYN1qRyqYDXKwitdf8l2aGhmXJnLDeN3hzHGPvcLVwpoBzKupL
+         cGvw==
+X-Forwarded-Encrypted: i=1; AL+hErEDLlATb/VqUFfq+U2eZiuycdZ1N+G5IqVUSxQeGjWE0eTWkZ/pzdd/yvFpvrHghm7JxQD/LvxKyQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+cIUo94xZn6mdB9WG9h49ucLixYWordmFQol2/yEzcIkxAlMXr
+	WmZzDdAKXgO57OBqHToz7tTt7hoaQ4UfiG8z7eTJJ9j0Z9gc4nVrwCa5p+n/LRDbvqoo/B271eV
+	N80zZIXm77TIjKl5RgCLbpQVD/n02rAFg2tHmcAN9Xuan5Km7fgiDGfe/dYvw
+X-Gm-Gg: AZFdTZfT9YcgRqMzu7qKw+bZH6n7WLdzXBsggWxCN/8eFUnhG6h5YcitNyia1x9cD/K
+	jIyKj3FwtlALddy49+EvXhUmQ67C8AfMTr9DLOZdETv9ZKjhQCaThl2GYneE2IWkPHqor5L2LbD
+	2ycDje5dhTwL6+Q4MGTSthAk9NTLQBwk50isrFPDOU45tEa1EXDX+HRdRBmGDBDc5eFvW3GZpms
+	wZtf1oJzTSg3q3UAvhL/UGFK3XLr3YdlF5/3YePBfcrXkpAKDsprbB4Pgn9sxaeIRToWSggNIx+
+	/sR5UQxdk1+5pN4+fcttgaBmII2wt9UHagzoT/Kzla35nfYb8lkaOqPmwBBpM50VRvYRwbZdTol
+	perWbBSY17hbMl+LyS51akRRf91W8mFe6U4bu9lzhbJ7oeAwm3A9QqcuD/oU3VISK8eKTygcwh0
+	wWRxVZ0gjJ1U7Jp5raA+f9fbRkhI5x2rKrCCVABRiqwDrun5+vqHgfTTL/EeRXf+2ZJfzmZ0tMz
+	aRj7HsDE48SxxF3BHa0wwXScPRxo9OMMizQTghaD2t7zH3IjwtoXhs=
+X-Received: by 2002:a05:600c:4fc3:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bbeb913aadmr33515375e9.34.1796385425841;
+        Fri, 04 Dec 2026 03:57:05 -0800 (PST)
+X-Received: by 2002:a05:600c:4fc3:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bbeb913aadmr33514865e9.34.1796385425471;
+        Fri, 04 Dec 2026 03:57:05 -0800 (PST)
+Received: from [192.168.1.99] ([67.218.237.198])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm161108385e9.6.2026.12.04.03.57.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:57:05 -0800 (PST)
+Message-ID: <619edf4b-b708-4f11-b5e9-03668e3a0c54@redhat.com>
+Date: Fri, 4 Dec 2026 12:57:02 +0100
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -102,78 +100,43 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-fastauto-v1-1-32ec8da5af04@exein.io> <20261128004417-GKB27669@kernel.org>
-In-Reply-To: <20261128004417-GKB27669@kernel.org>
-From: Thomas Roos <thomas@exein.io>
-Date: Fri, 4 Dec 2026 11:30:34 +0100
-X-Gm-Features: Aa3M54qJfB9efG0aMrxuhMaFfScR7rSbZ5zUCCzpGxskQhk-kIcXe9cxP3X1zV8
-Message-ID: <CAPgnmdx7hmLp7pQXGBZpivEdpCkYvVEjoz6dusnO-7V7NYWm5A@mail.gmail.com>
-Subject: Re: [PATCH] scsi: ufs: spacemit: k3: change to FASTAUTO before the
- FAST power mode
-To: Yixun Lan <dlan@kernel.org>
-Cc: linux-kernel@vger.kernel.org, "Martin K. Petersen" <mkp@kernel.org>, 
-	Avri Altman <avri.altman@sandisk.com>, Aurelien Jarno <aurelien@aurel32.net>, 
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/3] Add read-only SpacemiT K3 eFuse support
+To: Jiayu Du <duge1256@gmail.com>, srini@kernel.org
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ dlan@kernel.org, troy.mitchell@linux.spacemit.com, me@ziyao.cc,
+ aurelien@aurel32.net, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de,
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261129144250.3212056-1-duge1256@gmail.com>
+From: Iker Pedrosa <ipedrosa@redhat.com>
+In-Reply-To: <20261129144250.3212056-1-duge1256@gmail.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: _XDt-wpsglQwTsIHY52Lx1dNoaAQvJNDspA5bsQYXVA_1796385426
+X-Mimecast-Originator: redhat.com
+Content-Language: en-GB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-(Resending as plain text, the lists rejected the HTML version. Sorry for
-the duplicate.)
+Hi Jiayu,
 
-Hi Yixun,
+On 11/29/26 15:42, Jiayu Du wrote:
+> Tested on a SpacemiT K3 COM260 Kit. Both banks returned the same data
+> across repeated reads and five unbind/rebind cycles. Reads from the other
+> banks returned zeros. With the separate K3 thermal series applied, all
+> seven temperature channels resumed reporting after each rebind.
 
-On Sat, Nov 28, 2026, Yixun Lan wrote:
-> I actually do get report of this issue on YMTC UFS chip, but haven't seen
-> problem with Kingston UFS chip
+I'm working on SpacemiT K3 enablement on the K3 Pico-ITX and looking into
+the SoC thermal sensor support. Your cover letter mentions testing
+against "the separate K3 thermal series". I checked the archive, but didn't
+find it, so I wanted to ask if it is going to be posted upstream soon?
 
-Good to know, that matches what I see. I only have the YMTC part here, so
-I can't tell whether the FASTAUTO step is harmless on other devices.
-
-> Vendor provide similar patch for this, but I'm rather skeptical on it
-> as a proper fix and ask them to clarify with IP/UFS chip vendor..
-
-Fair enough. I'd be glad to hear what they say. Could you keep me on Cc,
-or forward their explanation? If it turns out to be a PHY setting rather
-than the sequence, I'm happy to test that instead.
-
-> FYI, I'd expect to see basic UFS patch merged first, then we can address
-> this issue separately. Besides, I do have several boards on hand, but none
-> of them shipped with YMTC UFS, so need someone to help reviewing and
-> testing the patch.
-
-Agreed. I can test anything on the CoM260 IFX with the YMTC
-YMUS8B5TH1A1C1, both your series and later versions of this patch.
-
-> I'd prefer it iterated as a separate patch on top of mine, thanks
-
-OK, I'll keep it separate and rebase it on top of your series.
-
-> Just curious, is "HS-G1 rate A" mode stable without this patch?
-> or any specific change needed to change to this mode?
-
-No. I re-tested today with plain v8 on 7.3.4, without this patch, and
-limited the mode by editing the UFS_SPACEMIT_K3_LIMIT_* defines in
-ufs-spacemit.h:
-
-  HS-G3B x2 (default): link lost, PA_ERR 0x80000001 and DL_ERR
-                       0x80004000/0x80001800/0x80005800 in a storm
-  HS-G1A x2: link lost, DL_ERR 0x80000002/0x80000001/0x80002000,
-                       PA_ERR 0x80000010
-  HS-G1A x1: same as G1A x2
-
-In all three cases the error handler does not recover the link and the
-rootfs on UFS is never found. My statement in the commit message that
-HS-G1A works came from an early bring-up with additional driver changes;
-it does not hold for plain v8, and I'll fix the commit message in v2.
-
-With this patch on top of v8 the link runs at HS-G3B x2 FAST with no UFS
-errors, raw sequential reads at about 1 GiB/s, and a 256 MiB write and
-read-back matches.
-
-For what it's worth, the SpacemiT U-Boot on this board already brings the
-link to HS-G3B x2 FAST before Linux starts, so the device itself is fine
-at that mode.
+If there is a public branch or an earlier posting I missed, I'd be happy
+to test it on the K3 Pico-ITX alongside this series and provide a
+Tested-by. Otherwise, if nobody is actively upstreaming the K3 tsensor
+driver yet, I'd like to pick it up and coordinate so we don't duplicate
+work.
 
 Thanks,
-Thomas
+Iker Pedrosa
