@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358228;
-	b=VDOMEg42rxe5cN4d27O5gylWfd19I0mNB2Ef/Ra98Pf4pPzn2RKD/E/usCUXfBvoi34d
-	 Vuu4QLdqvpCKTbRc/5ymbr4P13agQ7NchvyIf85wGA/LtuvabxjKAHZGCyLPuvM1HKit6
-	 JiNOsRxdY1fmO7TjetGkZC44zrgs3jP/HKiIts9nOeHE/V80elpYxj4b6jO67UEGfV64k
-	 6H0K51OLffLmZEYBlZD6G5AmtPoNDN0q5UBjP4641oMgC3V7/WWatdYgl/sRVhRUrjDOt
-	 sh/pRPq2Ft8ZvuO19totorchYxEPLUWexsRI5j1iqsx+xF1DLxLSIxLkxdprRNpM6gg==
+	t=1796363584;
+	b=VN0ZyNACFJHaUus5MY7cfb425CTXfEJfO3Z3U2xKnJQBM2lmlbiHnKqDtC73utf5aYeP
+	 j/qRm7PvXtUs1QnLjKOURyYMMB3CyRfKs5oBcsqB3894/pcFTxki+6Dcuu/wp0Hx7wLxC
+	 hhCLXHiya2RZC3GehNK0Zq5F9VCeVevE+eihaLVwjm2CrZl+X8H6kjmzYnHKsKEd6OC4w
+	 cuRHXBhxd1oLwcwpWdMFguKjf86vx2oNCFdl69YCrDoT3UmOZI/zWsoSpId+uTMggXs6U
+	 CYbnjNWw5eyLObDa8sNZQo22O3CBovEC8pbDqfYLfHnumU+nHnQE4+m2FxUqn1JT3eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358228;
-	h=DMARC-Filter:DKIM-Signature:X-Original-From:To:From:
-	 Content-Transfer-Encoding:References:Cc:Mime-Version:In-Reply-To:
-	 X-Mailer:Content-Type:Received:Subject:Date:Message-Id:
-	 X-Lms-Return-Path;
-	bh=IcBG7sVgix9Aew2bFhL+3y/psEMeasUxyjyNUDAijck=;
-	b=MNGXfTt6BbL2kdywco0nDqURby1lqmes1Tx02WW+GSBcpSY0Sy4rHnfxIldFerK9U0oD
-	 X/3pNp8Km0GLyNYcHQNyKqizoCvBAPStqdsyCdfLd3rEFqv/X7zihcOV4dDqZ7APs/6Zg
-	 yIKO56m0vHJ4RpK6VX+ZZp4TNRfcZwkvauKYR4fSXU5jDE+bB7PyMWedTnSF/mcFV8zZP
-	 3fRnXQskDFxwm57KWUdaMORJLA8lIhKYxafQBfgScNb6fKAYmfvCGl0is3KGFdiJv/mv9
-	 8vXFfRsOfGWL51Bbxzl6IUvYr8wgy6r2kiLeQcvBXS7eK7VqMoBhkhactyxDDpaqsnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363584;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=3ZCiF3aeo/VtnUY4++QXd8bch07d+zFmp1xtu10LGEQ=;
+	b=IuiLCUIqd9We4+uhutFJnkbvSW20cT74N2AJPK/cigJx1HTT5r9QGndGMVoS1+K+nl8J
+	 G6iqOeZdVNkQmm6W8XF8HBzyPZzKLO5dhrlhFBBU9yNRDkzr14dTBuJV39wHdtBbtFLli
+	 ZKF2yUNLOYu9sGAHhcwXmh/FtAkdXaGL0ukzuIqNloS/zgLVKQRsJWtjZGVCDmWeKheMX
+	 ShHUMO6tekQmWYuAQw51cx5Tmvl+AsIFZq3ulK/gQL5NeSaw0MoSYi5UhO4DNUaeapMeo
+	 M0qcYDm2Y7bmYB6mQsR6CLBxvyfPNKyKENGElmXq9zrLHfthlY5NwEoErlVlcjQGsmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=deepcomputing.io;
-	spf=pass smtp.mailfrom=deepcomputing.io;
-	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=kj6wHnL2;
-	arc=none smtp.remote-ip=209.127.231.39
-Received: from va-2-39.ptr.blmpb.com (va-2-39.ptr.blmpb.com [209.127.231.39])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=GfvayfR0;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937B8606A335
-	for <spacemit@lists.linux.dev>; Fri,  4 Dec 2026 04:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 937B8606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EC9606A322
+	for <spacemit@lists.linux.dev>; Fri,  4 Dec 2026 05:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67EC9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=kj6wHnL2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358218;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=IcBG7sVgix9Aew2bFhL+3y/psEMeasUxyjyNUDAijck=;
- b=kj6wHnL2IpUxzYfryly+audnnbl0KujIvChyFC7LkL21ycUHrxVauQMMTDELu6i7E78p5J
- fMmrGiNFPxXrlCio557uPfx43Ey9eyuosa1V3SfLE78aUQpl/sT2z2rGWK0nUZ6DtwfAvy
- W3eagwgCLBAVe6Q5R4lQtBMib2eRcBHrGTz0RUr9MebGdMGi9KpGCxswuScIw6kEMQaCTi
- TACDrNxMla4OOwjSWIuWUwGR98IhaWBqZueMvvN3au7qtFVDJjADi3GMZtOn/lx0Ugi9ff
- ew/Ryln0zmoizVc7xjnikrgb9w/dx4/M4LEUCe6hjmrXKioHi9sivPOpiziH9g==
-X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
-To: "Conor Dooley" <conor@kernel.org>
-From: "Wang Yang" <yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: 7bit
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>  <20261118085742.1817536-2-yang.wang@deepcomputing.io>  <20261118-backdrop-scrap-1bee34e06336@spud> <av4iWQb33bya48G1@aurel32.net>  <20261119090553.1886090-1-yang.wang@deepcomputing.io>  <20261119-defy-stumbling-72b230220a49@spud>  <20261119-celibacy-parole-87117f5578a9@spud>
-Cc: "Aurelien Jarno" <aurelien@aurel32.net>, "Yixun Lan" <dlan@kernel.org>, 
-	"Benson Leung" <bleung@chromium.org>, 
-	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>, 
-	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
-	"Guenter Roeck" <groeck@chromium.org>, "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, 
-	"Palmer Dabbelt" <palmer@dabbelt.com>, 
-	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
-	"Sandie Cao" <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>, 
-	<chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>, 
-	<spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
-	<linux-spi@vger.kernel.org>, <broonie@kernel.org>, 
-	<yh_chung@aspeedtech.co>
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=GfvayfR0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796363518;
+	bh=3ZCiF3aeo/VtnUY4++QXd8bch07d+zFmp1xtu10LGEQ=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=GfvayfR0Oh2Uki54CTkmv8ACVpO+DOl3DSj3SDesZxwzZINHw3tPl2sNqAvI5m98w
+	 XlRMbMDjJMC1S1BKw2796wpZ/ZY0Of9AnA8rZItNj4VKiZwvQxkTO3ExavyOBlxwma
+	 3jql6wtObVzRW7mM359IC99iGxEOqJjQ5LtVncnA=
+X-QQ-mid: zesmtpgz4t1796363516t6952531c
+X-QQ-Originating-IP: /c27nn0+7eIH3FC0LwZiUjuuA22jjSy38VG4la8FalU=
+Received: from = ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 04 Dec 2026 13:51:54 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 14384927089775533966
+EX-QQ-RecipientCnt: 13
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -72,43 +59,81 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <20261119-celibacy-parole-87117f5578a9@spud>
-X-Mailer: git-send-email 2.43.0
+Content-Type: multipart/signed;
+ boundary=5ab21c831eb660f35389a4487051f4e5b743a356aea7f64b80ab929e209f;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 05:51:53 +0000
+Message-Id: <DNBPPXJ9EX1J.KI844SAGT596@linux.spacemit.com>
+Cc: "Yixun Lan" <dlan@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>, "Paul
+ Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
+ Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Troy
+ Mitchell" <troy.mitchell@linux.spacemit.com>, "Icenowy Zheng"
+ <uwu@icenowy.me>, <linux-pm@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>
+Subject: Re: [PATCH] pmdomain: core: connect consumer with supplier via
+ device link
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Ulf Hansson" <ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <CAPx+jO9+5r-1Qes+euXM+vJY8MhT0dMhw-vYj=Z59KONjj0f2Q@mail.gmail.com>
+References: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org> <CAPx+jO9+5r-1Qes+euXM+vJY8MhT0dMhw-vYj=Z59KONjj0f2Q@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: NyPaQtJYQgeoCXeIAm6U7UINnbF/W7kAjpJZsdBFeGCnMdG4p4eki+2v
+	QfzZIIPhAL8t4+ichNz1PsCAe9UHXA5P3T62Hq6H9vh9TUPTt1utgmr4gYnKBKZBv7wvAeD
+	cvNstuLNJv8yOqjWtmzkDCcw9+RDAGAPimfV/u55o18Y0N4YGnOeui/S1OC10gmY95UOGmD
+	E1RYrzdGfmG3J6iCLE1odf4YDsUmkFBqVAmyoFMg2rhoC27ytx0dMlM6J/fJYdlV3bZblgA
+	bk+7I4yPR/we2/jse+ynRBQLperN+sd8Pf+Ue03gw/tmrXYOcRIPtF1L63JbgJnwUXjEZcX
+	thI6H3kqQuQm4E1xAKwGbmh8bvh22KCxheHAfFY3pZ1Q1WkhrHYZuC2omB4lJvw7CdNlbDk
+	mCxALVSWoOSDsHlROS4V5QdJrAQZUv/4CFHnAOPcpFGrQhIye4XLuaN9vaVwnAfq92aRd6s
+	OCqyedizxdU3reLYrIUUG2cwgI/wQ2d+vELAvK1qOlk+4fv+xh4ZbFg7U0v1vXyolNYOugJ
+	WlW4CyMrZ+QVXe16ElG8l8jzmSUyuNcHOpdJ+Zvd0zVyNFHuxY/+zL6u47o56Pt6YZjxJ6k
+	UJFreC9VTIzIRCMfhpw/WomZItVCXP2XNMnqKG/zGFpiaK8IhYP1C4JPMSkjLdHxt1ZkCmn
+	4tLGVi+tjvXIh57t+mCo/nq2tDAgwVNc0LUxiPqjRkpvOy6p3Tv4SKmD8BNiE+GZuiw/DET
+	HlPWxnEN61fQndKKnXjZOvzR3ZITYEnkhSH/IjqhaNCYHBEmlofWFocOqQFpz2V8oP4hMNl
+	3sxZOt3o9PzOShow0uuWhznmTS/B6DdGzaBKeAwEKuEXGCbqYYoDJu7D8lrOTQ5EzkV1u4K
+	nmdT5Os/WY396jK2wnYF3eORrSEpDDotsz4nyyhmFGsQ2P2x0wgqUtSmFuo3RN79q56AkVs
+	qMGjnEgHHTCGYzmeZsYrIPsRLRUAuaEBmhOrXmofnMjfdOiM1bRB3U7VI7Ixbeuzsh4Cr4N
+	8fZHN74swsN1Y441GeF6HnSvpBJ5BS74fr5qjRsVXiQJiKtrb4jvf0PSQtLLTl2sa+7/Lum
+	w==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
+
+--5ab21c831eb660f35389a4487051f4e5b743a356aea7f64b80ab929e209f
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Received: from ubuntu.. ([218.17.141.187]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:23:35 +0800
-Subject: Re: [PATCH 1/9] dt-bindings: bus: Add SpacemiT K3 eSPI controller
-Date: Fri,  4 Dec 2026 12:23:28 +0800
-Message-Id: <20261204042328.2985592-1-yang.wang@deepcomputing.io>
-X-Lms-Return-Path: <lba+26b124048+c038be+lists.linux.dev+yang.wang@deepcomputing.io>
 
-Hi Conor and Aur=C3=A9lien,
+Hi Ulf,
 
+On Wed, 2 Dec 2026 17:09:44 +0100, Ulf Hansson wrote:
+> > +       device_link_add(dev, &pd->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
+>
+> To properly track the consumer, we need to use base_dev instead of
+> dev, as dev may be the virtual device that is created when attaching
+> by genpd_dev_pm_attach_by_id().
 
+base_dev makes sense, but the consumer is then unbound from
+device_del(&pd->dev) in of_genpd_del_provider(), under gpd_list_lock.
+A consumer that is itself a genpd provider takes that lock again in its
+remove, e.g. imx8m_blk_ctrl_remove() (disp_blk_ctrl consumes
+pgc_dispmix on imx8mm), so unbinding imx-pgc deadlocks.
 
-Thank you for clarifying the terminology and for pointing me to the
+The return value of device_link_add() is also ignored.
 
-Aspeed series. I reviewed it alongside the AMD host RFC. The Aspeed
+--=20
+Troy Mitchell
 
-work covers the BMC side. On K3 the host needs a CPU-mapped Peripheral
+--5ab21c831eb660f35389a4487051f4e5b743a356aea7f64b80ab929e209f
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Channel window for EC commands and a way to recover the link. The v2
+-----BEGIN PGP SIGNATURE-----
 
-binding names the Intel eSPI protocol explicitly. I'd welcome your
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxJU+SEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC9lcAD/ddN7La8vYHMI
+5qNY1KQt5+6zJIBXqeW7/Jnyth0B+d4BAMMlfvVgoi24jS5jJmXIMXlPwGUpoXLN
+i/DszRYJMkgM
+=Z/x9
+-----END PGP SIGNATURE-----
 
-thoughts on which host-side pieces could be shared.
-
-
-
-I have posted v2 and would appreciate your review.
-
-
-
-https://lore.kernel.org/all/20261204042112.2985112-1-yang.wang@deepcomputing.=
-
-io/
-
-
-
-Best regards,
-
-Wang Yang
+--5ab21c831eb660f35389a4487051f4e5b743a356aea7f64b80ab929e209f--
