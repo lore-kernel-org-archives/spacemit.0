@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376391;
-	b=FNbU5b8aK1V/FeeJMMS51aC8iGFAfUTIuu0ODmWougdyAkhZ+J+2D7hv7UtdeznEWYbx
-	 cKWyopXJs+ox3hfgaagB4tYG4ArcDRZuaEUzcx91t2kfOFcmXYi4YN5rBoZ/Qj4k8cc1o
-	 aMjbiziunJfxDOsEGB1p6Gkaks9IZarSdGMQXpT6tfDsKBFk98DGzjLeh/zI4kMU9HdRX
-	 m7U+6Sn4Dhh9jMpT2ejoNtOXBW5rSTvxKamfm0woI2LH8P7G4rLfs5Z8Kp5X/kcV9Z1B0
-	 kWWmRy3+9JbA9CTyyIWn4BPiBMbPi5E0P3gZ1EwzahzpRsGIkxUxHFEeUgGYXy4YjKQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376391;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=6JUIWWmeF2U5RHAhOU/Du1tZjzA78ucXwib4OCXFnOI=;
-	b=DzkIQO7V2H4s99U74OJew6UJ68nbRimxn8kxYJkbg/yyI8Ae/gdM8rqC+XO9NXvFbZ40
-	 B+BvTIhcIReCFqCwczMvUfDBCp8cTNe30rzeN5FgvM7sxfTuFdzaGIUt95Jy5PJiBT/5p
-	 KXLSvM2VVeusZrOLO8Vtqk2dqmRul7uy0OeVpEAQsrQvhD60MsNF982b2b+dGs+kIX1yn
-	 kaHvp2Q+PgxYvCtHux4NjyHKgsmVZ9+WGEUJfoZRK6ssMyh+sf44LWz9//kXPCxXxhD/G
-	 AzpRszXBjQ8wB2Y+1IOr37U9cMbgTfbzmwHufqw9H500XiSsMdFS4YbbE9zEv6bqPhw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=enAzRPGe;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fc2UD2Js;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796380247;
+	b=c3YKu77k9bPHPk+vaE3IYz4RoH9rD94cthywrLTP9qBUoDljLLloXQfzkXvKlXK7kD0X
+	 wY3CxvGnA96CqyBeITSBOyGjHc8SxNU6yQpK0XLT7JqElcpJlOxWx3u5uyuLmvFQ8NvBU
+	 ozGBAn4KGoHZWhKYUCl6CBrtMjol8qm7mG38/jy+wLsdyY9Tdh9G//nLisx/IPcXrjrhw
+	 eGi+h/5jtyrs3qChlz9RuPKLm65NEB2eMHknMaA/UPMKfj1d7nohecFMoVkS/lFIT0PJ5
+	 /9wM+X2u+YkXb6fNQj1MUm7PKjIwD62+WcEU1dNAe6/EK9hJgRt9s/sxZiSpAStbVeg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380247;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ZkqTDjEnZXtoniVOlvnUdI70P1kifhMUdHrWziNZLiA=;
+	b=zizSF67QA/VqS3C6Qqa3BdnAE6AuBhVsDZsesu94MzxbiQ9OEBdQRNuL7gBd7F4juPxp
+	 EW5th6WycfLLVyY9rXKo844Q1ogmgP5kmwmxsE2JIBu0ReurQ6P8+Bj2GY9PTe8RFmTKz
+	 mv6RBOS3V+4wG259Ft05xwgM0Jhm4oUsePBJR4Dlao4lOWtiq+XmbUI7idDmd0NeOkNyK
+	 JuoEZEv4VALtr+gves/vN85TW/81fbdA4sw8Xg7BQOkh5RlDWc0G146Qzrj8XzHuUkYuc
+	 Xi54rHJxl5UCNaU6xvQXHMUc5BzQxkj1UKaIr+XGGAk4yl7oc6ApL8SfBK5SwtW0ZTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=exein.io;
+	spf=pass smtp.mailfrom=exein.io;
+	dkim=pass header.d=exein.io header.i=@exein.io header.a=rsa-sha256 header.s=google header.b=WCKEadOQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C10606A32D
-	for <spacemit@lists.linux.dev>; Fri,  4 Dec 2026 09:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C10606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7386606A32F
+	for <spacemit@lists.linux.dev>; Fri,  4 Dec 2026 10:30:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7386606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exein.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=exein.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=enAzRPGe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fc2UD2Js
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GIYB232933
-	for <spacemit@lists.linux.dev>; Fri, 4 Dec 2026 09:26:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=6JUIWWmeF2U5RHAhOU/Du1
-	tZjzA78ucXwib4OCXFnOI=; b=enAzRPGezS+ZrnRLtWbbRTGblLtq7jBwNunwzz
-	Sr5psqkuctMJVNT0mnEgVkkGJ8VGPkbl5fwh/oC3cCpWT47+Oez05LwS8Ipja0sk
-	SAZyrEF2hf7YTbgHkNs3aVgG1npfhLZDY9SIW7n9H8JyqCJcMYSUJFEI3R5VaTJd
-	gtOJ3NfkkSv8AIyUDTa8TC+OGfvspjJ9aIn8dQhueOPNEDfB96p6lY2pMIuhD/Pi
-	mmiz6dOKygRag+0LPaUotjFI3h7ytumRnuSUSBa4eB8GJZF1f8bW922R08mXuavF
-	X/WHleFOjgUkY1SwCuSLKWuz4DiJag6dvBfXanjpOmUfkStA==
-Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7r0pxv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <spacemit@lists.linux.dev>; Fri, 04 Dec 2026 09:26:29 +0000 (GMT)
-Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b4e8af48c8so10960827b3.1
-        for <spacemit@lists.linux.dev>; Fri, 04 Dec 2026 01:26:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=exein.io header.i=@exein.io header.a=rsa-sha256 header.s=google header.b=WCKEadOQ
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so1120702a12.1
+        for <spacemit@lists.linux.dev>; Fri, 04 Dec 2026 02:30:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796380245; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AEYDLxll/JHOYnJvYX61dx5/MsuOLyvLIYfuSY6UxuTp3tObbSs0SkOnTstUyBWRJE
+         vtUCzBxOaHSia5sP3j0IQ/UEMM5t6oDo+0++LSfQn70togS0c146r8kIGTlGak3ZCb+N
+         Mda924BzOVfoXxlekHd54ep1q6+C2vpxJsrUrgXZJQM1Eu48H3nykUz/lNVWn0S8oYps
+         2utn6VIvvIL07/I5Sa1/erMkyRJnqB7Hq5yEZ0Ca+pbx+kVikmqu0J1gqOM8cmeqQq5t
+         MxJwsIq2/v6LEewP/GiDHq9hTfGiON+OVmj5k/3B11wfxvImqFQ73rDpyAdCeKK5qkIj
+         1/tA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ZkqTDjEnZXtoniVOlvnUdI70P1kifhMUdHrWziNZLiA=;
+        fh=JdNaYL0r3FhNxTUKaa/fUAT6Ya7trnKgwJusxsOuehw=;
+        b=TRbJU0aorKCIGNBMVITtw1CSGIy27B2GixJgOdSkl4bHZlszylNRlyVO0+uMC5DWeU
+         3owIFyVGiE16v8QoGbWQKv8AD0d5IIN0Og4O3Iejl84l7G4Z9ibt+O0kfOUujfnrt63E
+         WQ6hN9wr5bExBlNMFTUNPCV8N1k26FjtM+ZupFuswE3xMDNJmUBzByrHE4F6MRVtJkni
+         PvMf/pIcNLYtp4B4iFUsZIYsj1G8dlly6ts5hDPN5Z1dZovesjfEy+Ae29x58IJBn0X/
+         vQ6VdOL2HcZ9WjHFwPgN6rUD+GJjqtP+VPg+OeqyNOubv8tmMTkKrVTAeambR4Mo2QJU
+         G4EQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796376388; x=1796981188; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6JUIWWmeF2U5RHAhOU/Du1tZjzA78ucXwib4OCXFnOI=;
-        b=Fc2UD2JshzfoT62IQ1XPqlsfccP4+lr2FtjoQyLYuWvyJKVc22J9CdfSe6a/72lSeC
-         bLe0nQqKYv5OoypnkI7xD5Hw+C/bDCPfwSJs42qAC1SjF/1QxcKGzXTGUwmSuHWl97+3
-         IvnqN7OQ4ajn+tsEe0fV1M/lbhnb2aRQtYXT4tLUZi8Upel+ikOF12/QLpgJ9VQuP5E1
-         4IAnHPpdEGKxuSPHJzPjObtxjR+kA3SreNkbFVoPMWPm9DU5w7hf6B5In5aUm+xrFea4
-         XMY2QmrrpTYZLXmDxx4Z+ffM6Ka59z7REbP011s/oid/g9HkT0M+BflRrnJDaCFkPGTZ
-         5vuA==
+        d=exein.io; s=google; t=1796380245; x=1796985045; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZkqTDjEnZXtoniVOlvnUdI70P1kifhMUdHrWziNZLiA=;
+        b=WCKEadOQgHw0QI0+UMjCDY3BJQxKtzaxdjoEo0Z9DX7lD2OYUM35YaCVE4dRULszNI
+         niVuqSImKIIyDs/vahDlz/sVECa0K7GVHWfVO8LVzLm98WigSjvlLY2E19lPs/0Y08G9
+         Vl2qJFAnLBK6vYHumaCaFEddtO/gEonB12meY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376388; x=1796981188;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=6JUIWWmeF2U5RHAhOU/Du1tZjzA78ucXwib4OCXFnOI=;
-        b=plu5PAjZ8yPBS81WtCYG/AvoOnnd+e7Za/cABr4DY7YYN3ychQRKIlVQkJ6w0PE6WU
-         5nYCeIFNOH0rkRYz7U2vu8kkebfGNKX31VAsUbx0sGMFLrfonye5LKDOymT8XojbccNm
-         WScoXu5QiLrlqq9ZImhvpZbAZKiA/gdhKin1XvxDLcLOaCUtraqZcykIFhkns01Q65uH
-         TwRpBd0fIVkHUQtUnO9l6iR+p5rs2Wkm3Sqfa8IqMaSpNgz5B3cVTJr/TsNPqbeAj6Ie
-         lpGiDPkTEM5v/WXc7dcKoIOaJU3LYSTewRhCOVDG4hRBg/GpQrk3T7AB+8md823hPA4y
-         AX8Q==
-X-Forwarded-Encrypted: i=1; AL+hErGQVvJPRV4Y7y8BgZen6zdhmojGyh/qub1R8f5xucxqnSsbdiOZY3f2a9QhPDrneTIE76GK/m03Yg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFTXPhGTauhFd8vO/urRBcG3Jv9nDP12j6EgcV8UP/8iqw7yCkN
-	eHvBiMwTBFDU1v99f1NRJ/LZjfWmd0LediN/z+C54cDUo3mU0rhQ1Eu5XPBhl4JRzjXAJM9zAwP
-	ox4L6AfGUan30kLkW9xMbKcR0oAoEjRIl12NmbgtWR8ExIfqUt+UKarF1hzG/MPS/ixwwt7bQhT
-	U=
-X-Gm-Gg: AZFdTZeyfzMFRgt/JpjU0lhdPHFLxDD+tTNAEU77KNs5DcIEEXclD9X1CVQ2ryTDOoz
-	8ZMhwBIbXqnJ0skVdSotshSJgidF46rwCvTPtjM9VXgb1E6OOZKmEehA3j9Fqi5wB06nqm2Uo4y
-	wjnvXNWCcAbOdn7EnNzdqLY4cQcGL459QD1ivhcVoCH8DuTaGPVkFAHhT1Q4TY0rlQVTaWTawhp
-	5qk1ohLjUmAUf/YjH6Aig58DhX5n1nt5VMmNOI9DJxZrNtyxGD0DmO0xHjKctH2EwFZczLV2iwq
-	BwMKexnGn7tRtp4eJVem4ggz5vmrCrjMu6PLU0e3AKD6nkSvBgcsZ5U6YR3BBtIO0D1sjk2g1NV
-	OmQimuHHPXV7CLQGfK9XW24SEOcPKlER2kngAodLayzE9JIrAKpdofSl1SzLqSB06V8YAw/QacZ
-	BnITktLIChow==
-X-Received: by 2002:a05:690e:138b:b0:67d:bd3b:2887 with SMTP id 956f58d0204a3-67f6ec69dcfmr874799d50.24.1796376388104;
-        Fri, 04 Dec 2026 01:26:28 -0800 (PST)
-X-Received: by 2002:a05:690e:138b:b0:67d:bd3b:2887 with SMTP id 956f58d0204a3-67f6ec69dcfmr874781d50.24.1796376387502;
-        Fri, 04 Dec 2026 01:26:27 -0800 (PST)
-Received: from localhost ([120.244.9.50])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2da22sm872201d50.23.2026.12.04.01.26.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:26:27 -0800 (PST)
-From: Guodong Xu <guodong.xu@oss.qualcomm.com>
-Date: Fri, 04 Dec 2026 04:26:20 -0500
-Subject: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI node
+        d=1e100.net; s=20260707; t=1796380245; x=1796985045;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZkqTDjEnZXtoniVOlvnUdI70P1kifhMUdHrWziNZLiA=;
+        b=n3MkkunEPM63IrBB/QmY/Qsaq+rd+D5t4kxOzyA81qAIV2jds9S/Qg7OeaO6mzFjZ0
+         GeB1GFTM43F9RIV2XMfb3mUNJ3qJBFX5l59afSCULHdx7729jpQQRlOsRBUN0s/akquz
+         wqipyepjEzfZWkRIfGwKc18przEHM6JJ/fPelYw1qQ0c6X16YxiB4SvOd0P36dP5+es9
+         ugBFIPH2SJQtcZjbanCGOSPUWsCU8C3K7PJEJXEhlizcAUy89zlDK2yN6xG42GdE53ce
+         oEVlq1i2WVLwJX9m7YqCaI8S3vAmABFnU7FAvQ9QU/dhx6GF2AT0g+IF+LgXrtAmiOPu
+         UKlg==
+X-Forwarded-Encrypted: i=1; AL+hErHu9NX5H0MeYzAC2bGm09wYh24ODmhynKA16DX/ufRayqKoMDT/PmNeSIBXksMdK+AwgcmwhX02hA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+LJ5qd+YQYJlbDUvho3vW0UNc7DbapDCWG0FdYPBDZ7B9ULao9
+	hiZUdQ+tmfn3JTH7XOPRX7Tebkte/qk9xNBqeRWl0y4tvDMc+oS9Ntp9Yu0zgLyXQPfnRURCX8s
+	9LfEfoDETmgjCTD0NuBtv/D8qtJjJw3WH2LMsHWuL6w==
+X-Gm-Gg: AZFdTZe9lhK47U1yoihfP4mmZ581q3G4mQLLYKlB0z17Cz/vfkD5vuU9rr6ose0Z337
+	eAOGJov64GLiK6gq+hMxOv3Qy5HhffPK+05Gyh/3JbvJ5dAvhwQtQFPsInIFJaaSOfE4aX22H5L
+	Zny7KHJpqL0ZLC8GWH0lCXJm+tuhm9OCPihX3b1YNmlPkmmV4eooe+3N2DAowuLXiOBWWqbTMGa
+	W649vsUwQxoBy/3Man+nn0nK7/Vc2gWqB5LUxLnOCeNycmbxLOsnQla7YEF9/MhTWgCf7Dh5x/s
+	kQ//CTxATNbNFV5A9psvAd7Ou+rxaluXvajL4JbUAiKsatYpchHhaRQhsVX7K9TYqBsraFlJf5A
+	crJiTxoMRVvhnA64JDaQ09g7K8eNmSYLjW6tldqeq9bZyPlVghM7i6b2YNQohWUz+zlOzBm4dLM
+	SRQurnuN6JtpRMCso05gLEmU/H42nPWxoDOEz1npglm57rMCvb04PUzVBFpFgtMXUFqVW0E/HRq
+	ALEHIOeAg==
+X-Received: by 2002:a05:6402:4441:b0:6ba:139c:47b2 with SMTP id
+ 4fb4d7f45d1cf-6bcc11418b0mr1035877a12.25.1796380245078; Fri, 04 Dec 2026
+ 02:30:45 -0800 (PST)
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -115,151 +102,78 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIADuHEmsC/yWMzQqCQBRGX0W+dRfGMbTaBj1A22ihzmfdCo259
- gPiuzfV8hw4Z4IxKg2bbELkU02HPkG+yNCe6/5E0ZAY3vky924p10LCaGL2UglqdXOjkOvQraq
- KhSuRyntkp+/f9YD9bovjX9qjubAdvz/M8wdZ4ZJVfAAAAA==
-X-Change-ID: 20261204-k3-dts-sswi-disable-ee9df877e306
-To: Yixun Lan <dlan@kernel.org>, Junhui Liu <junhui.liu@pigmoral.tech>
-Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-        Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
-        Alexandre Ghiti <alex@ghiti.fr>, Anup Patel <anup@brainfault.org>,
-        devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-        spacemit@lists.linux.dev, linux-kernel@vger.kernel.org,
-        Guodong Xu <guodong.xu@linux.dev>
-X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4393;
- i=guodong.xu@oss.qualcomm.com; s=default; h=from:subject:message-id;
- bh=6E8dDl2m0AMJ4VEXHimE3VFxhQbiSggAaAC+QH+YKg0=;
- b=owGbwMvMwCXWtEl1Z3CGpCDjabUkhmyhdrvlD878dyyRbJxTIPzVk7XmIFeKY2pLwv8NDGcEY
- t61PlvSUcrCIMbFICumyHL4aEv21lc+0b7POX/AzGFlAhnCwMUpABOZvpzhn7GjXRULs+BzlbZ3
- +g0hcyylN/ly3Jbw116VeLMgsLZkFcMf3ujPW++zflk6IWR7u9njiNztDG2hsoeKjWfMu2w58WQ
- 9DwA=
-X-Developer-Key: i=guodong.xu@oss.qualcomm.com; a=openpgp;
- fpr=90B1DC3DF0BD10FD1227BD6344F254AF42F143EE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzNyBTYWx0ZWRfX5E0eALeJ9GMa
- zZ0prXTfA1GjBjDtoEDfMAyZ/ynXWS1c+xMvHvDVGXor0/tqVFYehF2FmnaX30RRNbiqeeFyU2q
- 7aBhwGhm23lDD8dNPHD21d5aD4D2sCY=
-X-Authority-Analysis: v=2.4 cv=bIaDs/+Z c=1 sm=1 tr=0 ts=6b128745 cx=c_pps
- a=g1v0Z557R90hA0UpD/5Yag==:117 a=38Z97H8LnFdPCfNg/9Oelg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=bDdBU3oEAAAA:8 a=EUspDBNiAAAA:8 a=Ndc57xQYtFYL8CYtHEoA:9
- a=QEXdDO2ut3YA:10 a=MFSWADHSvvjO3QEy5MdX:22 a=DN7SgORnOiO7RqxRx1GC:22
-X-Proofpoint-ORIG-GUID: MY0hT7FG14Kh0IwB7msttJ4drpGptgyr
-X-Proofpoint-GUID: MY0hT7FG14Kh0IwB7msttJ4drpGptgyr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzNyBTYWx0ZWRfX7PiBIq90oJRr
- DAldBr8Y513nD0fGHe98W1FI63Gg5LPt8j9lfzZeeJbhzBga2K2Tj+cCSJDVRoxay29hwDRKkSb
- jcjzYVIXU8hmBIX+sVp848eUTvfE2Pr/z5a1rzZx6QPkHCLMOlpqG6BhuC5CN4OGGDfT5EBHEQ4
- yqA1IF7RJbkw/BwHc7RHg2gIFIPaqpejpEaLvfpslQB7peZNtodB4MMKOkXp3CM5A05TV3xKObM
- subbdGJxTA4DzkhHDoBZjjpv3YnBq68mr7x8ZTqCc3+Q78BAA5Bj5zQ5rY0DTGBTKd3lWjkxiFL
- Pea5jr860qJUq2NmIKJcc/pOz28QbBNGv51kjjikXHDrJsN0wwfQCCi0OGOreOZwvcHml2OlS99
- pBEhN9I9Az9cUKkfsjnvz38D3oBV5TMp0q2QiC0tJadm2Rz4NObgjjZzwj2CMU8ldr8K/tZ+eXw
- Ei2a8xJxQVouhmuu1rQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 adultscore=0 priorityscore=1501 bulkscore=0
- impostorscore=0 malwarescore=0 clxscore=1015 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040037
+References: <20261124-fastauto-v1-1-32ec8da5af04@exein.io> <20261128004417-GKB27669@kernel.org>
+In-Reply-To: <20261128004417-GKB27669@kernel.org>
+From: Thomas Roos <thomas@exein.io>
+Date: Fri, 4 Dec 2026 11:30:34 +0100
+X-Gm-Features: Aa3M54qJfB9efG0aMrxuhMaFfScR7rSbZ5zUCCzpGxskQhk-kIcXe9cxP3X1zV8
+Message-ID: <CAPgnmdx7hmLp7pQXGBZpivEdpCkYvVEjoz6dusnO-7V7NYWm5A@mail.gmail.com>
+Subject: Re: [PATCH] scsi: ufs: spacemit: k3: change to FASTAUTO before the
+ FAST power mode
+To: Yixun Lan <dlan@kernel.org>
+Cc: linux-kernel@vger.kernel.org, "Martin K. Petersen" <mkp@kernel.org>, 
+	Avri Altman <avri.altman@sandisk.com>, Aurelien Jarno <aurelien@aurel32.net>, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The K3 has two devices that can deliver IPIs for an S-mode kernel, the
-IMSIC and the ACLINT SSWI [1], and the kernel uses one of them. The
-IMSIC node comes first in the device tree, so the IMSIC registers first
-and provides the IPIs.
+(Resending as plain text, the lists rejected the HTML version. Sorry for
+the duplicate.)
 
-With the SSWI driver built in (CONFIG_ACLINT_SSWI=y), the SSWI probe
-then fails on each boot. On a K3 Pico-ITX board:
+Hi Yixun,
 
-[    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
-[    0.000000] irq_aclint_sswi: interrupt-controller@f181c000: register 8 CPUs
-[    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-[    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@f181c000 ((____ptrval____)), parent (____ptrval____)
+On Sat, Nov 28, 2026, Yixun Lan wrote:
+> I actually do get report of this issue on YMTC UFS chip, but haven't seen
+> problem with Kingston UFS chip
 
-With irqchip.riscv_imsic_noipi [2] the IMSIC does not register for IPIs
-and the SSWI takes over. On a K3 CoM260 board with the vendor firmware
-that boot stops with a store access fault at the first IPI: the
-firmware does not let S-mode write the SSWI registers.
+Good to know, that matches what I see. I only have the YMTC part here, so
+I can't tell whether the FASTAUTO step is harmless on other devices.
 
-[    0.000000] Kernel command line: console=ttyS0,115200 earlycon clk_ignore_unused irqchip.riscv_imsic_noipi boot_mode=nor
-[    0.000000] irq_aclint_sswi: interrupt-controller@f181c000: register 8 CPUs
-[    0.000000] irq_aclint_sswi: providing IPIs using ACLINT SSWI
-[    0.089686] smp: Bringing up secondary CPUs ...
-[    0.094223] Oops - store (or AMO) access fault [#1]
-[    0.094233] Hardware name: SpacemiT K3 CoM260 IFX (DT)
-[    0.094235] epc : aclint_sswi_ipi_send+0x2c/0x52
-[    0.094243]  ra : ipi_mux_send_mask+0xa0/0xc0
-[    0.094267] status: 0000000200000100 badaddr: ffffffc600040000 cause: 0000000000000007
-[    0.094270] [<ffffffff8061aa86>] aclint_sswi_ipi_send+0x2c/0x52
-[    0.094274] [<ffffffff8009fbca>] ipi_mux_send_mask+0xa0/0xc0
-[    0.094278] [<ffffffff8009f9d2>] __ipi_send_mask+0x1e/0xe0
-[    0.094281] [<ffffffff8001bcec>] arch_irq_work_raise+0x32/0x3a
-[    0.094346] Kernel panic - not syncing: Fatal exception in interrupt
+> Vendor provide similar patch for this, but I'm rather skeptical on it
+> as a proper fix and ask them to clarify with IP/UFS chip vendor..
 
-Disable the node, so that the kernel does not probe the SSWI on K3.
+Fair enough. I'd be glad to hear what they say. Could you keep me on Cc,
+or forward their explanation? If it turns out to be a PHY setting rather
+than the sequence, I'm happy to test that instead.
 
-Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech [1]
-Link: https://lore.kernel.org/r/20250716123745.557585-1-apatel@ventanamicro.com [2]
-Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
----
-This is an RFC because it takes back part of commit cc6371a7f519
-("riscv: dts: spacemit: k3: Replace incorrect CLINT node with ACLINT
-nodes"), which made the SSWI node available to the kernel.
+> FYI, I'd expect to see basic UFS patch merged first, then we can address
+> this issue separately. Besides, I do have several boards on hand, but none
+> of them shipped with YMTC UFS, so need someone to help reviewing and
+> testing the patch.
 
-Junhui, Yixun: is the SSWI meant to be used by Linux on K3? If not,
-this patch is enough.
+Agreed. I can test anything on the CoM260 IFX with the YMTC
+YMUS8B5TH1A1C1, both your series and later versions of this patch.
 
-About the firmware: the cover of the series that added the node says
-that OpenSBI leaves the SSWI range available to S-mode [3]. On my
-CoM260, with the vendor firmware, the write faults; the panic and the
-kernel command line are in the commit message above. The kernel prints
-this about the firmware:
+> I'd prefer it iterated as a separate patch on top of mine, thanks
 
-  [    0.000000] SBI specification v2.0 detected
-  [    0.000000] SBI implementation ID=0x1 Version=0x10006
+OK, I'll keep it separate and rebase it on top of your series.
 
-Which firmware was [3] tested with?
+> Just curious, is "HS-G1 rate A" mode stable without this patch?
+> or any specific change needed to change to this mode?
 
-Background: the RISC-V defconfig does not build the SSWI driver at the
-moment. Its entry is still CONFIG_THEAD_C900_ACLINT_SSWI=y, the option
-name from before v6.17; the option is now called ACLINT_SSWI [4]. I am
-preparing the patch that changes the entry to CONFIG_ACLINT_SSWI=y, and
-these messages showed up when I tested it on K3.
+No. I re-tested today with plain v8 on 7.3.4, without this patch, and
+limited the mode by editing the UFS_SPACEMIT_K3_LIMIT_* defines in
+ufs-spacemit.h:
 
-I used status = "disabled". mimsic and maplic in the same file use
-"reserved"; tell me if that fits better here.
+  HS-G3B x2 (default): link lost, PA_ERR 0x80000001 and DL_ERR
+                       0x80004000/0x80001800/0x80005800 in a storm
+  HS-G1A x2: link lost, DL_ERR 0x80000002/0x80000001/0x80002000,
+                       PA_ERR 0x80000010
+  HS-G1A x1: same as G1A x2
 
-[3] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmoral.tech
-[4] https://lore.kernel.org/r/20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+In all three cases the error handler does not recover the link and the
+rootfs on UFS is never found. My statement in the commit message that
+HS-G1A works came from an early bring-up with additional driver changes;
+it does not hold for plain v8, and I'll fix the commit message in v2.
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8cc..79003d977b995 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -1495,6 +1495,7 @@ aclint_sswi: interrupt-controller@f181c000 {
- 					      <&cpu2_intc 1>, <&cpu3_intc 1>,
- 					      <&cpu4_intc 1>, <&cpu5_intc 1>,
- 					      <&cpu6_intc 1>, <&cpu7_intc 1>;
-+			status = "disabled";
- 		};
- 	};
- };
+With this patch on top of v8 the link runs at HS-G3B x2 FAST with no UFS
+errors, raw sequential reads at about 1 GiB/s, and a 256 MiB write and
+read-back matches.
 
----
-base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
-change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
+For what it's worth, the SpacemiT U-Boot on this board already brings the
+link to HS-G3B x2 FAST before Linux starts, so the device itself is fine
+at that mode.
 
-Best regards,
---  
-Guodong Xu <guodong.xu@oss.qualcomm.com>
-
+Thanks,
+Thomas
