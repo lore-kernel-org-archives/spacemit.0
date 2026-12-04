@@ -1,55 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355328;
-	b=StgsbgfcHz97kCYae4hnTmD9fgY2K+mV+pnYrWsHOKLMYXwqzOzWvmpg/l6LnNmf9blG
-	 BDbU0jYuz96Zj37g732abu1Ssr9867cbbQqC/dqoDacs9EE4TY6VToC+Q1zZivaH1UxVd
-	 kOI+MMtZdztE2E67+c6fEk+FhpQAHQsGGYA/KD1yBTZfN9aos6qG1OICCrYXPtLhmB9GI
-	 Iy1FjpfdK5p6bySuCosKQ1pZeuni5+p8bhydk097+6TfUvzcL3CXuxuHFVBelZbChWxAN
-	 6l7BZshDX5pHOZRtxZkk0zWM/88/JQWqLtPPU0LztlIWTvXBLiMtPIli4vM8Vmt8Qlg==
+	t=1796358089;
+	b=VCpVF9NGWMvwxN9B2kPVPyI23ryldVH+XY/2qwNbGlFf6UYA4SEQqHhOnBN7fOTMUuIf
+	 7K0XppaP6fNnCGgUa+ACU1BTbWXahOxIaAGmNKP2dM7kmObCTPW69g5Z1c6UEhKUG2hEs
+	 PpmCc20t12Fw4mD8LupWGW4Lm1u5PxlR0mL4gMUVIpisFOSYvaHRvRlMaUJK74A0uVjLP
+	 XdZYxEPn+JXstLA94bqNsA1uIplq8vZFnO/uclWgEqE0P7u5B7r3x7REUa+qFnXf6ZqMN
+	 +te310VT83wyyz/FngaVUeMUhaR4NwD9D6IolAv9KQdv9VXaV+aQbOgUcu1QstRXM5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355328;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
-	b=kv2ampwMeXWoyBMeHVCZYuUPEcmOjDRCk0jbtrtwB6AjYsBGcyQIITeHgG969XCE3w4i
-	 riJ+DtxfjeJGzOd9/3JIh7jqtjol3Bpn3Rmm8qXaW5OogDUoBVvmCVuE2yhedqIHoKOO8
-	 5JlTOV8TUP4X9ZIGH1GQGa/xss/yWn2TBLDyIAu9mygvQdplnP/LvuccyrUasGeFBmHA0
-	 LZ5LDeIw16+MIiVVE7Q0OkU76jjqeTYZv2ZNm8MbxFTSjQ+4p2Gjw831EyI66eEIRhwBr
-	 tNtGDJnY9DIGJjzFusV80H2T2KSSHy6pbvKandwptpud/f0+BO2pCdOP+YVmr+U+hmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358089;
+	h=DMARC-Filter:DKIM-Signature:X-Mailer:Message-Id:X-Original-From:
+	 X-Lms-Return-Path:Received:To:Cc:From:Mime-Version:Subject:Date:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=QO8jrBMumX6pMCJzXkzva/9OO/fbPwoiRK/fHSrMccA=;
+	b=5tnkhZWws2KsLSVyAYRvp4kyzt0uzCcWh5CLRDkNlyDwiK2DBGxJgHGKCu5uimYbswxO
+	 1mU+qx70ao4ChW1TFJU6X7iKysGwFf/iyxzNQ4GaO/oNS4Q4nwBQHEn1/jKKu7jIsKXyj
+	 Hra9eNq9fd4wDgDFiGDftWHdiqyC1mvxKaYHQSHigBE2F3vMX7YbsTymhLSQIEUVTqNGE
+	 /OUMiunOaoaBEGFA4mRM/uPK6B+923zQ7pVsdW5Hbl0YW4Fu6bh4ewsPQCoSARnAMePDq
+	 02sLIWPnGGpxLmXuR89ypZ78OOm8v7Bve3ctrZSTOG9hp/IwHoeOh5JGznMyEZ0ZInQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=deepcomputing.io;
+	spf=pass smtp.mailfrom=deepcomputing.io;
+	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=JiE8YNBH;
+	arc=none smtp.remote-ip=209.127.231.30
+Received: from va-2-30.ptr.blmpb.com (va-2-30.ptr.blmpb.com [209.127.231.30])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A824A606A322
-	for <spacemit@lists.linux.dev>; Fri,  4 Dec 2026 03:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A824A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D67A0606A33A
+	for <spacemit@lists.linux.dev>; Fri,  4 Dec 2026 04:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D67A0606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796355294;
-	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
-	h=Mime-Version:Date:Message-Id:To:Subject:From;
-	b=oc60WW3ZxTU77ckZBbDuA2NVEJcUiTv2p2u89aeaRzLyXktH1T8QMuPCuuWY9+Tkr
-	 90RuKUELl1Fj03qtPf5fM4cAitELVodON1TEG9frqPTCY6LILvQRYmd/OTRJ2YcJvW
-	 r91iDCNgGglAclJUhh/KlbOUrsCPnJXp1lj0qI9U=
-X-QQ-mid: zesmtpsz8t1796355287tc1c5fcd9
-X-QQ-Originating-IP: sZrMZKAyMyC6p06yo4b2IFDAAwDVXuSWWiV43etwP/U=
-Received: from = ( [183.48.244.222])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 04 Dec 2026 11:34:45 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2147504190371659535
-EX-QQ-RecipientCnt: 20
+	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=JiE8YNBH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358082;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=QO8jrBMumX6pMCJzXkzva/9OO/fbPwoiRK/fHSrMccA=;
+ b=JiE8YNBHA1F1TSTJNJH7ex40vyZfgqYHlRygM6Xw6rZJwJUQM8nI/bNFvF9XJnM1Qv8TcV
+ Vzr6/20HkN8TfSkfwUYpu4Q9okBP2ewxBM0MSDDiP7LMvf+dipKcr4vC1heHrgaJKMUmRU
+ FxFx8QTaNFmvOybvzD0/QGSdS64ARQmhC0+58OcFPXeEviv2LLigBv678q8Y0r7SC4OGzU
+ hJKg9bWhSGIAQtSpGV5qOC7ZyUHcMXd/S/o6PfRinimO28UxRs3rO9RPqSXkOSN8ZkMjoY
+ vwtsPhtUVjdzS17TxpGPc5Y5eYtrBZ/vufRXfRsmIsXdhbIvOKfsBazNAPksuw==
+X-Mailer: git-send-email 2.43.0
+Message-Id: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
+X-Lms-Return-Path: <lba+26b123fc0+9f8881+lists.linux.dev+yang.wang@deepcomputing.io>
+Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:20 +0800
+To: <linux-kernel@vger.kernel.org>
+Cc: "Benson Leung" <bleung@chromium.org>, 
+	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
+	"Guenter Roeck" <groeck@chromium.org>, <chrome-platform@lists.linux.dev>, 
+	"Rob Herring" <robh@kernel.org>, 
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
+	"Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan" <dlan@kernel.org>, 
+	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>, 
+	<devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>, 
+	<spacemit@lists.linux.dev>, "Philipp Zabel" <p.zabel@pengutronix.de>, 
+	"Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, 
+	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
+	"Aurelien Jarno" <aurelien@aurel32.net>, 
+	"Conor Dooley" <conor@kernel.org>, 
+	"Krishnamoorthi M" <krishnamoorthi.m@amd.com>, <yh_chung@aspeedtech.com>
+From: "Wang Yang" <yang.wang@deepcomputing.io>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -59,97 +73,91 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 03:34:44 +0000
-Message-Id: <DNBMSX1298IG.189SASQWTB5M0@linux.spacemit.com>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Troy Mitchell"
- <troy.mitchell@linux.spacemit.com>
-Cc: "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Thomas Gleixner"
- <tglx@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan"
- <dlan@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Paul
- Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
- Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, "Iker
- Pedrosa" <ikerpedrosam@gmail.com>, "Anand Moon" <linux.amoon@gmail.com>
-Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-X-Mailer: aerc 0.21.0-reader-ipc6
-References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com> <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com> <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org> <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com> <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
-In-Reply-To: <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MMnP0fEUKo/hGfH3U42gIzlower6mBUXvlRrY2ayz66F+GS3H0ruhsKM
-	OMOE+iQSUpgtHdQwpHt8znGUyDvN3ihR16XFCtTvvL+KDoGUkqrCrmfkx5Nu8XiUslt2RWK
-	iUVuTW+QaCMpAt/LBjHHBhbkAedDVEtXvWxSM1AUinHIlW0sN+QEm8trzRGptkO82FE5I3G
-	gll7mN62tHcGCrst3rHC/QEner9p1Ke4nzx4yfBj1rgw4lSxYnZo2BRG5t2dPWa3XJOaaCV
-	NbgaTuZ2ZmoTL5Zz1ZcP+m96KFsCyNT1LBnI5DuLSIyYiIOH0wboLBcZzBRjFQeBMQybptV
-	pX3PtAtXN4+lpopfPM7xz0GJv6FRCTd2sVzST/SXoKULalp7hLe07EPrGCuHxQv9nPA4ele
-	MEweFHnYl3dcNKRMWc9ZKWoTAhpCyn8qVebySWLny7Bh5KlGe8QrxjBeE93eVAp2DJAk8hg
-	EIoEIYWlVB0L+1ogMsYHN+sEbLhTtODQSnEKm5Ow7NI9RE39WCq8x5OpP91+TpvJ3Moqmkl
-	QN2C3MjOQqjsq32xG0yxuFv0E3a4f2/anFOKG6yhmTzfuWeouM9SHysBDMZmxBGgvQJOAoz
-	0HdFq3pHrAjP+iARQmIhASNExyQs3046ZaPJ+8PXINgUr9yRII2agv0ZBSlnV17OApebI8A
-	yytUyfopIN40r6FcGHcm2J6IJRiJeXLap+5P1btNjRr8qFRdNOBnNnl+V770hj+qKHgO5m3
-	eXjoR/eB9jrNqXoChphsONPjbrgE2S24tigFUjNvG0A3UQT5lTNgaAA6Q6Lv2qhgklxJwtR
-	M6bHb91wnMrAEp01XaInhWgyWaC0Bam0ICmd5fqmPKjoAFwhlrt8vHMOBtmXHpRGiJmuAeR
-	QCPqPQHsinTrpt3i4RIf/tFLt1avkS6UUQ30xcbfLNT0jK1OihltqxjX7jhzkzSCtpWviLf
-	ZEyxcOIx22kD5npYZF87esVj4PfnW3KRkA0zXqVoaPp4tzV0QE+iwx5BEIwaFMtaCy7UXW+
-	Vyw57GtQ0hZYgLVgeZ/zWLu82zW6GpxN9JHM3oxnMwewNrkbVYKna7aIS/5vW4+g6Anu79h
-	DEDomPvx9EH
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
-
---35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
-Content-Transfer-Encoding: quoted-printable
+Subject: [PATCH v2 00/13] Add SpacemiT K3 FML13V05 EC keyboard support
+Date: Fri,  4 Dec 2026 12:20:58 +0800
+Content-Transfer-Encoding: 7bit
 Content-Type: text/plain; charset=UTF-8
 
-Hi Krzysztof,
+This series enables the built-in keyboard on the DeepComputing FML13V05.
+The SpacemiT K3 host exposes the EC command window through the eSPI
+Peripheral Channel. The EC implements the Chrome EC host protocol, and
+the existing Chrome EC keyboard driver reports input events.
 
-On Wed Dec 2, 2026 at 10:48 AM GMT, Krzysztof Kozlowski wrote:
-> On 02/12/2026 07:07, Troy Mitchell wrote:
->> On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
->>> On 01/12/2026 07:01, Troy Mitchell wrote:
->>>> Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI=
--F3
->>>> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
->>>> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
->>>> Tested-by: Anand Moon <linux.amoon@gmail.com>
->>>
->>> Drop Tested-by tags, not applicable.
->>>
->>> Please do not add them blindly, when they make no sense.
->>=20
->> Sorry, will do. I'll drop them from the binding, the K3 DTS and the
->> MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
->> which is what was tested on the BPI-F3.
->
-> For the DTS they should stay - the are valid. Only the bindings and
-> maintainers file are non-testable on hardware.
+Changes since v1:
+- Share LPC-style polling, protocol v2/v3 transfers and readmem between
+  the LPC and K3 transports. Keep the K3 window mapping and recovery in
+  the K3 transport. A command that times out is not replayed.
+- Let the EC core request the IRQ. Existing transports keep their
+  low-level default and K3 uses the rising edge specified by the board.
+- Add the EC binding before the controller binding that references it.
+  Derive the CPU window from ranges and specify the link frequency in Hz.
+  The second peripheral base retains the vendor board value, 0xcac8c000.
+- Correct the pin pull settings, command status clearing and negotiated
+  clock selection. Check packet bounds and EC readiness. On resume,
+  check a pending recovery before enabling the EC event IRQ.
+- Order the five RISC-V configuration entries using savedefconfig.
 
-Both Tested-by tags are from testing on the BPI-F3, which is a K1 board.
-Since the K3 DTS patch only gets compiled into the K3 DTBs, that code
-was never actually executed on hardware, so I'll drop the tags from
-the K3 patch as well.
+The AMD host RFC models chip-select targets and controller operations.
+K3 needs a CPU-mapped Peripheral Channel window and a way to recover the
+host link following a timeout. The Aspeed series covers the BMC side.
+
+On next-20261202, an earlier revision booted on FML13V05 from NVMe with
+test-only PCIe and DT additions. After a mainboard reset with the EC
+still powered, the EC reported FML13V05-V01.06. The built-in keyboard
+reported a left Shift press and release, and the EC IRQ count rose from
+zero to two. The change since that test is confined to the K3 EC
+transport's link check at probe and resume.
+
+OpenAI Codex assisted with refactoring, review of v1 feedback, commit
+messages and test preparation.
+
+v1: https://lore.kernel.org/all/20261118085742.1817536-1-yang.wang@deepcomputing.io/
+AMD RFC: https://lore.kernel.org/all/20260804115259.4065638-1-krishnamoorthi.m@amd.com/
+Aspeed: https://lore.kernel.org/all/20260313-upstream_espi-v1-0-9504428e1f43@aspeedtech.com/
+
+Wang Yang (13):
+  platform/chrome: Correct LPC EC readmem bounds
+  platform/chrome: Extract LPC-style EC protocol helpers
+  platform/chrome: Allow transport-specific LPC response timeouts
+  platform/chrome: Allow transports to select EC IRQ flags
+  dt-bindings: embedded-controller: Add SpacemiT K3 EC window
+  dt-bindings: bus: Add SpacemiT K3 Intel eSPI controller
+  bus: Add SpacemiT K3 eSPI controller support
+  platform/chrome: Allow ChromeOS platform support on RISC-V
+  platform/chrome: Add SpacemiT K3 eSPI EC transport
+  riscv: dts: spacemit: Add K3 eSPI pin group
+  riscv: dts: spacemit: Describe the K3 eSPI controller
+  riscv: dts: spacemit: Enable the FML13V05 EC keyboard
+  riscv: defconfig: Enable the FML13V05 EC keyboard modules
+
+ .../bindings/bus/spacemit,k3-espi.yaml        | 149 ++++
+ .../spacemit,k3-cros-ec.yaml                  |  77 ++
+ .../spacemit/k3-deepcomputing-fml13v05.dts    | 137 +++
+ arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi  |  24 +
+ arch/riscv/boot/dts/spacemit/k3.dtsi          |  30 +
+ arch/riscv/configs/defconfig                  |   5 +
+ drivers/bus/Kconfig                           |  10 +
+ drivers/bus/Makefile                          |   1 +
+ drivers/bus/spacemit-k3-espi.c                | 799 ++++++++++++++++++
+ drivers/platform/chrome/Kconfig               |  20 +-
+ drivers/platform/chrome/Makefile              |   4 +-
+ drivers/platform/chrome/cros_ec.c             |   3 +-
+ .../platform/chrome/cros_ec_espi_spacemit.c   | 568 +++++++++++++
+ drivers/platform/chrome/cros_ec_lpc.c         | 239 +-----
+ drivers/platform/chrome/cros_ec_lpc_proto.c   | 246 ++++++
+ drivers/platform/chrome/cros_ec_lpc_proto.h   |  36 +
+ include/linux/platform_data/cros_ec_proto.h   |   2 +
+ include/linux/spacemit-k3-espi.h              |  20 +
+ 18 files changed, 2152 insertions(+), 218 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/bus/spacemit,k3-espi.yaml
+ create mode 100644 Documentation/devicetree/bindings/embedded-controller/spacemit,k3-cros-ec.yaml
+ create mode 100644 drivers/bus/spacemit-k3-espi.c
+ create mode 100644 drivers/platform/chrome/cros_ec_espi_spacemit.c
+ create mode 100644 drivers/platform/chrome/cros_ec_lpc_proto.c
+ create mode 100644 drivers/platform/chrome/cros_ec_lpc_proto.h
+ create mode 100644 include/linux/spacemit-k3-espi.h
 
 
---=20
-Troy Mitchell
-
-
---35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxI01CEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC/+twD/RmRBoW4fSG+1
-/GScJnQNXsbTRNqLrO8orm9Mia3V/04A/iDlC1JHZ4BJ96UokGCzfIwIc4plmCRP
-QEt4QcdVq1AJ
-=lwhP
------END PGP SIGNATURE-----
-
---35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b--
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+-- 
+2.43.0
