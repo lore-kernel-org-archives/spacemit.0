@@ -1,52 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796485877;
-	b=U7pGXo+AHLGz+WmwRtFOwcgKtuAItx+ByNBdamzXSWRIrRIDshTlwUAuJpV67MIqQsGE
-	 aQYjfq7B6EC3JbXIRLmXha3MJ7LQwK28zf0Ld73vJrFCKbfGJLfBfmrTIXGdc9YB+kBAI
-	 Zn3cud3hXuzVqmRDvQqrNApaXUdERx8C7Sih18OWWQ9xyxdSoWrl6NPSqCZed+0kA3yNO
-	 WBJJIAKwQREfWL9lCgXH8O7jLji5UuUMEJedtw5Bt4wKuHh5Pxxum1P0f6snb4t+fKj4Q
-	 e+iSdtTWagbqEWmmSYUiBSfNUBLNWI4kc2qkjhdQKpMzPfu63cltU+3MUW4ldNCRVOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796485877;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
-	bh=EVl5xW5gJBHBKVNh7H2Qbeo76oB6HgsWqlCEKUHN2Kg=;
-	b=xS24UhVNm+vuK7zVg23RjAIRGs6cwjvwvDIQg93ecHxIPu0HtV8q6FvuyCAbHsZ9M8rA
-	 YsArHfp95LZkKKeo0Npp3Ae9DsfYIAJLOpcIxwvb0PH9VEbe/HIk4YtO8R8NPCWD0EPMF
-	 eHMkZH4hBmOSmLynzB4LcnJk2cwz2jZ3eNDusEONsuAgTVL/+sbV9vx8P3e5AVlz8ufAj
-	 WSJlRykOt6xJWnkNn28WvTPOjHgG9Pw0Ab4JhsGLmx4nyuLEIKH4YNXUOz4lGU4UiuqLM
-	 OfgScvpGuYkOukR52qdhlWQNn6uRMVSEvKB8RhdwRNuaHjLE7CXVpFB/z/oizo+cqzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pigmoral.tech;
-	spf=pass smtp.mailfrom=pigmoral.tech;
-	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=I4Sn5ZI1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F3D606A322
-	for <spacemit@lists.linux.dev>; Sat,  5 Dec 2026 15:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F3D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=I4Sn5ZI1
-ARC-Seal: i=1; a=rsa-sha256; t=1796485860; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=f2rHpcG2wG+bftWglzy4qFPSgwiZvDE7HseM6BYuBBGQ7bmE/LR7v1SH3B7iuVjuyMS2Vly1Q/v9oiLqFOdjkOx1t5x0YwUrkmchzFN8K5m435g+iCcJWUhAhEA4ySXTgYyTNrtuVeueDAxfb7VHPnQSuP5sLQSUf/uMMHzejLc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796485860; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EVl5xW5gJBHBKVNh7H2Qbeo76oB6HgsWqlCEKUHN2Kg=; 
-	b=QBRLeWnauOK2v5v97t/ubOsqjV0Y3SOBdaYQ1cTDXN/HbBSL3WpDjMw8prk5ZCN7TtcvUHpHnhGtgglsPJLrnJzO8hbGNHJZ5sKeWdk38PSV+LNWTruXSayXPGjP7zjlr3Qv7goFeJJG0bvT5ASBE8Hr4vIC0k9Xd/92ap7ZQkA=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=I4Sn5ZI1+Hek/h7Y8RXlXw7EjxlGUHxGq20fx8UOy1sWbMGcaD82gByau+/EOL7i1I69NWUm2WnvDkZMCm0mLDVIXghqANmzYWURpeWkpFguNfrKBuFwu704x3qiyATY+Hw4bKGy1AARazSHIcefaolOMOUU3WYS9/bu1t6kAoY=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=EVl5xW5gJBHBKVNh7H2Qbeo76oB6HgsWqlCEKUHN2Kg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796485856162928.5267917477655;
-	Sat, 5 Dec 2026 07:50:56 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.87.244.166
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796500605;
+	b=tw2WxZpxDCYdXYLkqFZIdbE7GaID0DOu+Dj4sn9ekG+LgXD4deeotffN0MN7DnRtwXjm
+	 rwiEbiMBqsbhas+R9XNgvC4Ek2i/RFEDWdHU3sucPB81NP1feuxoBXIOWpLZNpnetaUEf
+	 FLVEl2IxyZpf0xwlNUKplmqNZrrV+IF1K5aAdEBbR/E49AQyqHPJCWycq1FyDzlDOxx6J
+	 N5xpQLPZ4FQGLMpxRIpHmefL4ylkFfjaC5L8dDVT9PgQPWWi8c/pVrf5GVgedDw459rvp
+	 7QaBFqsKCn4r3/W+9xrotz4+JgrzpQ7MNvuEwxZ6m5kUjxjKvF4YibYxTbBWU9odb0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796500605;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z8n1F/ZlCDzXwRVJ/9mL8Jk/s0Idxg0N4gnCXO4/lI0=;
+	b=Lpl9FqB/iGZrB2UVoNClR+Hqv02brt97eNeZZqqYid8PYuzx6f9qnXHToVPwapjzdwDe
+	 l+LBxfkS550V6B6ZiBjal/8IOpavXqFRW85tJttaBNRTDLWbauAp/RnJdsbsBQX7ZWeWF
+	 H8PvyNPzpSShTRs35cwQIp+hAMtiIwFDQtMpV6yeoy6H4QTG0wReTQacm7Y/MlqA/R0B9
+	 lXRIVgsS/cs2JVxx0nkqlw+J8NZLi+HfqYPqL+OHI5NI2cZ+Wkb0jykedocMXkPSahynJ
+	 O2v372qmTApJPgYHWCgv3f2LR+Xzd2aMonSLdzLF5APkBOEPFg8rSX8ARgLx7/guoww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=arvanta.net;
+	spf=pass smtp.mailfrom=arvanta.net;
+	arc=none smtp.remote-ip=93.87.244.166
+Received: from fx.arvanta.net (93-87-244-166.static.isp.telekom.rs [93.87.244.166])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB8FD606A322
+	for <spacemit@lists.linux.dev>; Sat,  5 Dec 2026 19:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB8FD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=arvanta.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arvanta.net
+Received: from air (m1pro.arvanta.net [10.5.1.11])
+	by fx.arvanta.net (Postfix) with SMTP id 60FC541E;
+	Sat, 05 Dec 2026 20:56:37 +0100 (CET)
+Date: Sat, 5 Dec 2026 20:56:37 +0100
+From: Milan =?utf-8?Q?P=2E_Stani=C4=87?= <mps@arvanta.net>
+To: Natanael Copa <ncopa@alpinelinux.org>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>, Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Yixun Lan <dlan@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Shuwei Wu <shuwei.wu@mailbox.org>,
+	Aurelien Jarno <aurelien@aurel32.net>, spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH] cpufreq: dt: Set the initial OPP to apply its voltage
+ constraints
+Message-ID: <20261205195637.GA35858@air>
+References: <20261111130430.10359-1-ncopa@alpinelinux.org>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -55,160 +52,111 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 23:50:48 +0800
-Message-Id: <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech>
-To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
- <dlan@kernel.org>, "Junhui Liu" <junhui.liu@pigmoral.tech>
-Cc: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Anup Patel" <anup@brainfault.org>,
- <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, "Guodong Xu"
- <guodong.xu@linux.dev>
-Subject: Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI
- node
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-X-Mailer: aerc 0.22.0
-References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com>
-In-Reply-To: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261111130430.10359-1-ncopa@alpinelinux.org>
 
-Hi Guodong,
+Hi,
 
-Thanks for your report.
+[ sorry for late answer]
 
-On Fri Dec 4, 2026 at 5:26 PM CST, Guodong Xu wrote:
-> The K3 has two devices that can deliver IPIs for an S-mode kernel, the
-> IMSIC and the ACLINT SSWI [1], and the kernel uses one of them. The
-> IMSIC node comes first in the device tree, so the IMSIC registers first
-> and provides the IPIs.
->
-> With the SSWI driver built in (CONFIG_ACLINT_SSWI=3Dy), the SSWI probe
-> then fails on each boot. On a K3 Pico-ITX board:
->
-> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs=
- using interrupt 1
-> [    0.000000] irq_aclint_sswi: interrupt-controller@f181c000: register 8=
- CPUs
-> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@=
-f181c000 ((____ptrval____)), parent (____ptrval____)
+On Wed, 2026-11-11 at 14:04, Natanael Copa wrote:
+> The cpufreq core skips requests for the current frequency, so a policy
+> has no voltage constraint on its supply until its first frequency
+> change. Another policy sharing the supply can then lower the voltage
+> too far.
+> 
+> On the SpacemiT K1, both clusters share one supply and boot at 1.6 GHz.
+> When policy0 scales down, the supply drops to 0.95 V while policy4
+> still runs at 1.6 GHz, causing random crashes during boot.
+> 
+> Set the OPP for the current clock rate of all CPUs before registering
+> the driver.
 
-The initialization failure above seems to be due to both drivers trying to
-register as the IPI provider. I don't think this justifies disabling SSWI.
-If the error messages need addressing, that should be handled on the
-driver side.
+I tried to reproduce crash on banana pi F3 and spacemit musebook (K1 SoC
+both) with kernel 7.3 and 7.4-rc series without this patch but in all my
+tests clock works fine with different schedulers.
 
->
-> With irqchip.riscv_imsic_noipi [2] the IMSIC does not register for IPIs
-> and the SSWI takes over. On a K3 CoM260 board with the vendor firmware
-> that boot stops with a store access fault at the first IPI: the
-> firmware does not let S-mode write the SSWI registers.
->
-> [    0.000000] Kernel command line: console=3DttyS0,115200 earlycon clk_i=
-gnore_unused irqchip.riscv_imsic_noipi boot_mode=3Dnor
-> [    0.000000] irq_aclint_sswi: interrupt-controller@f181c000: register 8=
- CPUs
-> [    0.000000] irq_aclint_sswi: providing IPIs using ACLINT SSWI
-> [    0.089686] smp: Bringing up secondary CPUs ...
-> [    0.094223] Oops - store (or AMO) access fault [#1]
-> [    0.094233] Hardware name: SpacemiT K3 CoM260 IFX (DT)
-> [    0.094235] epc : aclint_sswi_ipi_send+0x2c/0x52
-> [    0.094243]  ra : ipi_mux_send_mask+0xa0/0xc0
-> [    0.094267] status: 0000000200000100 badaddr: ffffffc600040000 cause: =
-0000000000000007
-> [    0.094270] [<ffffffff8061aa86>] aclint_sswi_ipi_send+0x2c/0x52
-> [    0.094274] [<ffffffff8009fbca>] ipi_mux_send_mask+0xa0/0xc0
-> [    0.094278] [<ffffffff8009f9d2>] __ipi_send_mask+0x1e/0xe0
-> [    0.094281] [<ffffffff8001bcec>] arch_irq_work_raise+0x32/0x3a
-> [    0.094346] Kernel panic - not syncing: Fatal exception in interrupt
+I'm using mainline opensbi on these machines and not vendor (spacemit)
+one. Maybe because this all works fine in my tests.
 
-I reproduced your issue with vendor firmware v4.0.6 (built on 2026-08-19).
+-- 
+Kind regards
 
-Looking at the vendor code, the ACLINT was also incorrectly described as a
-CLINT in the firmware's device tree. This caused OpenSBI to mark the SSWI
-register range as M-mode-only, preventing S-mode from accessing it.
-
-The vendor code removed this incorrect CLINT node on 2026-08-28. I tested
-vendor firmware v4.0.7 (built on 2026-09-07), and SSWI worked correctly.
-
-Could you please retest with vendor firmware v4.0.7 or later?
-
->
-> Disable the node, so that the kernel does not probe the SSWI on K3.
->
-> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigm=
-oral.tech [1]
-> Link: https://lore.kernel.org/r/20250716123745.557585-1-apatel@ventanamic=
-ro.com [2]
-> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
+> Fixes: 3b9c34556fc1 ("riscv: dts: spacemit: Add cpu scaling for K1 SoC")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-5
+> Assisted-by: Claude:claude-fable-5-2
+> Signed-off-by: Natanael Copa <ncopa@alpinelinux.org>
 > ---
-> This is an RFC because it takes back part of commit cc6371a7f519
-> ("riscv: dts: spacemit: k3: Replace incorrect CLINT node with ACLINT
-> nodes"), which made the SSWI node available to the kernel.
->
-> Junhui, Yixun: is the SSWI meant to be used by Linux on K3? If not,
-> this patch is enough.
->
-> About the firmware: the cover of the series that added the node says
-> that OpenSBI leaves the SSWI range available to S-mode [3]. On my
-> CoM260, with the vendor firmware, the write faults; the panic and the
-> kernel command line are in the commit message above. The kernel prints
-> this about the firmware:
->
->   [    0.000000] SBI specification v2.0 detected
->   [    0.000000] SBI implementation ID=3D0x1 Version=3D0x10006
->
-> Which firmware was [3] tested with?
->
-> Background: the RISC-V defconfig does not build the SSWI driver at the
-> moment. Its entry is still CONFIG_THEAD_C900_ACLINT_SSWI=3Dy, the option
-> name from before v6.17; the option is now called ACLINT_SSWI [4]. I am
-> preparing the patch that changes the entry to CONFIG_ACLINT_SSWI=3Dy, and
-> these messages showed up when I tested it on K3.
->
-> I used status =3D "disabled". mimsic and maplic in the same file use
-> "reserved"; tell me if that fits better here.
->
-> [3] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmor=
-al.tech
-> [4] https://lore.kernel.org/r/20261129-riscv-defconfig-cleanup-v1-0-a1499=
-084d8bc@oss.qualcomm.com
-> ---
->  arch/riscv/boot/dts/spacemit/k3.dtsi | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/s=
-pacemit/k3.dtsi
-> index e89d2cc5ca8cc..79003d977b995 100644
-> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> @@ -1495,6 +1495,7 @@ aclint_sswi: interrupt-controller@f181c000 {
->  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
->  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
->  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
-> +			status =3D "disabled";
->  		};
->  	};
+> Reproducer, booted with cpufreq.default_governor=performance:
+> 
+>   # echo 614400 > /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+> 
+> buck1 drops to 950000 uV while policy4 is still at 1600000 kHz, which
+> crashed my board within seconds.
+> 
+> Tested on a Banana Pi BPI-F3 with v7.3.3 and v7.4-rc2. Without the
+> patch, v7.3.3 crashed on every boot with schedutil (three). With the
+> patch, the reproducer keeps buck1 at 1050000 uV, and five boots with
+> schedutil were clean on each kernel. Not tested on other SoCs.
+> 
+> Other OPP users that never set their current OPP have the same gap. If
+> you would rather fix this in the OPP core, I can rework it.
+> 
+> Found and fixed with the help of an AI assistant (Claude). I reviewed
+> and tested the result.
+> 
+>  drivers/cpufreq/cpufreq-dt.c | 26 ++++++++++++++++++++++++++
+>  1 file changed, 26 insertions(+)
+> 
+> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
+> index eb15650f99bf..2646dda10aac 100644
+> --- a/drivers/cpufreq/cpufreq-dt.c
+> +++ b/drivers/cpufreq/cpufreq-dt.c
+> @@ -153,6 +153,30 @@ static struct cpufreq_driver dt_cpufreq_driver = {
+>  	.suspend = cpufreq_generic_suspend,
 >  };
-
-So, it seems this patch is not needed.
-
->
-> ---
-> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
-> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
->
-> Best regards,
-> -- =20
-> Guodong Xu <guodong.xu@oss.qualcomm.com>
-
---=20
-Best regards,
-Junhui Liu
-
+>  
+> +/*
+> + * Set the OPP for the current clock rate, so that its voltage constraints
+> + * apply before any policy can change frequency. Otherwise another policy
+> + * sharing the supply could lower the voltage below what this one needs.
+> + */
+> +static void dt_cpufreq_set_initial_opp(struct device *cpu_dev)
+> +{
+> +	struct clk *clk = clk_get(cpu_dev, NULL);
+> +	unsigned long rate;
+> +	int ret;
+> +
+> +	if (IS_ERR(clk))
+> +		return;
+> +
+> +	rate = clk_get_rate(clk);
+> +	clk_put(clk);
+> +	if (!rate)
+> +		return;
+> +
+> +	ret = dev_pm_opp_set_rate(cpu_dev, rate);
+> +	if (ret)
+> +		dev_warn(cpu_dev, "failed to set initial OPP: %d\n", ret);
+> +}
+> +
+>  static int dt_cpufreq_early_init(struct device *dev, int cpu)
+>  {
+>  	struct private_data *priv;
+> @@ -251,6 +275,8 @@ static int dt_cpufreq_early_init(struct device *dev, int cpu)
+>  		goto out;
+>  	}
+>  
+> +	dt_cpufreq_set_initial_opp(cpu_dev);
+> +
+>  	list_add(&priv->node, &priv_list);
+>  	return 0;
+>  
+> 
+> base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
+> -- 
+> 2.56.1
+> 
