@@ -1,72 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796792864;
-	b=g+B41WPVGYGeLM+hS1PI/Mh918qtiV9DZXqDhtSOm/NCoZyuENv2wozIEd/tA0rHlIj/
-	 SfJWlp0py4vAZIOnWnCx83rcDKUXX3vUWZx9eKptc7nZRaWbSbBi5Vt1sANaulJVWeyQS
-	 lhmilRmfx3YRfoJDR1Gs3XKV5V2sR1MQQZI7pnSIWT3KdVsj2+QZlBmuPSKaStMI4GFGm
-	 XNU8gyZO26UxwVLmmeJRCW3izsSuzB83mrxSPcnUth4kcePb53A9H7vOgcJNKoLif3pXN
-	 MbnK6A6zeqhl5qUHTnf3FokIBQiyHJoLKbTCcYQaa37a9Dcl4mA5XI/5SOGFHyWpdUQ==
+	t=1796792964;
+	b=djr5CHKsdwc9U0vuXk1Nq0OEEy8fxSurnhZYUf6EpVm0YnMIwSD3/tcqiSWpifoXUJWS
+	 C8JjYjQFVf9WguzVNBNWShJ0YLQCal8GRZ6UiiuuciZGVGylv6xHBF+rGvjA4nkU6h7Ft
+	 NWOPCDSFP5IvnbtHmo2e6zMBCpuUs/TJE/zG2UQPM9weVDM0AA0al0GjP1Phjfi5tIlvH
+	 w6HPVizYQfBpf0eQqYllgUlUZJwH/gdIagJ7IKjsorRmBDCAoQ7tmt9LyImtzsS99WXi3
+	 a8c3TSUdmCYVYt8jWUAOMV7XI8t3KS3d1Nr2NONMoU3NdbFOwanN45fHOMfDJcBykuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796792864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796792964;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=m0QZgQ4vpX8XVmaLjs5HFi1GEqPWXbweRE8pMYkGY38=;
-	b=j/3U7eMWejuyzSogAngpe/5SBGQ+6brEyc5cYM26XfXerV/PJ1a6wXzaf5lYLGW3k9/q
-	 CgEp3VXp4MapXwcU2YfBLMT5mp5oCcjf63J+3p6jNvWBlkxnt3L2sHjO9VgBMViF1U3CJ
-	 czu6ok0St/t4XZ/kx9bZnUVVwR9pLxUnzwIPOR4cdu+E/PcGKeYmJ/Y+vJMwdstiVqbgn
-	 tPW0vI08+shbWEhRpaBmqRmxTsNkiDQOuuvYRHrvVSwFgMGLNIQgV4IhzDlOKca64yM6w
-	 Rf0+lxyAcc94bBdXveIQ7v/dz5JQwihRdjElCDn8e5x1xW8w1kRKCmGa+uKj5I9o0DQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ph9L9V3/wACRmk2ZVlPR7/zQreimslsKvKFxgUFejQc=;
+	b=bKm6JT0bgQze21vygipspiwZKgarY87NMae6abGG2rX5BYdb85ScsSv7FmSghhVBVVC0
+	 sZCUCwwj9ygvfUnI7g2EncV5vhIULH9Je/pjP5iN/+5o3E2/MGeusEynDxIXTvHaz63t7
+	 WIYOD133iC6ESnINLwpM/+8fVE+iTfEOpCsYvAg8JBzMGaKSa3EABGJSQH1GQEnAzJxlM
+	 CJ438ZmnY8oU8txTO34ltAl0J6uJhzOxXwmH8ruGWGPTkP8SIWo4A9IfzbB3v0Uca8gNl
+	 fW9MnLsqieJYKIjFrDtaEs35b82acne9ESWOlk6eHzHsQyP3tmwQwysZI/ojWfzvjAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWweWWLR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3e8wfXd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC0F606A31D;
-	Wed,  9 Dec 2026 05:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A10F3606A687;
+	Wed,  9 Dec 2026 05:09:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWweWWLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885131F0092B;
-	Wed,  9 Dec 2026 05:07:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3e8wfXd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78861F0092B;
+	Wed,  9 Dec 2026 05:09:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796792863;
-	bh=m0QZgQ4vpX8XVmaLjs5HFi1GEqPWXbweRE8pMYkGY38=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MWweWWLRnRRPbvVXNTljIFn5isD3X61l2ln+VD8v6vtpuTNBzEUx0VKSMToz5bFht
-	 qGZm14jK4e/Y81+Aaob5zjeOPE7SxW/cJduBP7GLvVQSUG2r+BiapfaLcVXrxGVrEm
-	 dRTgU3N6ef5c4aByj6NKE/jniFW2KLVxmtAsISQGt8yCyQoY1AtDzAbM9o/VI9U5sa
-	 mTop5/7RJGcTzsakyXSvvwBO+rIRcoa0qCxMuMeAVRT3xOqEVdTAY7dHAHioDll+Ql
-	 yw0DN/6zlc2T1t4PtD03yTukvDfagyLEve66kG/RXaZljJ/Aaio9Te0gHHq/mO4t/y
-	 HT+aXDYSPqYAw==
+	s=k20260515; t=1796792964;
+	bh=Ph9L9V3/wACRmk2ZVlPR7/zQreimslsKvKFxgUFejQc=;
+	h=From:To:Cc:Subject:Date;
+	b=O3e8wfXdvxG/VgJ2yqmkw1qTf1zYhsh9mxSgSMVIOnDIKue4JmHd5cv1IchQLAsT8
+	 rDyiZcBvpq/4pr4/EIETwWotPmgNgmo7xOTeSCdES/9Eo9sjgxoOGTtN4sDU/XebYo
+	 kB35ats266MT/y8M4XbPHZYjoziG8doX8c47DYzGsO5VEpFY2bRFvMOs0O6whM7+mu
+	 uU2zPu/gilHRWx3XwZC2FFcbdUWSnpxFvWaNIBRvRs4SuB9v5+kwzFjBibNNuy6aa2
+	 uGwVsFdG577F1+vuhn14siaTRvi10QDSXN/LCWhhsWbMEc0dXGGaxBoRkTfBMwIiNq
+	 C9ufcfz1FIG+Q==
 From: Yixun Lan <dlan@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Vivian Wang <wangruikang@iscas.ac.cn>,
-	Michael Opdenacker <michael.opdenacker@rootcommit.com>,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Chukun Pan <amadeus@jmu.edu.cn>,
-	Anand Moon <linux.amoon@gmail.com>,
-	Andre Heider <a.heider@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Zixian Zeng <sycamoremoon376@gmail.com>
+To: soc@kernel.org
 Cc: Yixun Lan <dlan@kernel.org>,
-	devicetree@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	spacemit@lists.linux.dev,
 	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev
-Subject: Re: [PATCH v2 0/4] riscv: dts: spacemit: k1: fix EEPROM page size on boards
-Date: Wed,  9 Dec 2026 05:07:35 +0000
-Message-ID: <179679280876.3040454.9156996393793906114.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] RISC-V SpacemiT Devicetrees for v7.5
+Date: Wed,  9 Dec 2026 05:09:16 +0000
+Message-ID: <20261209050003-KYC7716605@kernel.org>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261203-fix-bpf3-eeprom-v2-0-4e62be7bf32a@gmail.com>
-References: <20261203-fix-bpf3-eeprom-v2-0-4e62be7bf32a@gmail.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -79,31 +64,103 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 11:36:18 +0800, Zixian Zeng wrote:
-> The EEPROM page sizes on several k1 boards do not match the populated
-> parts. The BPI-F3, the BPI-CM6 core board, the OrangePi RV2 and R2S
-> use the Giantec GT24C02B with an 8-byte write page, but their device
-> tree nodes declare pagesize = <16>.
-> 
-> The BPI-F3 TLV EEPROM holds the base MAC address and the MAC count, so a
-> corrupted write leaves both Ethernet ports without a MAC address, which
-> is how this was found. Problem logs in u-boot are as following:
-> 
-> [...]
+Hi SoC Maintainers,
 
-Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
+   Please pull SpacemiT's DeviceTree changes for v7.5
 
-[1/4] riscv: dts: spacemit: k1-bananapi-f3: fix EEPROM page size
-      commit eb101c5a19083f0feacbab9ca360215451def8c7
-[2/4] riscv: dts: spacemit: k1-bananapi-cm6: fix core board EEPROM page size
-      commit 170a7b04c00540c8fd1547e6d89f042f10336380
-[3/4] riscv: dts: spacemit: k1-orangepi-r2s: fix EEPROM page size
-      commit a38ede26a700ee764afd301f29b0eaaeac6a050a
-[4/4] riscv: dts: spacemit: k1-orangepi-rv2: fix EEPROM page size
-      commit d7f45c5b94280513e7518069c45978759d9763d3
+Yixun Lan
 
-https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Best regards,
--- 
-Yixun Lan <dlan@kernel.org>
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git/ spacemit-dt-for-7.5-1
+
+for you to fetch changes up to 88a521f887abdac4c7a1ec447f69b9da41647bf5:
+
+  riscv: dts: spacemit: sort nodes on BPI-F3 (2026-12-07 02:58:14 +0000)
+
+----------------------------------------------------------------
+RISC-V SpacemiT DT changes for 7.5
+
+For K3 SoC
+- Limit default memory size
+- Enable more devices for fml13v05
+- Drop SD vmmc-supply
+- Use MAC from EEPROM
+- Add CoM260 TQ & BS01DCMA RV2768
+
+For K1 SoC
+- Add bootph-pre-ram tags
+- Assign PCIe DMA window
+- Correct EEPROM page size
+- Correct regulator for BPI-F3
+
+----------------------------------------------------------------
+Chukun Pan (2):
+      riscv: dts: spacemit: correct regulator for BPI-F3
+      riscv: dts: spacemit: sort nodes on BPI-F3
+
+E Shattow (2):
+      riscv: dts: spacemit: k3: use com260 8gb memory configuration
+      riscv: dts: spacemit: k3: use pico-itx 8gb memory configuration
+
+Hung-Chun Tseng (2):
+      riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
+      riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
+
+Sandie Cao (7):
+      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add P1 PMIC regulator tree
+      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add USB controller and USB phy support
+      riscv: dts: spacemit: k3-deepcomputing-fml13v05: Enable SD card support
+      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add 115200n8 to stdout-path
+      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add rfkill node for WLAN
+      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add rfkill node for Bluetooth
+      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add WLAN power regulator
+
+Troy Mitchell (7):
+      riscv: dts: spacemit: k3-com260-ifx: Drop wrong SD card vmmc-supply
+      riscv: dts: spacemit: k3-com260: Move SD card to the module
+      riscv: dts: spacemit: k3-com260: Set Ethernet MAC from EEPROM
+      dt-bindings: riscv: spacemit: Add K3 CoM260 TQ
+      riscv: dts: spacemit: Add K3 CoM260 TQ support
+      dt-bindings: riscv: spacemit: Add K3 BS01DCMA RV2768
+      riscv: dts: spacemit: Add K3 BS01DCMA RV2768 support
+
+Vlad Banea (1):
+      riscv: dts: spacemit: k1: Assign PCIe port its own DMA window
+
+Yixun Lan (4):
+      riscv: dts: spacemit: k3: Rename PMIC node
+      riscv: dts: spacemit: k3: Use Pin Macro
+      riscv: dts: spacemit: k3: Add alias for MicroSD Card
+      riscv: dts: spacemit: k3: Set CD pin bias
+
+Zixian Zeng (4):
+      riscv: dts: spacemit: k1-bananapi-f3: fix EEPROM page size
+      riscv: dts: spacemit: k1-bananapi-cm6: fix core board EEPROM page size
+      riscv: dts: spacemit: k1-orangepi-r2s: fix EEPROM page size
+      riscv: dts: spacemit: k1-orangepi-rv2: fix EEPROM page size
+
+ .../devicetree/bindings/riscv/spacemit.yaml        |   6 +
+ arch/riscv/boot/dts/spacemit/Makefile              |   2 +
+ arch/riscv/boot/dts/spacemit/k1-bananapi-cm6.dtsi  |   7 +-
+ arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts    | 123 +++++-----
+ arch/riscv/boot/dts/spacemit/k1-milkv-jupiter.dts  |   6 +
+ arch/riscv/boot/dts/spacemit/k1-musepi-pro.dts     |   6 +
+ arch/riscv/boot/dts/spacemit/k1-orangepi-r2s.dts   |   7 +-
+ arch/riscv/boot/dts/spacemit/k1-orangepi-rv2.dts   |   8 +-
+ arch/riscv/boot/dts/spacemit/k1.dtsi               |  41 +++-
+ .../riscv/boot/dts/spacemit/k3-bs01dcma-rv2768.dts |  19 ++
+ arch/riscv/boot/dts/spacemit/k3-bs01dcma.dtsi      | 264 +++++++++++++++++++++
+ arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts     |  19 +-
+ arch/riscv/boot/dts/spacemit/k3-com260-tq.dts      |  44 ++++
+ arch/riscv/boot/dts/spacemit/k3-com260.dtsi        |  25 +-
+ .../dts/spacemit/k3-deepcomputing-fml13v05.dts     | 242 ++++++++++++++++++-
+ arch/riscv/boot/dts/spacemit/k3-pico-itx.dts       |  10 +-
+ 16 files changed, 733 insertions(+), 96 deletions(-)
+ create mode 100644 arch/riscv/boot/dts/spacemit/k3-bs01dcma-rv2768.dts
+ create mode 100644 arch/riscv/boot/dts/spacemit/k3-bs01dcma.dtsi
+ create mode 100644 arch/riscv/boot/dts/spacemit/k3-com260-tq.dts
