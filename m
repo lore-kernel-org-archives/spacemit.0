@@ -1,32 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834782;
-	b=Cckw3KOCMfq7O+Rnn3kKO3xOUUbkoRG9qC4nSFlK064AWrt8Gb3lzD1WSQfOJ1e/6TCg
-	 J+6ANsKI1ZX1eElQri11NNePGBEJPchyEsBsCaB4m291y6fBpuI9VijmFdx/Fu5bca+5W
-	 InEf28TL5bQvr1L1T1NK1+73ZEUmdkb2IXOWw/GSVLj4f1S0QhkifrmSx5SFPZ9CCruaq
-	 whUAaoOpSlsRNqhHqxYs4+NONOh5BBnso+lpdsGOFkHkcljcMaCiQVWP4IoJcHIQ1QhG3
-	 NENkCVrnh5GbvWyTeHyHs61oap/BYEjXZlhDo9S6Xr2igxPNoilAXbdAP3tOKqzXu2Q==
+	t=1796840757;
+	b=pRAtoaJBfoMvuBI3maXv64ZEL29OD1tNGKwkXjLHHRo4ZgWH7+qkv5L9HC/xNXc14md6
+	 ZITq4TjFLyFBDwOqFm6T3cCUyBlP7VRNi/oX2Geqf57PbfhJZCOY6S2kNyE3GJIB3qe/g
+	 MWXeWor1u3FXD46rY8HyzDe1rTTLbEKZpZFlynTchuBMfDwG5I50QyOglChbCQ7RoVKp2
+	 vOzhySUYXATEnB6CIuGCOR9uiUGu7UyYehbBcJla+En9sZq87cHfx3WD3Ezi0iampIjrC
+	 7q/jBL+qosvhwTusnxdvK4u+PwwVkL5xDaHkWMBpPW+aOvSNwewwSx0kOAqtLpSqSOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834782;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=cRgNHUYjEJZnsARKgC17CmeUFdkL4+n3etKVwar1EPQ=;
-	b=zIcskuQXNH6dcgavtObwUdqSGPNAia83xFdatSbNZkdhH5QTHX0WkDN3iuLpmr18YV8v
-	 iJ6m2GpJnegnZjI2JW01lHejO9b0QXTMn8aeCuUCD9gXjPbTKjAGW1y0ADmyPC/HAjA8t
-	 EWmuZz1KMcWMdlQJq4EExKx6+imq/dehSig5gf5lEm4pidptP+olnVmBBe3JTeKA8enEz
-	 B9aO1vGchvG8MqCHikw4M11SFDtTcQkdS3krBSSsb9x6yT7j6PBCAIFWpUHSXOsMEH+3e
-	 oaE/qHKLOWD10XfemB4+ALHwf+Xma1JHetl7i24ygnWuSZcBHH82gmlhrSbAwOuEqEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840757;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lfnrMl7/NaqQbymiDWvdCF0wDKtrfPlti5RlIjpq7mg=;
+	b=0zOys7fB3y0Dg/Mkffy19g+CYaszKdGKUO7AyJdE0OHlBsInemFqLagX0JqdTWGHqOGh
+	 DxqFG0AfW4oBWj4xoNaWQnt2yDItZUxt+LaLvnH5v0Mt+gTq6rFnk1UGtAfqOZ9ho+eei
+	 mml5Df6SU9ePVva4CtLaXrbb+NRTureJNNDXzaiebdGrIkQL1USpumlspnZCvfb1T0Pyq
+	 av3tXVzMoofm7bKCrHJyfI89fdV5AhoDTDUyIlctOAsPTRGm5wcKQbkbN/fx5UL5wrTm1
+	 wERrZukqEZKopPrFD4WccgREQEPeAAzq4jW+UKJDnme/HjtIz9P8LOPhfyau10afZsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/retfh0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687BB606A681;
-	Wed,  9 Dec 2026 16:46:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8254E1F00936;
-	Wed,  9 Dec 2026 16:46:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DF4606A31A;
+	Wed,  9 Dec 2026 18:25:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/retfh0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCBA41F0092B;
+	Wed,  9 Dec 2026 18:25:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796840757;
+	bh=lfnrMl7/NaqQbymiDWvdCF0wDKtrfPlti5RlIjpq7mg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U/retfh0cwsIUtAqrrpu8HmiIJXuNev4rcNy3YHsgIUVtiFtCdXX15njJytn6h8yo
+	 haRifziz+SplkTJsSDQtwzIrRUbhZ67MNOwtLBbioq/czRU2nweoSGxAcMx8mpANSn
+	 mI1NBckVxckktgFpfUcrDCy0+fZjRzUNdMAOgJcn4d/vi216QApdi4AW7YYZTuzasS
+	 oicwmDMIkg5jHnhBYlltKtiky0ydFVdjUTWGphDlLwvepJd57YK/KLhb6v3kxOl/QO
+	 o4IwoFtZejL9z+XzkvfCw09mEv2g+25llyW/f5VOqTBWS+SryKX6jxWb1uqucdOoSQ
+	 eoCXh0C0FLVUw==
+Date: Wed, 9 Dec 2026 18:25:51 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+	Iker Pedrosa <ikerpedrosam@gmail.com>,
+	Anand Moon <linux.amoon@gmail.com>
+Subject: Re: [PATCH v6 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+Message-ID: <20261209-vocally-arson-7227313d4f1e@spud>
+References: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
+ <20261209-spacemit-soc-timer-v6-1-88c540359468@linux.spacemit.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -36,77 +66,46 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v8 0/6] riscv: spacemit: Add PCIe RC controller support
- for K3
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Inochi Amaoto <inochiama@gmail.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Frank Li <Frank.Li@nxp.com>, Sherry Sun <sherry.sun@nxp.com>, 
- Niklas Cassel <cassel@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
- Marek Vasut <marek.vasut+renesas@mailbox.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Xincheng Zhang <zhangxincheng@ultrarisc.com>, 
- Randolph Lin <randolph@andestech.com>, 
- Senchuan Zhang <zhangsenchuan@eswincomputing.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Vladimir Oltean <vladimir.oltean@nxp.com>, 
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
- Pengpeng Hou <pengpeng@iscas.ac.cn>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
- Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
- Alex Elder <elder@riscstar.com>, linux-pci@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- Yixun Lan <dlan@gentoo.org>, Longbin Li <looong.bin@gmail.com>
-In-Reply-To: <20261125041523.242588-1-inochiama@gmail.com>
-References: <20261125041523.242588-1-inochiama@gmail.com>
-Date: Wed, 09 Dec 2026 22:16:05 +0530
-Message-Id: <179683476550.82809.2664220943021474413.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=877;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=8DS4kkOxGI49OYMOoQXHVJUqyfWm6+MkmxZzjmERkEw=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYXQSiWd+LFM0hZe4cLns4R0AtfAKDZBo6i4M
- /fAsdXeElGJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmF0AAKCRBVnxHm/pHO
- 9RaMB/4hDXIWSLFhfpxsaTLsfyoFFX5uPtcexfrxyMwuSrDmnp7dIk9RXyb6QHCxeSEbj6qgFYF
- waI32jEHpi5Db9SZtl7TlXFiPHOPAc4hojNZ/ymh5pmJCMAdunptSkWTS5f4ww4Lhh5WoTS3VlV
- 4m/Ld0ZXTrZ73s9jwTACjZdUzeYom3q0fY7P/pMG2/cWqaUnFf0ympe7lb9xnfN+nHulMo/mapN
- o9EV0VhYWIroJ9UhbGMDotGQB7m51fPVabyx9EFq6cuAeg1LZUBVY5LxTDTjL+kGVmeYJ2TJmgF
- nLIp5/GNnKE/362//GqjIr+IqmiM65P8QqwTCPZ9uBEPGPwg
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lp1xlPk6FFbavRNY"
+Content-Disposition: inline
+In-Reply-To: <20261209-spacemit-soc-timer-v6-1-88c540359468@linux.spacemit.com>
 
-On 2026-11-25 12:15 +0800, Inochi Amaoto wrote:
-> The PCIe controller on Spacemit K3 is almost a standard Synopsys
-> Designware PCIe IP with extra control and external MSI controller
-> (IMSIC).
-> 
-> Add binding and driver support for PCIe RC controller support on K3.
-> 
-> Since v5, multiple vendor fix are included in this series, you can find
-> in [1]. And this version required [2] for phy bulk data support.
-> 
-> [1] https://github.com/spacemit-com/linux-6.18/commits/k3-br-v1.0.y/drivers/pci/controller/dwc/pcie-spacemit-k1.c
-> [2] https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
-> 
+--lp1xlPk6FFbavRNY
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Series LGTM. But I'm waiting for PHY patches to get merged first to mainline.
-Since Bjorn doesn't do immutable branch often, it would be better to get PHY
-changes merged first and then we can apply PCI series for the next release.
+On Wed, Dec 09, 2026 at 06:12:45AM +0000, Troy Mitchell wrote:
+> The SpacemiT timer block provides three 32-bit counters with identical
+> registers, each with three match comparators and an interrupt output.
+> Describe its register range, counter selection, interrupt, functional
+> and bus clocks, and reset.
+>=20
+> Each counter has its own interrupt output, and the three match
+> comparators of a counter share it. Let a node select the counter it uses
+> with spacemit,counter, so the node has exactly one interrupt. K1 and K3
+> use counter 0.
+>=20
+> K3 uses the same register interface, so describe its timer with a
+> SoC-specific compatible followed by the K1 fallback.
+>=20
+> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+> Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 
-- Mani
+Sashiko comments seem to have merit?
+pw-bot: changes-requested
 
+--lp1xlPk6FFbavRNY
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmdLwAKCRB4tDGHoIJi
+0uJPAQC0GEZL6NrOUewfny1NJgAmOO2oJABVYnJi0PdMsft4fwEAhd0R3Zc4ZHjk
+LtNWrGMiYQYCvFNHdWqf2tuhz9rzgAg=
+=YuW2
+-----END PGP SIGNATURE-----
+
+--lp1xlPk6FFbavRNY--
