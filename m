@@ -1,63 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829660;
-	b=Nz6DRuMFUt+wMGejAbpYXdrYsc9BZKSJE9hosXpigWEm0weK656oQrbIfIEf85KC89lP
-	 w3n6e78ND0Gs8RYFj7CiFyA1vIVf+Efp5OwnxSekCLQOWYBcllohs3PeIzXZ1nWrwuJfB
-	 2VZgffCWIYGdh3bjx/jdnv63DtMN6SG85gN+ZMe6F7YNXxN5K9iK7cSmC7uC/f49x+wxZ
-	 pNMl8p5g3zwy0oaF01fOfuj400q2KMpSesbPJqy8/gYuQMi3STze7iJB09zfZNb3OVgMQ
-	 g/UJd7WLTJ708i4klgC3Xaq18Wf7gxCLKo4kWDScMTu4F5lYOKJFSnekRpT839fzblA==
+	t=1796831479;
+	b=STqNXeVcLpV4SZw5+zg6rLws8w+yQPG8uZRgHIY8CSGH6IgMyvJdDI52TEJMVPuMSbdY
+	 NjIkTZfgXT+MwUz5UX9UbhBAnfpP7hD2bV0JE0Xtgapsd71u8CUmlB2ZWosx0AGy/KDrv
+	 MA8CnXegM5Zjiy+MXmQj67SDkPosEzhllYGNqZ+MeqJpDFreaZ/1ZbdNEVuXqWQp9Tdab
+	 vOBd92FpGhohcacX48X2+akOiwqbZv8JE2AQtt7isyQICJfhl+qwoM29xY2MoAa6Tb5Gx
+	 Bf4vd8TugBuieHAvOJxhWhCcdIryJdI0g44CD/nxGb1/DVPW5vF6Zxr67YabgRrThuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829660;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=kvDAXYepi/5gpAvno5U7vR7mNjHBH+17dO2CSL0yaBg=;
-	b=3e17U6xB3GjfykJ4McMfRdLSZzoajzvp8GIDAgqPjkEQHzU4dQcHIzJ1XC3GwNUK8Gee
-	 VRUXkXevkgdlWcEkEe+AqTf0ks/uXgYQjp7pW+qMjeb2wnV3jaLxMUIxcB/4MOpB7Bj9J
-	 mQeKvcDJwTb6G+AcsUuv6jbpIJ6xUyfBj8gVBpjq+VdWPW9Yx0/S2Nki7tK1+g9YXLjGG
-	 2Wc6v6hiwbXYwvlazjy/eXHk86DVFw9FeCEqZFCIGYk8Pq5efMXHpDX2w29a8WvjNuk7g
-	 3xVnOkNe6xfZuU5x3/W95kzz3M17AtOBYnjhNiu3i93lJWfbEs70x1aqkDA6WrrkPSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831479;
+	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
+	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JAYMqsKYYAmLMpCuPtz/UMZPzWPsI+CCAx09WW7AFnU=;
+	b=a/hmdToMpDB0qozAVNnQwLpZqiGfoXrdjOMxg0E4jPcTmG1EJpkj0+NMMkL/xyGspHW4
+	 n8dIgtXBZVHOyPs+CcayhhGBZkATXULCmoJl1atIZIRj79Sa1QB3bD+a815UIS1E/FV/J
+	 HZUCK98QOGjG96gwk9T1OpOqad71C1Fhww6gDMFZPuvMQFQ+nXuCDUq9ZCsXdkBRL5G86
+	 ji+vHUZlBgE3VhJnzPnEuD0fKUIUHFc4AaEx3PJNNdCj0hRKm+YaPB9PEvLXfBxn7adFa
+	 UZQjLwu/AQXNqun59YkN69eZRyebDMIv9/G2unyKlHKCMagW5YHDxpdlM46eID0R8iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9j4Xe7V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cirad.fr;
+	spf=pass smtp.mailfrom=cirad.fr;
+	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b="Kk5tqtj/";
+	arc=none smtp.remote-ip=194.199.235.221
+Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CB7606A31D;
-	Wed,  9 Dec 2026 15:21:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 716CE606A335
+	for <spacemit@lists.linux.dev>; Wed,  9 Dec 2026 15:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 716CE606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9j4Xe7V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C5A1F0092B;
-	Wed,  9 Dec 2026 15:20:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829660;
-	bh=kvDAXYepi/5gpAvno5U7vR7mNjHBH+17dO2CSL0yaBg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=J9j4Xe7VRO8TphnQ5H9qEKDYriEr8gDqqAmmuxQQsUYkNGaB8JGHGwwLt9von+2Ks
-	 +g3dBcqgfHZ1XkS1kqQx1vFYCwaOzprmtCsXBBFtuJpFOwUM0qz9IpAr7/omT3phhe
-	 09bj/LADt1lpO8OpGO5aRjHdZ07wvO0TV0RdHZxhC96HATeDELcvNPI9hrAVulFeen
-	 8dpu2JRwD0J9NzTl0l78JiJPZiFuChJ5CkX/ideZT9NHlgbwyGzinDlj8d0J2SHzX9
-	 QxLx5/OcWmrEipxYKxktjLrFLUe1s7chfJnyu9H263mrY4LDxJwBkUPyhyeqgxvuFZ
-	 bc9Eb4u8bNKdg==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>
-Cc: Rob Herring <robh@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Alex Elder <elder@riscstar.com>, 
- Encrow Thorne <encrow.thorne@linux.spacemit.com>, 
- Aurelien Jarno <aurelien@aurel32.net>, linux-pci@vger.kernel.org, 
- spacemit@lists.linux.dev, linux-riscv@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261117085508.83388-1-frederic.mahe@cirad.fr>
-References: <20261117085508.83388-1-frederic.mahe@cirad.fr>
-Subject: Re: [PATCH] PCI: spacemit-k1: Request the Gen2 speed change once
- the link is up
-Message-Id: <179682965511.650919.2769677782493330972.b4-ty@b4>
-Date: Wed, 09 Dec 2026 20:50:55 +0530
+	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=Kk5tqtj/
+Received: from retz.cirad.fr (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTPS id AE67820D176B;
+	Wed,  9 Dec 2026 16:51:09 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTP id 867FD20D1777;
+	Wed,  9 Dec 2026 16:51:09 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 867FD20D1777
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
+	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796831469;
+	bh=JAYMqsKYYAmLMpCuPtz/UMZPzWPsI+CCAx09WW7AFnU=;
+	h=From:To:Date:Message-ID:MIME-Version;
+	b=Kk5tqtj/jF7REh2DaQCuS6/zrecAQ/3J8X/dvtQPargRblIq5+gM+NPa9W74EAx+i
+	 MMDeHfXGC7z66Ouf5aevQKlT9rPkJzWbnsQJ7COfxSpe3dpsbdz9BKGwEmGRaoqxy2
+	 eK/eOIsr4S/u6jQlo2OejHy/DbxYKgE4rEeZkhVP22pMAZGRzpcG/aDDMHoPMWp1bR
+	 irDjHU59EW9z7wq/UC9CApccSsifeYnKUVMYH0M9UJb2FnWJHp6+C0gRo6wOmsq9c8
+	 IjestKXO84t1ZrdT8nzBld6B1mcLALqj8r53nFoZyReRoJU/lmavfTAF2sDNSQdu0Z
+	 WKF5NW8DRxHOg==
+X-Virus-Scanned: amavis at retz.cirad.fr
+Received: from retz.cirad.fr ([127.0.0.1])
+ by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id D0CLNT9ercQh; Wed,  9 Dec 2026 16:51:09 +0100 (CET)
+Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
+	by retz.cirad.fr (Postfix) with ESMTPSA id 775CB20D176B;
+	Wed,  9 Dec 2026 16:51:08 +0100 (CET)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Yixun Lan <dlan@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Iker Pedrosa <ikerpedrosam@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev
+Subject: Re: [PATCH v6 0/5] Add SpacemiT K1/K3 SoC timer support
+Date: Wed,  9 Dec 2026 16:50:45 +0100
+Message-ID: <20261209155047.615921-1-frederic.mahe@cirad.fr>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
+References: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -67,28 +92,19 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+Hi Troy,
 
-On Tue, 17 Nov 2026 09:55:06 +0100, Frédéric Mahé wrote:
-> On a Banana Pi BPI-F3, an NVMe SSD in the M.2 slot (pcie1) always comes
-> up at 2.5 GT/s, although the root port and the drive both support
-> 5 GT/s. The Directed Speed Change that dw_pcie_setup_rc() requests
-> before the LTSSM is enabled has no effect on K1. Setting Retrain Link
-> in the root port's Link Control from userspace brings the link to
-> 5 GT/s, so the link itself is fine.
-> 
-> [...]
+Tested v6 on a Banana Pi BPI-F3 (v7.4-rc6): d4014000.timer probes with
+spacemit,counter =3D <0> and becomes the broadcast device (oneshot,
+1 MHz), with no new warnings. CPU hotplug cycles are clean. W=3D1 build,
+dt_binding_check and dtbs_check are clean. As before, its IRQ count
+stays at 0, since mainline K1 has no idle state that stops the local
+timer yet.
+Testing done with the help of Claude (AI assistant).
 
-Applied, thanks!
+Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
 
-[1/1] PCI: spacemit-k1: Request the Gen2 speed change once the link is up
-      (no commit info)
-
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
-
+Fr=C3=A9d=C3=A9ric
