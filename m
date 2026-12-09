@@ -1,96 +1,32 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832074;
-	b=MrkVT2saJeCeTuclHoy5e41zcPmPuSJ3yQYXn2jmyqBOUE1aFrsCsnm1zhY7CrLe0X8r
-	 vlNjZzcnlteT/ggpEFGQoPqqZTEo5QBRyEaye4vjAEzU01e8oN0fs8ns4WQxs0R6lAslK
-	 dtEENnrFHYEZJRgPuH+LkUt8+cw+CEulOcl/dzGyGaARn20AOY85R0f3r+6i4ctC7sn6Z
-	 RRZ9fcg86K7RTtUyA6AyjT/BNPxaksIu17DFQXAv4S0YauxoMu6cZOvrA2xi10FYHMYax
-	 wiKCRjCY8lTc35icMwyEMYJ+CL1v6CKAEmAuheVgj2QH71Dx5CQlXVZjiAOQd16yr4Q==
+	t=1796834782;
+	b=Cckw3KOCMfq7O+Rnn3kKO3xOUUbkoRG9qC4nSFlK064AWrt8Gb3lzD1WSQfOJ1e/6TCg
+	 J+6ANsKI1ZX1eElQri11NNePGBEJPchyEsBsCaB4m291y6fBpuI9VijmFdx/Fu5bca+5W
+	 InEf28TL5bQvr1L1T1NK1+73ZEUmdkb2IXOWw/GSVLj4f1S0QhkifrmSx5SFPZ9CCruaq
+	 whUAaoOpSlsRNqhHqxYs4+NONOh5BBnso+lpdsGOFkHkcljcMaCiQVWP4IoJcHIQ1QhG3
+	 NENkCVrnh5GbvWyTeHyHs61oap/BYEjXZlhDo9S6Xr2igxPNoilAXbdAP3tOKqzXu2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832074;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wQPA9lxuWplIoh8PSHDRdKuw9Jc7j1ROmRAkb0rJkpE=;
-	b=iaPjD6Jvnh9rv4q7uSF/f/Rtn8UJTKu2pWXZNdDhb8F8EwyVohyQlXvQjfl5lCiGHWlk
-	 a7rJX6vSlKlfsW6IQbfojdJOA3LoZ8wZTDWE5F6316ExGiLvVw62taSgXN9nvBhHbiT4i
-	 sZEKTYEMr4IH4t8bYVeV8ncl8dRhbFORxvtfHxkAdmN4jIpLFH5FIHVl95h6lLe8NfALH
-	 AFTGIHQ8wx4YbkUZIpFdPTxYO0MXnol3HcYSyvyGZYiY+ihF+GS/fqhJmtNCoZws6tnTk
-	 2ln1tUH+rPalCRTKm+JXZllTdy6R4mywt5bC/PoDmlNRN+3I/xTP1tOmw8CwjL4ITHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834782;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=cRgNHUYjEJZnsARKgC17CmeUFdkL4+n3etKVwar1EPQ=;
+	b=zIcskuQXNH6dcgavtObwUdqSGPNAia83xFdatSbNZkdhH5QTHX0WkDN3iuLpmr18YV8v
+	 iJ6m2GpJnegnZjI2JW01lHejO9b0QXTMn8aeCuUCD9gXjPbTKjAGW1y0ADmyPC/HAjA8t
+	 EWmuZz1KMcWMdlQJq4EExKx6+imq/dehSig5gf5lEm4pidptP+olnVmBBe3JTeKA8enEz
+	 B9aO1vGchvG8MqCHikw4M11SFDtTcQkdS3krBSSsb9x6yT7j6PBCAIFWpUHSXOsMEH+3e
+	 oaE/qHKLOWD10XfemB4+ALHwf+Xma1JHetl7i24ygnWuSZcBHH82gmlhrSbAwOuEqEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Zl1xpQCl;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F99A606A31D
-	for <spacemit@lists.linux.dev>; Wed,  9 Dec 2026 16:01:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F99A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Zl1xpQCl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796832073;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wQPA9lxuWplIoh8PSHDRdKuw9Jc7j1ROmRAkb0rJkpE=;
-	b=Zl1xpQCl7qeoUbVrvWK8KMAYm7JOTVcVLqLX5OewnIV9j8O5FjN1uYYSPICNs010DSTR2V
-	DdsgtbWwjvjSXkcFpi0nQYI7uQgNBFMeL4JbJPrJHlHrWovOqrBNFFxANNbvpl2GIAUaNr
-	h4ok08LtL8banQBCpE+TKducUjOonk0=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-281-WgUI0coDNcSaiDT6QgkQ9g-1; Wed, 9 Dec 2026 16:01:11 +0000
-X-MC-Unique: WgUI0coDNcSaiDT6QgkQ9g-1
-X-Mimecast-MFC-AGG-ID: WgUI0coDNcSaiDT6QgkQ9g_1796832070
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso5276905e9.2
-        for <spacemit@lists.linux.dev>; Wed, 09 Dec 2026 08:01:10 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796832070; x=1797436870;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wQPA9lxuWplIoh8PSHDRdKuw9Jc7j1ROmRAkb0rJkpE=;
-        b=fuhUWEOTDJGrRBCQ3w9REp5p5INgZHN2ImC4Rmz3iLlIcNamW0PutM8HaH4/boAtnH
-         VajHvFOiaNYzfFdGCJzQS1RuUGUBn+7CI6zpbh3pE9NU3SVNs2uiuaZZeI5/FtxRkIgI
-         q7EBorndEP04jgs30WIiR6ZZsgxxLgEPCivvvy5jE/1BTaLvffYwT0tfKgyxJiuphVwG
-         i+1XhBf+dLRIoBdntwCPUu1C2O/vu/cc+M4FoK89SdmbZn8Ek1xShQMwtiLMoBM3k8ck
-         QsVUbqXDDh1seXJiVIh2FEN0NqB3T1N/h258YbnjdHC9ULSZC1d3REgO+46TC7c8K3Yw
-         leaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKZNlnq/jsaFJjimYwq9W+v5aHvfiNEpCrDNcjqBP9xGl7JaSQ+4xOpRgeBhVD19D4WQIUxi6jLw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+xYsTczXX4gKXd4BMFiBdfFYtE45LpBa3PoRV6B5ScQwL5GCG5
-	ENplJoUj9lsJRQhPIEcz6GY4lOLgWtC8Y7LFcS+tX9BEVeH+OenzU0AqwI+ADM+ezwm2y3Qc0iH
-	+ALTrNNjUEAsdS498PhAKVh5pat3l1+D8YynW86sbTInZm+X2mUeXyzcI9bmC
-X-Gm-Gg: AZFdTZf8neExRFD+Fkui1vjRc1QHg73pJUlwJRYHcgAfaI/+PJ+kz7aqA2fil7PshCN
-	4ytYC8YCp+80e6IybJFwBME7+TsNU60i7q9QgttDraTmabQjNHFLURdPjppXp3lNcjEfM90j2RI
-	d4+IDzZ7XanCBu2pF62O9AQkZtEJtyrSUMMaRIIohyMyEvjx4zPN42l1pqTq2gINx9ntrTjB6iI
-	uv1rqM29FYMbn3SVbjmTAS6TmrndcsmwxrUn8FWNrRFMgE+7/1ej8yWXb3eraT4+IGjPOffIirY
-	w3rqNYTHmI/anYDAO/44kmw3IbLR5Uw5NwCcVNP1iFyZplbj1YtUofMdlHWKafL/Z1S47ubp9a9
-	lKYlsQvc8L0wKSev/PdQVl3AJZv69Le9SB/UqNh+mFELLLI1/bY3xEnFlE/ytooiWRU+y8C/IJn
-	wimRhe2TGHd/tYTvEpmTbtJBxZqwRSvdxFg0lYHOKLDjx6PgTrLwA6aJAaet/QLIs7/qgUSZAq3
-	T7femEtU5yJWuXZj40dx337OyPlC8gAlP0U2WdCU1UumwEWUrDikGM=
-X-Received: by 2002:a05:600c:5246:b0:4bb:ea05:6f19 with SMTP id 5b1f17b1804b1-4bc0ed1248fmr59256745e9.10.1796832069748;
-        Wed, 09 Dec 2026 08:01:09 -0800 (PST)
-X-Received: by 2002:a05:600c:5246:b0:4bb:ea05:6f19 with SMTP id 5b1f17b1804b1-4bc0ed1248fmr59256145e9.10.1796832069194;
-        Wed, 09 Dec 2026 08:01:09 -0800 (PST)
-Received: from [192.168.1.10] ([67.218.232.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f187870sm52004375e9.4.2026.12.09.08.01.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 08:01:08 -0800 (PST)
-Message-ID: <2eba6cf9-7f5d-4ca7-9ce6-f00fff9477b7@redhat.com>
-Date: Wed, 9 Dec 2026 17:01:06 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687BB606A681;
+	Wed,  9 Dec 2026 16:46:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8254E1F00936;
+	Wed,  9 Dec 2026 16:46:09 +0000 (UTC)
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -100,36 +36,77 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning
- logic
-To: Yixun Lan <dlan@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Trevor Gamblin <tgamblin@baylibre.com>,
- Hung-Chun Tseng <alan.tseng.cs@gmail.com>, linux-mmc@vger.kernel.org,
- linux-kernel@vger.kernel.org, Vincent Legoll <legoll@online.fr>,
- Long Wan <long.wan@linux.spacemit.com>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
- Iker Pedrosa <ikerpedrosam@gmail.com>
-References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: PCYGFzLBpai8HUGZWLqSlDgEZwkIYqrxmmjwa3YD3ps_1796832070
-X-Mimecast-Originator: redhat.com
-Content-Language: en-GB
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v8 0/6] riscv: spacemit: Add PCIe RC controller support
+ for K3
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Inochi Amaoto <inochiama@gmail.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Frank Li <Frank.Li@nxp.com>, Sherry Sun <sherry.sun@nxp.com>, 
+ Niklas Cassel <cassel@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+ Marek Vasut <marek.vasut+renesas@mailbox.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Xincheng Zhang <zhangxincheng@ultrarisc.com>, 
+ Randolph Lin <randolph@andestech.com>, 
+ Senchuan Zhang <zhangsenchuan@eswincomputing.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Vladimir Oltean <vladimir.oltean@nxp.com>, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ Pengpeng Hou <pengpeng@iscas.ac.cn>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
+ Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
+ Alex Elder <elder@riscstar.com>, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ Yixun Lan <dlan@gentoo.org>, Longbin Li <looong.bin@gmail.com>
+In-Reply-To: <20261125041523.242588-1-inochiama@gmail.com>
+References: <20261125041523.242588-1-inochiama@gmail.com>
+Date: Wed, 09 Dec 2026 22:16:05 +0530
+Message-Id: <179683476550.82809.2664220943021474413.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=877;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=8DS4kkOxGI49OYMOoQXHVJUqyfWm6+MkmxZzjmERkEw=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYXQSiWd+LFM0hZe4cLns4R0AtfAKDZBo6i4M
+ /fAsdXeElGJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmF0AAKCRBVnxHm/pHO
+ 9RaMB/4hDXIWSLFhfpxsaTLsfyoFFX5uPtcexfrxyMwuSrDmnp7dIk9RXyb6QHCxeSEbj6qgFYF
+ waI32jEHpi5Db9SZtl7TlXFiPHOPAc4hojNZ/ymh5pmJCMAdunptSkWTS5f4ww4Lhh5WoTS3VlV
+ 4m/Ld0ZXTrZ73s9jwTACjZdUzeYom3q0fY7P/pMG2/cWqaUnFf0ympe7lb9xnfN+nHulMo/mapN
+ o9EV0VhYWIroJ9UhbGMDotGQB7m51fPVabyx9EFq6cuAeg1LZUBVY5LxTDTjL+kGVmeYJ2TJmgF
+ nLIp5/GNnKE/362//GqjIr+IqmiM65P8QqwTCPZ9uBEPGPwg
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 12/1/26 11:54, Yixun Lan wrote:
-> This series includes some bug fixes and improvement to
-> SpacemiT SDHCI driver, which relate to pinctrl, PHY,
-> clock, tuning logic. Most of them are quite independent,
-> but put them together here for people to easy review.
+On 2026-11-25 12:15 +0800, Inochi Amaoto wrote:
+> The PCIe controller on Spacemit K3 is almost a standard Synopsys
+> Designware PCIe IP with extra control and external MSI controller
+> (IMSIC).
+> 
+> Add binding and driver support for PCIe RC controller support on K3.
+> 
+> Since v5, multiple vendor fix are included in this series, you can find
+> in [1]. And this version required [2] for phy bulk data support.
+> 
+> [1] https://github.com/spacemit-com/linux-6.18/commits/k3-br-v1.0.y/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> [2] https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
+> 
 
-Reviewed-by: Iker Pedrosa <ipedrosa@redhat.com>
+Series LGTM. But I'm waiting for PHY patches to get merged first to mainline.
+Since Bjorn doesn't do immutable branch often, it would be better to get PHY
+changes merged first and then we can apply PCI series for the next release.
 
--- 
-Best regards,
-Iker Pedrosa
+- Mani
+
+
