@@ -1,69 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939919;
-	b=5DUCywNn9FiEtlVQOqc3b8z3BpazhLddeG8KYzOL5r9UFPekvZiS03IUVxZIWYXkeQny
-	 UGism7W3usb5As4av2VzXYETaKa99L9knZUcJdiTRuSot2vzUWrZzCyszMRXi/hK5MkL6
-	 +moRi5X4eM/G0qR1iMbOaKSLWnAoMbOdxXfDx116CywARjagID4ejpuezKRXKzOAiRtgg
-	 G0O5NtkA0VDHkYhv75YgdTXaceMaMJe1Vkp3RKziZpbNGGch1B7MKSVu5ZEfB3vQf4Qqe
-	 JBakhap+xhwW5wwK+74GdqGuDB6wP+MyJO8w9M+2pvSF2bL9QAR4Re/Xrt9f98Tr6ig==
+	t=1796945593;
+	b=4RrHXzz2ZejKHpBlcam1M7ZFeFxZ1KtwCVczrUyZpI2DCylTQROurchjRl/KVjyGJ2wI
+	 Jyo7WO8eDzK6VonAWMWRrXVxuC/DAEUe8GxqwRf6Imut3gzQw3dPzZYupRR3IkgKFABxQ
+	 VMpo+aIZ5v0Wv4IHJKSW8R/dfWW1xLNZfYV6RrYMsw74oiurGkUzeUnI5DV8BABUu7+Qw
+	 /czNxiHwxYG6nlFpPlFoAQu8ZVdLPgU+SCWzSPxaAPxStt4OlX1oe5PNI+7rZGUfgtXS2
+	 bw44oxGSmC9KKcuuRjtJyUxbOKR0CG9FeBKXtjAT95tlwvRlYEN3QoOfT4Ul0Y4ucVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939919;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tZCbNZFdnStMQ3CwjT5bHCWrhGaA1k+QQj/6r/Z0e4s=;
-	b=3a25+7HwN5ranDUM6z5A1CZ0c+vmpEb9mxBApM6W+Y7yeMKed3ygZPAUOtvwJFNPCKQH
-	 iaFhfVrmSx9VJD91IA1yvzun/3UIGs+GgqVuTfuB1LU/UFIYKhKJMBrkMUScEdVAbJmD+
-	 D9gzj2hoOsCpWZ78sNQP5J4vQuDQv/IIenbHz4IQfIfhOdJL09+Neoa2fR/LITa6sA4i7
-	 bItNZvYHNIrky4yqEQ2hnBR/g+n8fIOb1gZSFca72Kfywyt0V38sXTtshMUrZI9CuJMZR
-	 JzGdTRWig9EAIj5K/NJCclNvS6PpEIaKRkc9k8LZV7KWx9qtIQg1U64TIdfOlIYyL/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:X-Rvlab-Draft:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
+	b=HTMTkuc9rdS5zE5neL8S5GhpZqfpRaIWIGigxBAz7c8khyO5RIty6gkxrFh+sdHFWSQh
+	 w1iqSzclSba8rF2bAuaKivDvEnBuZ1SCMTVdaXhY68KJdHf0D+AX+hRLuyJiZIo5sjkwa
+	 re1/5YuccJezvd0zOG6tBrzqE+ygsMnWbDOx+P6G27DlgH0hhU8Dtvr58PvUair5/9Cis
+	 Nb/FUlI1qL3s84aZRYLCSvF4k/3TRVOYtnzsN1ynOpWOlkncIbk2GTNZ3jVWGu/Ro7bt9
+	 HDaB+38KjS85/m2f5Tl1s1Ty9QE4cV9s8zFQQi3Bgyg2HU5sYnGA35/jU/i7XcZJ9eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZX41Ajo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RlRf0vjc;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 174F4606A31D;
-	Thu, 10 Dec 2026 21:58:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75095606A680
+	for <spacemit@lists.linux.dev>; Thu, 10 Dec 2026 23:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75095606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZX41Ajo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60BB21F0092B;
-	Thu, 10 Dec 2026 21:58:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796939918;
-	bh=tZCbNZFdnStMQ3CwjT5bHCWrhGaA1k+QQj/6r/Z0e4s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oZX41Ajol6vmX0Toi7XCqL31NMH3TQFc1bP/Rm7HitkOPUpGQLLmUowCVyHF1T8mB
-	 2tlr7vFyG8zJDEN0eG5Dz1N8pwjnBxpZm0BY02QvJjDWk5ujw0qLeec/7QnucCFtIU
-	 d62vVOBL/+JX1xKLJis8IpuyZSANZj8WMtQBBoLcU/YVpiNdXkcFDUqzO3gwn2nVwG
-	 qPcNw/lrcH5ztGCnF0y+YruK2Y+IF42AATAwXenQL5RMcRcCkugJbCf5PtImGaELzW
-	 1FBaVNSkN4JYTTOzkLErr5juQACO/omBIsF8oxCjWiQvEhU3MxuuRTZlDFKxSZuKNm
-	 eqnv690GKtlcA==
-Date: Thu, 10 Dec 2026 21:58:36 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RlRf0vjc
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso395115ad.0
+        for <spacemit@lists.linux.dev>; Thu, 10 Dec 2026 15:33:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796945592; x=1797550392; darn=lists.linux.dev;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
+        b=RlRf0vjcs++6A8Eaz6mFzGmTCONquWoIfy7r9zqubRAe3zsNK2wMWFArEJ86ZgGe05
+         O6J9Q9WxDJmSVSJH0p9wIZJTcx1QACVT7VY09V/HoWSqNdBQTdV8Sfx/lNxpJ9hjfeIE
+         lShnoKI7a4Letnd+sgGL07KRSh2c43dz2C3sjAeepimpsS0o9Lb0aGQMgceSqNCPNyAs
+         vba2HTwW0dnFUGlwD9dzOrYB5MdJWAVsQddq4ayx4Kg4ZGkFqL1fEHuNcqmtYqddr0yO
+         0FK5HkgueMylaFOWuthTz4NZ2dz0haie4IgXcn+ExJK35TNjvlBM20ulvuHE/46/1erB
+         MJWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796945592; x=1797550392;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
+        b=I/ITJXnsmiSKBX+kF7AUiMs9RRLeOjNLzuThk+E07+D9nlbDy79VvJNMuf00rGggji
+         xX7ogfSqZrol0PsI3bf+LK19veEdzAnjIzNsS9r4ya9XpN3nL3c2isBjtJyPea5OgCUT
+         C28J8S/iamWUWim+oIsGP29dWxyy7zj9uN3X3FUUFeGhQBR6pYGnNNeR3r+UpxxUw/pW
+         H1d1o02srWcHJ1kZZFCSc/ZY42AcNY3MUxctWuIIaKX47WLM6Hv38cuWxKtZq8XsYkKc
+         lE/XX+i/mqJ1ryjxo3VJ68jZ9wdi6d2oL370eMByA+KKVcD4v7BGIzLJ8HhVKcaM1Bas
+         dLQA==
+X-Forwarded-Encrypted: i=1; AL+hErG8qxgZRI+8bFuqdvztWwumeQVyrVysxrasBwyA2Pq4MVnp+T6hOj+4mibR+rf7iRbjImNkjtxcwA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHDCQNrl+33F/qY/0VpOEKl5Fq12uq796b+rqoKR9pM4xPpwvOT
+	U+YdvmklrGIBuAPlMBKpoD09XGqNOeqcUJIQEHnAsChZhmsE88bHKscZvWlOo16RaIE=
+X-Gm-Gg: AZFdTZcfyVWUTDPdGQNW40iHITXl6oU7cVrnhj1AKM8qi1wGw1hpWgLCQG5tyO2/8mv
+	fbkViclia90h+Zgi3ONIvKUFRcmg/ePEcimOmjDGiB0xcL4pZV04y9BjR2O52npEvcnwQ1U4woh
+	p7dvvsesqMzxDGokXwIh+jN5uWGBHalphJxUmiWhP/bZ3IT6mJo7sGqOQYxh/C/PPw0Nl3fwszh
+	yIEjw2xAeAOxjnI1/yLuUPXuNMYwffQN9qOXCUBc8fiSdRLXDgRe+zRD7ZpESYhKlxboUp9xSPA
+	uUjiOgEwWed2bgp65Mc8Oe7XrcZJgeBsQ319Qgbi0pu+rIjffSXsAM+LJenEKdSwE+rRvfCCru8
+	YMBSJrzIIRps8izAZZQPfKW7H0iIcRm9A7rMd3armKd1OvcUq3zSv2LPe0Fq4Ji2NyMOLZmnvzJ
+	nrvP+qGVWZ0bvU/VN5AepK4WFt65R3GgWJ+sf+0WiBZG8a/evUIvmS2J3/IDBqKOj2aaH6LSMM5
+	yh6YVnBQeRl7TcaGNE9azTthdZur7SwFEDhIra2CHoamr+Cvt9voWdcaqjhcApP6CqmCK7P92Ao
+	CZlNLvGiuy2LWpgW+vUVcEWc+Q==
+X-Received: by 2002:a17:903:3504:b0:2e9:95b9:4bcb with SMTP id d9443c01a7336-2f47d36a88dmr4079415ad.14.1796945591773;
+        Thu, 10 Dec 2026 15:33:11 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f47d9b8413sm2766425ad.75.2026.12.10.15.33.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 15:33:10 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Yixun Lan <dlan@kernel.org>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>,
 	Alim Akhtar <alim.akhtar@samsung.com>,
 	Avri Altman <avri.altman@sandisk.com>,
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
-	Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
 	Aurelien Jarno <aurelien@aurel32.net>,
 	Jennifer Berringer <jberring@redhat.com>,
-	Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v11 2/2] scsi: ufs: spacemit: k3: Add UFS Host Controller
- driver
-Message-ID: <20261210215836-GKF94693@kernel.org>
+	Trevor Gamblin <tgamblin@baylibre.com>,
+	linux-scsi@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yixun Lan <dlan@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v11 0/2] Add UFS Host driver support for SpacemiT K3 SoC
+In-Reply-To: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
 References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
- <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
- <03f99ae1992a421386576c364b339a27ac5fe443.camel@pengutronix.de>
+X-Rvlab-Draft: True
+Date: Thu, 10 Dec 2026 15:33:10 -0800
+Message-ID: <7hecbon22x.fsf@baylibre.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -73,45 +121,21 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <03f99ae1992a421386576c364b339a27ac5fe443.camel@pengutronix.de>
+Content-Type: text/plain
 
-Hi Philipp,
+Yixun Lan <dlan@kernel.org> writes:
 
-On 14:02 Thu 10 Dec     , Philipp Zabel wrote:
-> On Do, 2026-12-10 at 11:06 +0000, Yixun Lan wrote:
-> > SpacemiT K3 SoC consist of UFS (Universal Flash Storage) Host Controller
-> > which has features compatible with JEDEC UFS 2.2, MIPI UniPro v1.61 and
-> > M-PHY v3.0 standard.
-> > 
-> > Tested-by: Aurelien Jarno <aurelien@aurel32.net>
-> > Tested-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-> > Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
-> > Signed-off-by: Yixun Lan <dlan@kernel.org>
-> > ---
-> >  drivers/ufs/host/Kconfig        |  13 +
-> >  drivers/ufs/host/Makefile       |   1 +
-> >  drivers/ufs/host/ufs-spacemit.c | 610 ++++++++++++++++++++++++++++++++++++++++
-> >  drivers/ufs/host/ufs-spacemit.h |  52 ++++
-> >  4 files changed, 676 insertions(+)
-> > 
-> > diff --git a/drivers/ufs/host/Kconfig b/drivers/ufs/host/Kconfig
-> > index ff170c0b6da0..fbc0ecaa3bb4 100644
-> > --- a/drivers/ufs/host/Kconfig
-> > +++ b/drivers/ufs/host/Kconfig
-> > @@ -132,6 +132,19 @@ config SCSI_UFS_VARIABLE_SG_ENTRY_SIZE
-> >  	bool
-> >  	default y if SCSI_UFS_EXYNOS && SCSI_UFS_CRYPTO
-> >  
-> > +config SCSI_UFS_SPACEMIT
-> > +	tristate "SpacemiT UFS controller driver"
-> > +	depends on SCSI_UFSHCD_PLATFORM && (ARCH_SPACEMIT || COMPILE_TEST)
-> > +	depends on RESET_CONTROLLER
-> 
-> This is not a reset controller driver, please drop the dependency.
-> 
-Right, indeed it's not a reset controller, I got a false report from sashiko.
+[...]
 
--- 
-Yixun Lan (dlan)
+> The DTS patch has been set in this series [2], Please grab and apply
+> if want to test.
+
+[...]
+
+> Link: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org [2]
+
+Tested this series with the v6 DTS patch [2] on a K3 Pico-ITX: the
+controller probes, the link comes up at HS-Gear 3 x2, and reads work
+fine (~550 MiB/s).
+
+Tested-by: Kevin Hilman <khilman@baylibre.com>
