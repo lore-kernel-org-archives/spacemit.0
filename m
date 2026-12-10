@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868649;
-	b=PMJQDxiSO/TJl0IWX63uWMpI1oYLLTFAn3sfTpAbmiIl6hjZcxFuRqCvhEs2p50rvASp
-	 wUqmqD4AP0fUB2/N/9w1AaCWzZza2dNmisIl/I1pmnrvNHXJuNdL+S4xWeoRvMMogU90s
-	 txAiufb+jMO5BO59Z0Ljf2wPAfZPx/xAmZMzrS0hO6Rw9cW1WKHeOzz04h8lqP/SXqGCd
-	 iouwErXbsFHrQdGtbtInrSGWRK+JmI0kjyvh251tM4KpYi26+EAgc77SqYddTwe8eJkbx
-	 47F8jYeQp7rU6WJlLRKgGdsZ0Nc9ZjH6wBIYTBAGT2THeBTJYmi9Ch5PnFLZg2CdoVA==
+	t=1796890558;
+	b=cSHM60qrcA5xxKbWM1hFgBPBhkIPAM8qHwFMGMref/xFIDAU35WBxsb1JnZCfIH3vi59
+	 yyZfHKL0XOMruD28mlAqZnAtwYAY4A+iiPcs79CH5NGzfRrVWDSKITdSp+7Kqorozpss8
+	 /uePLIz+KY16dVvVj3ub6vwv0FiKxjZq9lU01ge27wwWuWdxCr2OvLP3BVv4UQOE4h/LB
+	 YAen1/L2YcQigfoXx6rpLogoiJrdTljugMxoN0rP5B9sgsFpCZta1ZbGcFNN9gCf21aHM
+	 WGQiM9NDmxfoSmjPx+YGqVm7d3ET4xfD81VJDib8oYUkR7T3Ml+ZnN+A7bPtDNShsUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868649;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=ogIAv3npJlNJSClcCWJzXGtU1DPUulmrm18v/P5W0VA=;
-	b=m3YsdJuD+D3xAuEyS1+dIkHw+3whVvzFIdhK3RogybbLbCreJQGUlZpwFEz5qHVDsBiB
-	 oossRfJ8uPrH5BQ+o3ucerBEZlIagxr+z145hZq/0e6JOMgVt1tMjmNvLdOINGb+wnG16
-	 CaiWWJCnNu2xGkjPTG4+DkPCB9wOXkXBnHwHSp1yiLV9jfUjpzW4yHwjcAtahjnqmzU0O
-	 k2ilZ5OJjhcaGnxBvKH4j3EgkfIzEcbBvQCbxrzowf4aKymn9mUZ4v7YGLQ4sHRTU92k0
-	 KjvrqApEcyAkqbTW1MqHsI0u9uUqeKWGCgD1DL7hZ50Ko2EqfaeuwgX1V6+A2/F1Dyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890558;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1vASEcxQ68iPFJ5TZ3isyfiFHaZQpHmGYOJ+N9uBZcs=;
+	b=DN6d+kx8f3K2E9K4ouZXoVDnYwjcNBFPAWxx1+Wb5iUxTF6alpUmaKbg7plShsBAK2Jz
+	 Gjp2GCdP/kAzvG7LDx8gLq+tWvQEzmY3ZhTW1EEzDXtR7x+PnOmH8AkPrWANm7qRQ5Hol
+	 eOgEtBP4jO2moT3jvMHExFy/HG041nswaBSbyJe/Z4ZLVPb2oyr5UUfWOUWBjr8/FbwGp
+	 oI3FSnY9t+/OiKzNe95zHZ6MRkyKuGTjwripDP0qgy4HAp27bEgBCA/lUBwVfQ8FRUGs/
+	 +XLHNhfHUe3BY0nzFxzerqP51gwDZfNrTuyKZ+qmh3BeypHWvwG0ULfCVpbOLKCW97Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=xFTX75LN;
-	arc=none smtp.remote-ip=54.254.200.128
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEeypc1G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 364E9606A31A
-	for <spacemit@lists.linux.dev>; Thu, 10 Dec 2026 02:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 364E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4091B606A31A;
+	Thu, 10 Dec 2026 08:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=xFTX75LN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796868626;
-	bh=ogIAv3npJlNJSClcCWJzXGtU1DPUulmrm18v/P5W0VA=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=xFTX75LN5cpxeyFFkxAZJxcoRKO+LV4qEEXhndsDwP55j93kYzj3hrpsJ0bewAfvD
-	 jMDEyUWk3EdCJBaD3osDy4GMLchODGrzRF2PCuhfTSaPo0w10Oat9IPohvnRF99UXH
-	 DCArwEuIM9M749zhu9xe1wYZaueWoi7IdOpqoLP8=
-X-QQ-mid: esmtpsz11t1796868621t62ccbd5b
-X-QQ-Originating-IP: 5B+ikuOxeM6rnlf48xDFWI2i7QXxfef3ZuzRnUKjJWc=
-Received: from snode5.dc.com ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 10 Dec 2026 10:10:18 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 8328810487399920174
-EX-QQ-RecipientCnt: 14
-From: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>
-To: Yixun Lan <dlan@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEeypc1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFB911F00936;
+	Thu, 10 Dec 2026 08:15:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890557;
+	bh=1vASEcxQ68iPFJ5TZ3isyfiFHaZQpHmGYOJ+N9uBZcs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NEeypc1G4IeAgC+frb2/G35cHM+Z3bOeN56dAKd+t4/PCvg4D7wn7wrqtgc8X0+AV
+	 X5qa0dhH1rCzmDLcWDoPzLOIf2SB1aIxp9ewMHx7qVSQTb2sT19AzxYX1KnTGI66Lo
+	 Rk+t3M5lrasljP5K+15ln/KpwnBo/8Kba6BOdQvt8nc11hNNQLeRsRWlj0P+hHpkvi
+	 Kk/WDwJAZvf1I9hRrEP9ChstiISX5sBfEDc7wunidZf2vPuHXX1XliuPchTXVVNjLs
+	 xy5yKm+LztVZ7Vc97MuI4gpaACkrLJyBnHmTG9S2xj7izNr1sNG3OYwz+4eyL5J6QG
+	 JiFfDFUIccvCw==
+Date: Thu, 10 Dec 2026 16:15:53 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Wang Yang <yang.wang@deepcomputing.io>
+Cc: linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>,
+	Yixun Lan <dlan@kernel.org>,
 	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: spacemit@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH V2] riscv: dts: spacemit: sort K1/K3 pinctrl configs alphabetically
-Date: Thu, 10 Dec 2026 10:10:11 +0800
-Message-Id: <20261210021011.4136442-1-chunyan.zhang@linux.spacemit.com>
-X-Mailer: git-send-email 2.34.1
+	Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev
+Subject: Re: [PATCH v2 09/13] platform/chrome: Add SpacemiT K3 eSPI EC
+ transport
+Message-ID: <axpfuU2rVGf-ruKL@tzungbi-laptop>
+References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+ <20261204042112.2985112-10-yang.wang@deepcomputing.io>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -78,421 +62,247 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: Ns4SmXjqbGH3vZNHVWj7JlXANVPxudcWVXFaQFFqzGOL0AyoXIPM4zBz
-	axLHKdwgNZxIGEdBiRR5NVn6+ggavHs4NAzBtG3fhqGNmCKwBMqN6w2lQQ/CqJo10u83c9W
-	Tlc6ManPrLv+HAuKu8gk38MdBW98YtdOxwqRiQvUHp3OIFjCYUCtdCBT0LKvI1YOOhMR+6+
-	RJjAwbUs4IIMzMjKSZOHDSKhc21Uo1E6Q3cltXA7U7pDlPfc7aCCwRb7kbSnjP0//uSiyGy
-	q6koTm1gO5wttdzX/3fqok/f6tiGwqFo3aveaBt+SUdxEMzswEQKH9ZWhlJABp3aDwW4yBs
-	GDd2nLNZwG5P4PcWtoA6fVHR/UYuEbUTwBopWWiXpuqj6jDLxtu7JY/ny4p77Pw2+5Z7gXz
-	r/yTg12YAASBA1cei/F7MCxovvbBdtPSyoNrew3Tzg2i0wrMacHk2yBe6HZ+wwdB9SQ2FWW
-	lkDImrM7kUwy9JMXq9ig1Za0YKNYYaNPqapIQoyvpfCLrRPjB4W1YYlvRvUqxrK25GqQR+Y
-	nmfl1NuqdR2+wdpnE2yORf4hk4dvXcdNj0SGyvwL6cEb1P6aMRgWr+2U9AZ5ebQvTMJ9hv3
-	RHBe4gwSmy7TXWtt5LjQE9IcTp0B2S+sFDTJFSgxoEO0V+za3oMzhdgVsRLAr5DvFvqdQGQ
-	uYn9x5DElcoHxQVlc/7GC3sQZOs2kG4nQ7bTSpoyPdXanMbPJumVHqm6KK/MZihcoRlptih
-	GAnZohz26ndlCCZ+tvrFnkio+Po5KQtzeqJPJaQA0ZaGiXk9+6guQH+42YIcNc9wif7PPat
-	wqdH33AIVW1O6So8VCONy3uUxgFnIS1x9ZtX/9kRSYcY5SXlMu+aNZHNFOCsz8fQRg7RW/S
-	+tuTbn88BMbuVA+P21f5rGtCspLDTPMdq3WyS1TzDlaY7GXQq7ImOvsitkOtp3L0VT7gobg
-	Sp0m/RfcuydhmwdQwQjzNV1aq6PiHrPkr1uqSUrORyYC4ss085EHMUONrOWuDTMYDWf1TT9
-	LJTOHwh+bqb99SyRgYr1LtK+4NRiG+TK1o+A3CsazSCebh/CWBRYcScwt9znxUPk8YtxacA
-	ERBlQkiAaguQbtjgndl1aLbiwVfJZMkGA==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204042112.2985112-10-yang.wang@deepcomputing.io>
 
-Sort the pin configuration nodes alphabetically in the K1 and K3
-pinctrl files.
+On Fri, Dec 04, 2026 at 12:21:07PM +0800, Wang Yang wrote:
+> Map the K3 non-linear window and reuse the common LPC-style protocol
+> helpers. Keep K3 readiness, five-second timeout and link recovery
+> in the vendor backend. Recover a timed-out link without replaying
+> a command that may already have executed. Let the EC core request
+> the firmware-configured event IRQ.
+> 
+> Use module cros_ec_espi_spacemit, CONFIG_CROS_EC_SPACEMIT_K3 and
+> compatible spacemit,k3-cros-ec. This is a K3-specific interface.
+> 
+> Require the firmware event IRQ before accessing the EC. Serialize host
+> commands and direct memory reads with link recovery. Retry transient
+> negotiation failures, then wait for the EC ID on the established link.
+> Give the already negotiated link time to publish its ID before resetting
+> it at probe. Recover synchronously during protocol negotiation. Once
+> the core installs the dedicated GPIO IRQ action, defer link recovery to
+> a workqueue so the GPIO bank thread can service other pins. Prevent
+> queued recovery from outliving a failed probe. Reject window accesses
+> while recovery is active. Check request and response sizes against the
+> K3 packet window.
+> 
+> Check a pending link recovery before enabling the event IRQ on resume.
+> Prepared with OpenAI Codex assistance.
 
-No functional change.
+The commit message reads like a list of implementation details rather than
+a high-level summary.
 
-Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>
----
-V2:
-- Place gmac0/1 phy nodes before rgmii in k3-pinctrl.dtsi.
+> @@ -160,6 +160,18 @@ config CROS_EC_LPC
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called cros_ec_lpcs.
+>  
+> +config CROS_EC_SPACEMIT_K3
 
-V1: https://lore.kernel.org/all/20261209113116.1460442-1-chunyan.zhang@linux.spacemit.com/
----
- arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi | 202 +++++++++----------
- arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 114 +++++------
- 2 files changed, 158 insertions(+), 158 deletions(-)
+Forgot to rename?  See comments below.
 
-diff --git a/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-index 8c57ca05dabd..5cf245703bdf 100644
---- a/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-@@ -89,6 +89,87 @@ i2c8-0-pins {
- 		};
- 	};
- 
-+	mmc1_cfg: mmc1-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
-+				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
-+				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
-+				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
-+				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
-+			bias-pull-up = <1>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
-+			bias-pull-down = <1>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	mmc1_uhs_cfg: mmc1-uhs-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
-+				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
-+				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
-+				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
-+				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
-+			bias-pull-up = <1>;
-+			drive-strength = <42>;
-+			power-source = <1800>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
-+			bias-pull-down = <1>;
-+			drive-strength = <42>;
-+			power-source = <1800>;
-+		};
-+	};
-+
-+	pcie0_3_cfg: pcie0-3-cfg {
-+		pcie0-3-pins {
-+			pinmux = <K1_PADCONF(54, 3)>,	/* PERST# */
-+				 <K1_PADCONF(55, 3)>,	/* WAKE# */
-+				 <K1_PADCONF(53, 3)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pcie1_3_cfg: pcie1-3-cfg {
-+		pcie1-3-pins {
-+			pinmux = <K1_PADCONF(59, 4)>,	/* PERST# */
-+				 <K1_PADCONF(60, 4)>,	/* WAKE# */
-+				 <K1_PADCONF(61, 4)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pcie2_4_cfg: pcie2-4-cfg {
-+		pcie2-4-pins {
-+			pinmux = <K1_PADCONF(62, 4)>,	/* PERST# */
-+				 <K1_PADCONF(112, 3)>,	/* WAKE# */
-+				 <K1_PADCONF(117, 4)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pwm14_1_cfg: pwm14-1-cfg {
-+		pwm14-1-pins {
-+			pinmux = <K1_PADCONF(44, 4)>;
-+			bias-pull-up = <0>;
-+			drive-strength = <32>;
-+		};
-+	};
-+
- 	qspi_cfg: qspi-cfg {
- 		qspi-pins {
- 			pinmux = <K1_PADCONF(98, 0)>,    /* QSPI_DATA3 */
-@@ -110,6 +191,26 @@ qspi-cs1-pins {
- 		};
- 	};
- 
-+	ssp3_0_cfg: ssp3-0-cfg {
-+		ssp3-0-pins {
-+			pinmux = <K1_PADCONF(75, 2)>,	/* SCLK */
-+				 <K1_PADCONF(77, 2)>,	/* MOSI  */
-+				 <K1_PADCONF(78, 2)>;	/* MISO */
-+
-+			bias-disable;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+
-+		ssp3-0-frm-pins {
-+			pinmux = <K1_PADCONF(76, 2)>;	/* FRM (frame) */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+	};
-+
- 	/omit-if-no-ref/
- 	uart0_0_cfg: uart0-0-cfg {
- 		uart0-0-pins {
-@@ -545,105 +646,4 @@ uart9-2-pins {
- 			drive-strength = <32>;
- 		};
- 	};
--
--	pcie0_3_cfg: pcie0-3-cfg {
--		pcie0-3-pins {
--			pinmux = <K1_PADCONF(54, 3)>,	/* PERST# */
--				 <K1_PADCONF(55, 3)>,	/* WAKE# */
--				 <K1_PADCONF(53, 3)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pcie1_3_cfg: pcie1-3-cfg {
--		pcie1-3-pins {
--			pinmux = <K1_PADCONF(59, 4)>,	/* PERST# */
--				 <K1_PADCONF(60, 4)>,	/* WAKE# */
--				 <K1_PADCONF(61, 4)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pcie2_4_cfg: pcie2-4-cfg {
--		pcie2-4-pins {
--			pinmux = <K1_PADCONF(62, 4)>,	/* PERST# */
--				 <K1_PADCONF(112, 3)>,	/* WAKE# */
--				 <K1_PADCONF(117, 4)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pwm14_1_cfg: pwm14-1-cfg {
--		pwm14-1-pins {
--			pinmux = <K1_PADCONF(44, 4)>;
--			bias-pull-up = <0>;
--			drive-strength = <32>;
--		};
--	};
--
--	ssp3_0_cfg: ssp3-0-cfg {
--		ssp3-0-pins {
--			pinmux = <K1_PADCONF(75, 2)>,	/* SCLK */
--				 <K1_PADCONF(77, 2)>,	/* MOSI  */
--				 <K1_PADCONF(78, 2)>;	/* MISO */
--
--			bias-disable;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--
--		ssp3-0-frm-pins {
--			pinmux = <K1_PADCONF(76, 2)>;	/* FRM (frame) */
--
--			bias-pull-up = <0>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_cfg: mmc1-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
--				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
--				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
--				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
--				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
--			bias-pull-up = <1>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
--			bias-pull-down = <1>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_uhs_cfg: mmc1-uhs-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
--				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
--				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
--				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
--				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
--			bias-pull-up = <1>;
--			drive-strength = <42>;
--			power-source = <1800>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
--			bias-pull-down = <1>;
--			drive-strength = <42>;
--			power-source = <1800>;
--		};
--	};
- };
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-index cb4f4f4e33af..5a8ae84da34d 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-@@ -11,6 +11,16 @@
- #define K3_GPIO(x)	(x / 32) (x % 32)
- 
- &pinctrl {
-+	gmac0_phy_0_cfg: gmac0-phy-0-cfg {
-+		gmac0-phy-0-pins {
-+			pinmux = <K3_PADCONF(14, 1)>;   /* gmac0_int */
-+
-+			bias-disable;
-+			drive-strength = <25>;
-+			power-source = <1800>;
-+		};
-+	};
-+
- 	gmac0_rgmii_0_cfg: gmac0-rgmii-0-cfg {
- 		gmac0-rgmii-0-pins {
- 			pinmux = <K3_PADCONF(0, 1)>,	/* gmac0_rxdv */
-@@ -35,9 +45,9 @@ gmac0-rgmii-0-pins {
- 
- 	};
- 
--	gmac0_phy_0_cfg: gmac0-phy-0-cfg {
--		gmac0-phy-0-pins {
--			pinmux = <K3_PADCONF(14, 1)>;   /* gmac0_int */
-+	gmac1_phy_0_cfg: gmac1-phy-0-cfg {
-+		gmac1-phy-0-pins {
-+			pinmux = <K3_PADCONF(35, 1)>;	/* gmac1 int */
- 
- 			bias-disable;
- 			drive-strength = <25>;
-@@ -68,16 +78,6 @@ gmac1-rgmii-0-pins {
- 		};
- 	};
- 
--	gmac1_phy_0_cfg: gmac1-phy-0-cfg {
--		gmac1-phy-0-pins {
--			pinmux = <K3_PADCONF(35, 1)>;	/* gmac1 int */
--
--			bias-disable;
--			drive-strength = <25>;
--			power-source = <1800>;
--		};
--	};
--
- 	/omit-if-no-ref/
- 	i2c1_1_cfg: i2c1-1-cfg {
- 		i2c1-1-pins {
-@@ -123,6 +123,50 @@ i2c8-pins {
- 		};
- 	};
- 
-+	mmc1_cfg: mmc1-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
-+				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
-+				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
-+				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
-+				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <25>;
-+			power-source = <3300>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
-+
-+			bias-pull-down;
-+			drive-strength = <25>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	mmc1_uhs_cfg: mmc1-uhs-cfg {
-+		mmc1-uhs-data-cmd-pins {
-+			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
-+				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
-+				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
-+				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
-+				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+			power-source = <1800>;
-+		};
-+
-+		mmc1-uhs-clk-pins {
-+			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
-+
-+			bias-pull-down;
-+			drive-strength = <21>;
-+			power-source = <1800>;
-+		};
-+	};
-+
- 	/omit-if-no-ref/
- 	pwm0_0_cfg: pwm0-0-cfg {
- 		pwm0-0-pins {
-@@ -744,48 +788,4 @@ uart0-0-pins {
- 			drive-strength = <25>;
- 		};
- 	};
--
--	mmc1_cfg: mmc1-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
--				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
--				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
--				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
--				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
--
--			bias-pull-up = <0>;
--			drive-strength = <25>;
--			power-source = <3300>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
--
--			bias-pull-down;
--			drive-strength = <25>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_uhs_cfg: mmc1-uhs-cfg {
--		mmc1-uhs-data-cmd-pins {
--			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
--				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
--				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
--				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
--				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--			power-source = <1800>;
--		};
--
--		mmc1-uhs-clk-pins {
--			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
--
--			bias-pull-down;
--			drive-strength = <21>;
--			power-source = <1800>;
--		};
--	};
- };
--- 
-2.34.1
+> +	tristate "SpacemiT K3 ChromeOS EC over eSPI"
 
+Remove the "K3" and position the driver to support SpacemiT ChromeOS EC.
+
+> +	depends on CROS_EC && SPACEMIT_ESPI_BUS
+> +	select CROS_EC_LPC_PROTO
+> +	help
+> +	  Support a ChromeOS EC connected through the SpacemiT K3 eSPI
+> +	  peripheral shared-memory window. The transport supports host
+> +	  command protocol versions 2 and 3 and EC event interrupts.
+
+Newer transport drivers usually support version 3 only.  I'm curious why
+it supports version 2 as well.
+
+> +
+> +	  To compile this driver as a module, choose M here: the module
+> +	  will be called cros_ec_espi_spacemit.
+
+As the module name suggests, the Kconfig should be renamed to
+CROS_EC_ESPI_SPACEMIT.
+
+> diff --git a/drivers/platform/chrome/Makefile b/drivers/platform/chrome/Makefile
+> index 00d3d9fba1e0..a0731d359104 100644
+> --- a/drivers/platform/chrome/Makefile
+> +++ b/drivers/platform/chrome/Makefile
+> @@ -15,6 +15,7 @@ obj-$(CONFIG_CROS_EC_I2C)		+= cros_ec_i2c.o
+>  obj-$(CONFIG_CROS_EC_ISHTP)		+= cros_ec_ishtp.o
+>  obj-$(CONFIG_CROS_TYPEC_SWITCH)		+= cros_typec_switch.o
+>  obj-$(CONFIG_CROS_EC_RPMSG)		+= cros_ec_rpmsg.o
+> +obj-$(CONFIG_CROS_EC_SPACEMIT_K3)	+= cros_ec_espi_spacemit.o
+
+As the file name suggests, the Kconfig should be renamed to
+CROS_EC_ESPI_SPACEMIT.
+
+> diff --git a/drivers/platform/chrome/cros_ec_espi_spacemit.c b/drivers/platform/chrome/cros_ec_espi_spacemit.c
+> new file mode 100644
+> index 000000000000..cb5c37d1a24d
+> --- /dev/null
+> +++ b/drivers/platform/chrome/cros_ec_espi_spacemit.c
+> @@ -0,0 +1,568 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * ChromeOS EC interface for the SpacemiT K3 eSPI controller
+> + *
+> + * Copyright (c) 2012 The Chromium OS Authors.
+> + * Copyright (c) 2024 SpacemiT, Inc.
+
+Only the SpacemiT copyright is needed here.
+
+> +static int cros_ec_espi_read_bytes(struct cros_ec_device *ec,
+> +				   unsigned int offset, unsigned int length,
+> +				   u8 *dest)
+> +{
+...
+> +	if (offset == EC_LPC_ADDR_HOST_CMD) {
+> +		if (*dest == ESPI_INVALID_STATUS_VALUE)
+> +			ec_espi->invalid_status_polls++;
+> +		else
+> +			ec_espi->invalid_status_polls = 0;
+> +	}
+> +
+> +	if (offset == EC_LPC_ADDR_HOST_CMD &&
+> +	    ec_espi->invalid_status_polls >= ESPI_INVALID_STATUS_MAX_POLLS)
+> +		return -ETIMEDOUT;
+
+The two if-blocks can be combined.  invalid_status_polls is only possible
+to reach ESPI_INVALID_STATUS_MAX_POLLS after it is incremented.
+
+> +static int cros_ec_pkt_xfer_espi_once(struct cros_ec_device *ec,
+> +				      struct cros_ec_command *msg)
+> +{
+> +	struct cros_ec_espi *ec_espi = ec->priv;
+> +
+> +	if (msg->outsize > EC_LPC_HOST_PACKET_SIZE - sizeof(struct ec_host_request) ||
+> +	    msg->insize > EC_LPC_HOST_PACKET_SIZE - sizeof(struct ec_host_response))
+> +		return -EMSGSIZE;
+> +
+> +	ec_espi->invalid_status_polls = 0;
+> +	usleep_range(500, 1000);
+
+Why the delay?
+
+> +static int cros_ec_cmd_xfer_espi_once(struct cros_ec_device *ec,
+> +				      struct cros_ec_command *msg)
+> +{
+> +	struct cros_ec_espi *ec_espi = ec->priv;
+> +
+> +	if (msg->outsize > ESPI_HOST_PARAM_SIZE || msg->insize > ESPI_HOST_PARAM_SIZE)
+> +		return -EMSGSIZE;
+> +
+> +	ec_espi->invalid_status_polls = 0;
+> +	usleep_range(500, 1000);
+
+Same here, why the delay?
+
+> +static int cros_ec_espi_read_id(struct cros_ec_device *ec, u8 *buf)
+> +{
+> +	return cros_ec_espi_read_bytes(ec, EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID, 2, buf);
+> +}
+
+What is the expected return value of the function?
+
+> +static int cros_ec_espi_wait_for_id(struct cros_ec_device *ec,
+> +				    unsigned long deadline)
+> +{
+> +	u8 id[2];
+> +	int ret;
+> +
+> +	do {
+> +		ret = cros_ec_espi_read_id(ec, id);
+> +		if (ret < 0)
+> +			return ret;
+> +		if (cros_ec_espi_valid_id(id)) {
+> +			/* The ID appears before the command window is ready. */
+> +			msleep(100);
+
+If the msleep() is for waiting until the command window is ready, the
+function should be renamed to something like
+cros_ec_espi_wait_until_ready().
+
+> +static int cros_ec_espi_recover_controller(struct cros_ec_device *ec,
+> +					   unsigned long deadline)
+> +{
+> +	unsigned long interval = msecs_to_jiffies(ESPI_RECOVERY_RETRY_INTERVAL_MS);
+> +	int ret;
+> +
+> +	do {
+> +		ret = spacemit_k3_espi_recover(ec->dev->parent);
+> +		if (!ret)
+> +			return cros_ec_espi_wait_for_id(ec, deadline);
+> +		if (ret != -ETIMEDOUT && ret != -EBUSY && ret != -EIO)
+> +			return ret;
+> +		if (time_after_eq(jiffies + interval, deadline))
+> +			break;
+
+It can return ret or an error code directly.
+
+> +		msleep(ESPI_RECOVERY_RETRY_INTERVAL_MS);
+> +	} while (time_before(jiffies, deadline));
+
+And the loop can be converted to a pure for(;;) (i.e., no need to check
+for time_before() as the time_after_eq() already checks).
+
+> +static int cros_ec_espi_xfer(struct cros_ec_device *ec,
+> +			     struct cros_ec_command *msg,
+> +			     int (*xfer_once)(struct cros_ec_device *ec,
+> +					      struct cros_ec_command *msg))
+> +{
+> +	struct cros_ec_espi *ec_espi = ec->priv;
+> +	int ret;
+> +
+> +	mutex_lock(&ec_espi->io_mutex);
+> +	ret = cros_ec_espi_ensure_ready(ec);
+> +	if (ret)
+> +		goto unlock;
+> +
+> +	ret = xfer_once(ec, msg);
+> +	/*
+> +	 * A lost completion does not mean that the EC did not execute the
+> +	 * command. Repair the link without replaying a potentially destructive
+> +	 * operation, such as an I2C passthrough write.
+> +	 */
+
+What does the comment mean?
+
+> +	if (ret == -ETIMEDOUT) {
+> +		ec_espi->needs_recovery = true;
+> +		cros_ec_espi_ensure_ready(ec);
+
+Why does it call cros_ec_espi_ensure_ready() in the error handling path?
+
+> +static int cros_ec_espi_readmem(struct cros_ec_device *ec, unsigned int offset,
+> +				unsigned int bytes, void *dest)
+> +{
+> +	struct cros_ec_espi *ec_espi = ec->priv;
+> +	int ret;
+> +
+> +	mutex_lock(&ec_espi->io_mutex);
+> +	ret = cros_ec_espi_ensure_ready(ec);
+> +	if (!ret)
+> +		ret = cros_ec_lpc_readmem(ec, &cros_ec_espi_io, EC_LPC_ADDR_MEMMAP,
+> +					  offset, bytes, dest);
+
+To be neat, use an "unlock" label and goto just like cros_ec_espi_xfer().
+
+> +static int cros_ec_espi_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct cros_ec_device *ec;
+> +	struct cros_ec_espi *ec_espi;
+> +	struct resource *res;
+> +	int irq, ret;
+> +
+> +	irq = platform_get_irq(pdev, 0);
+> +	if (irq < 0)
+> +		return irq;
+> +
+> +	ec_espi = devm_kzalloc(dev, sizeof(*ec_espi), GFP_KERNEL);
+> +	if (!ec_espi)
+> +		return -ENOMEM;
+> +
+> +	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+> +	if (!res || resource_size(res) < 0x300)
+
+The magic number deserves a comment.
