@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893816;
-	b=1lYh966xD3YkJh7KKr7e4Y32K5jSAL3ZDHQ98p8/DslmsFVP2SrlV4rqs467Wbelz5ep
-	 Zd72cJNR5MHxvchorC7qnVoICM+5Gyze3iKkUx1PKLGY9c5kk/FjVIYT2hQY4Z8+Xrmq2
-	 Gv60U7tn9l+8Wf9eyQ62xlqB0N6uSEUvYJgOrOBXxoTE3s78nq/alrQ1fAE3km24TSrvI
-	 Dd0vDTwLcmqPRLJBx07qxQZGhObrKc/qEkyS7VVRTgdZ9/5AmGi/bZcEhZ6kys88y1XTd
-	 B8ReKvoKFmtqj3MeaDFpMf6P1hu7ZY8gAmSRKmSuPspc6WsfKH6Ga8DXGIownw/3zzQ==
+	t=1796900810;
+	b=jP56aWWrWfg7qe5O71rCeLVP/Gq1Ly69tt+rSMuy4fxvYRKwYeiB654kZxyPJoIx5cJj
+	 EAMvDqPz3aQi0dTPB2RQFs3Q8QkzzLgi8FvNPSVGowX2Kcaie044AF4p2uopDXoCGnbsR
+	 FC0dIYsZL/F4OdXEk64Pdt+rmGNulFEOSA8c1rhIbsFwNEjSsPoMME6L3WOgkwNb8N5c6
+	 a3exjVROe0erA6qwjGH22NGpqR6WJ6N19BD7QKQJJLF/zrKLdFKpY5ERhIQKBRd9XUnol
+	 SKsBEXzOMJqycR20sNZA7BCs78FFnmEjI5Tw+ZgEuf+EX6a9LNv5jnkznma+gJ6OPGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893816;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=wq8wrFlBqrD2A/WoUtk7KKKoT4gLGRAUgSYWo+4MXlc=;
-	b=05+sIKYhVeKNlwp6W9nIKB0ZQec5DhL3ZVePcyBq8cnVmJVcXVjygkw2tBMDztp2xtCc
-	 5N/xcixoyaH56pFBl/k5AhSEgRiHIN2f4WF2u8oY7NS5exTzhRwODluAJzbjP/OL1kTLP
-	 rxS7PFmYoIg5DwqI4ilLV4dbX+zT7xsX8roX38aSGf3JFRiezoABYx7M+vAUTVmL1sjGp
-	 HR7tOJlBy6R/ODp6xRz40h2YPqtfUXh5hmkyEzMoyRrgHNEOo/gPB5nuXz1MruU8+hgYo
-	 G/KrlM3JDkLm330EXMOLCvR+jeC2WjVx4s+aNh3r3c1jkYKLNWZBKohRLu5wFFkyJwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900810;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=gslX8uo8bmDEVHGJhH797mnlU1SfJPxIJFPw2w3H85c=;
+	b=X1JA9jW+yaJid8N9Kz5nGF7ZUF2pT8As6ARP0McOcKR0YxLdiCTlnrL3eMXkaPaxIf7K
+	 du919invVm5rWcj3KqBctoi8dtQNUugPw9Z7h1DOx7XHgQjVfThqOofLa6onqkwNRzFbg
+	 HIwl/fTstOZkxDxF+147hY/heeLqpbNa/0hUD0FL+zwvf5K5BxrFC1neVU0i9kDKI4Kps
+	 hk72wMtj8L5l0MweCsmc9My7rKutDmsIXa/bC6OHxTWP4oGQDnLEJ3Nxehu+8CIcWPqKT
+	 a9iiWx1Al3RqlPlvW1OBbPPt7uHkaTdpXMRdUmpfRDGMN+8ktm2QzyEr9GP3t1wh+6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bYFgRkx4;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjlw4ig6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00C9606A32D
-	for <spacemit@lists.linux.dev>; Thu, 10 Dec 2026 09:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00C9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01BA606A339;
+	Thu, 10 Dec 2026 11:06:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bYFgRkx4
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jlRk33XVGzKpB2;
-	Thu, 10 Dec 2026 10:10:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796893804;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wq8wrFlBqrD2A/WoUtk7KKKoT4gLGRAUgSYWo+4MXlc=;
-	b=bYFgRkx4sKwaCEB4mSRUTlvXwcUUOuFHA6jzNziE2p5omj/VfteQD7JzL5hNssRIWQ4De6
-	ZsMxkPeniNoebTb3F5GFab/sl1LB4F1SeRk6mysE/K/9Q8chfUlSEKeSVAZbUuus2wSFOT
-	2IcbmmrSo01uPbn1tZQ3ZWk3nNccxXsRmi+edJqQcpxK/20rlexofOZB/4w2wW8/lIrOqa
-	eS2tYHch/HqPapkKqzoPeoMAswyNrLuw40QhMZTVR+3CpzrrAjE+WXYqRoPVeFIn00OAK8
-	uoaNRlMvMbZ1pkMvLIxudZW8Y0gdf09bW3Ohu7f3RuJhU3nUExcxZDoPEpK8cQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjlw4ig6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5701C1F00936;
+	Thu, 10 Dec 2026 11:06:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796900810;
+	bh=gslX8uo8bmDEVHGJhH797mnlU1SfJPxIJFPw2w3H85c=;
+	h=From:Subject:Date:To:Cc;
+	b=mjlw4ig6ou/8h3S8XFDt+DsM5uHZ6HFCLsxVoZRgkwAuFfadmW5OkABny83+62y0F
+	 7no6KmTR5nxhLTAE3TdkkbG8vTnZJZxQ/Bc9MMwuxB5aa+6ckSMSqHVBusJJ749Rq/
+	 TeklIBba3SJSOTzv9+22t2ii53shZPtN2/wzKrPTpMfPzmTbBRKLpoDQLlKyx8GiLO
+	 qGFtFhyfcqr0bh34a2nPEEpWKQ02i+9JUOqukXEwnitp7taOtyoRaSmw1VIyfpI+5Y
+	 547T/kfaKKQxI49ve6jJRWs6Q+FtFoFowG5CG8ErSVIq5dzfRORYDS8ewe/8SDhJOO
+	 ic+5H4XJdLciQ==
+From: Yixun Lan <dlan@kernel.org>
+Subject: [PATCH v11 0/2] Add UFS Host driver support for SpacemiT K3 SoC
+Date: Thu, 10 Dec 2026 11:06:30 +0000
+Message-Id: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -59,107 +52,176 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 17:09:36 +0800
-Message-Id: <DNGXOL48GUTL.120GOBLLD2STI@mailbox.org>
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Jiayu Du" <duge1256@gmail.com>, <daniel.lezcano@kernel.org>,
- <rafael@kernel.org>
-Cc: <rui.zhang@intel.com>, <lukasz.luba@arm.com>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <dlan@kernel.org>,
- <troy.mitchell@linux.spacemit.com>, <pjw@kernel.org>, <palmer@dabbelt.com>,
- <aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <p.zabel@pengutronix.de>,
- <me@ziyao.cc>, <linux.amoon@gmail.com>, <shuwei.wu@mailbox.org>,
- <linux-pm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <ipedrosa@redhat.com>,
- <aurelien@aurel32.net>, <srini@kernel.org>
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-X-Mailer: aerc 0.21.0
-References: <20261204142313.137015-1-duge1256@gmail.com>
-In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
-X-MBO-RS-ID: 8810c2b880dae3aa584
-X-MBO-RS-META: brs7os6ac4ekdzo8tb4dh6g15ectsqkx
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23SS27DIBAA0KtEXpdqPphPV71H1QUYSNxWcWQnV
+ qsody9OpNoVLAdmHsPAtZni2MepedldmzHO/dQPxxwgPu2a7uCO+yj6kBcaAlKgoBVgxCeLS5r
+ EdDmdhvEsOuMZTJTYRmpy3WmMqf++o2/vj3i6+I/YnRdoyTj003kYf+6nzrjkPXwNVPFnFCDQK
+ enYeSSTXj/jeIxfz8O4b5YDZtoQVGtxzq6QLbBy5EiiKQheCQOqRnAmgHXyTOS64AtCroTN9RV
+ CZiIXO/LB6sAl0W4IrHbRLrNIbdCYEEiHglAbgrBGZFew1FYr44isLQj9RyDUX0Rnwnu2ADol6
+ 2JBmJXA+kXygERkT62ymkKQBWE3BFXHaTMR8gyiB6sCll0grAYBV/8WLIjO2x59ZIZ/yO12+wX
+ rwTs1IwMAAA==
+X-Change-ID: 20260605-08-k3-ufs-support-c8b308e415e2
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Avri Altman <avri.altman@sandisk.com>, Bart Van Assche <bvanassche@acm.org>, 
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ Aurelien Jarno <aurelien@aurel32.net>, 
+ Jennifer Berringer <jberring@redhat.com>, 
+ Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Yixun Lan <dlan@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5258; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=6PpQEBgn/Gk/27YCFXiXdarAzhw36FGrLA9DDOVgrGI=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrGoe7wjUQIGjBHwH6Q2v/cBjofQmUTv7dsYt9B
+ kSBJVQvmlSJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaxqHuxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+29TQ/8DvlbXLAqjzBAQJn9/WPT75IkwWht1T4LypmGf9SuqC4vqbwiaJv8H
+ jnaS6zUOFbnOzdHwYjoOMMRC6BQ2etya3hEmYlm71D9FQL9ICNayrFo6VVx+tXIJUUJxLg62qkF
+ jhsuEZ2b3jIeZp/qJR+iQJY7sYWGt2uuz9FV/31zZR/c/W6ChbEAFIjL43fIIES8SpQZt0HZFzd
+ mWR4FJKA03qOOBuRTIpx8eUlPu3V5Ie2z56HdeKbbC/28VgoGMTqTQbJq9zM6FFxU6hy1RVBNdJ
+ vJmpTq5kDmtnReIVfHymCjwJQkxAY7b4K6LTcqmtOG7CFjveeZ18+A4plfqxVU8xfs7eiTKeoRd
+ OEXJDf4EZh6oO0G7lWQA4jCjj2OPMb5x/0mGxAWtI+oCmUTH26LDw5UlRmKaFM2PtgfCqENw/uL
+ fMWBAAzJ2i0nTaTn5Pzi1TkVFn/G4D7e2bmjc94g3yk+GlchwDRU9mGSUpK2SAuuqgVvOLJD3Js
+ aup6OfBKcaxeiZUGGbsRqf7VEqOc/Oh5u7+umtTc6ERj5kr6HthdMJ61TC3Ogplj56OlevIfpfP
+ UX9KBUfniWRp0c7+8ESM8o2sOm+XsFra+2EpZnbxyJWGfmCxq8yg37a3nK61SFSL8f5uvi1rsml
+ MtRfJqNlyyFTPNzZppASL9XaYt4yA8=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-Hi Jiayu,
+This series try to add UFS support for SpacemiT K3 SoC, the controller
+components consists of System Bus Interface Unit, UFS Host Controller
+Interface, UFS Transport Protocol Layer, UFS Host Registers, Device
+Management Entity (DME), Transport Layer, Network Layer, Data Link
+Layer, PHY Adapter Layer, and M-PHY Interface. A more detail functional
+block diagram can be found in SpacemiT website, chapter 9.7.3 [1]
 
-On Fri Dec 4, 2026 at 10:23 PM CST, Jiayu Du wrote:
-> This series adds polling temperature monitoring for the SpacemiT K3 SoC.
-> It exposes seven on-die sensors for the SoC, VPU, GPU and four CPU
-> clusters through the thermal and hwmon interfaces. It does not add
-> thermal trips, cooling maps or interrupt-driven updates.
->
-> This series depends on the K3 eFuse v4 series [1], which provides the
-> NVMEM driver and the primary and backup voltage reference calibration
-> cells.
->
-> Tested on a SpacemiT K3 COM260 Kit after a cold boot. All seven channels
-> reported temperatures through both the thermal and hwmon interfaces.
-> The test kernel also included the separate SoC information patches,
-> which are not required by this series.
->
-> TSEN CFG bits 25/26 still need clarification. After enabling the sensors,
-> the downstream driver [2] sets both bits, reads back CFG, clears both
-> bits and reads it back again. This RFC leaves those bits unchanged.
-> I have asked SpacemiT what these bits control, whether this sequence is
-> required, and whether there are any timing or readback requirements.
-> I am waiting for their reply.
->
-> Feedback on the initialization sequence and testing on other K3 boards,
-> including the Pico-ITX, would be welcome.
->
-> [1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.c=
-om/
-> [2] https://github.com/spacemit-com/linux-6.18/blob/k3-br-v1.0.y/drivers/=
-thermal/k3-thermal.c#L242-L251
->
-> Jiayu Du (3):
->   dt-bindings: thermal: Add SpacemiT K3 temperature sensor
->   thermal/drivers/spacemit/k3: Add temperature sensor support
->   riscv: dts: spacemit: Describe K3 temperature monitoring
->
->  .../bindings/thermal/spacemit,k3-tsensor.yaml |  82 +++++++
->  MAINTAINERS                                   |   6 +
->  arch/riscv/boot/dts/spacemit/k3.dtsi          |  51 ++++
->  drivers/thermal/spacemit/Kconfig              |  11 +
->  drivers/thermal/spacemit/Makefile             |   1 +
->  drivers/thermal/spacemit/k3_tsensor.c         | 224 ++++++++++++++++++
->  6 files changed, 375 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3=
--tsensor.yaml
->  create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
->
->
-> base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
-> prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
-> prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
-> prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
+The DTS patch has been set in this series [2], Please grab and apply
+if want to test.
 
-Tested on SpacemiT K3 Pico-ITX board running mainline kernel 7.4.0-rc6.
-All seven thermal zones reported temperatures between 22.5 and 26.4 =C2=B0C=
-.
+Enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND,
+This allows the device auto-bkops to be always enabled except
+during suspend (both runtime and suspend), with this feature,
+the BKOPS interrupt (log below) isn't reported anymore.
 
-~ # grep -H . /sys/class/thermal/thermal_zone*/type
-/sys/class/thermal/thermal_zone0/type:soc-thermal
-/sys/class/thermal/thermal_zone1/type:vpu-thermal
-/sys/class/thermal/thermal_zone2/type:gpu-thermal
-/sys/class/thermal/thermal_zone3/type:cluster0-thermal
-/sys/class/thermal/thermal_zone4/type:cluster1-thermal
-/sys/class/thermal/thermal_zone5/type:cluster2-thermal
-/sys/class/thermal/thermal_zone6/type:cluster3-thermal
+[  806.710763] ufshcd-spacemit c0e00000.ufshc: ufshcd_bkops_exception_event_handler: device raised urgent BKOPS exception for bkops status 1
 
-~ # grep -H . /sys/class/thermal/thermal_zone*/temp
-/sys/class/thermal/thermal_zone0/temp:24750
-/sys/class/thermal/thermal_zone1/temp:22500
-/sys/class/thermal/thermal_zone2/temp:25750
-/sys/class/thermal/thermal_zone3/temp:26375
-/sys/class/thermal/thermal_zone4/temp:23125
-/sys/class/thermal/thermal_zone5/temp:24750
-/sys/class/thermal/thermal_zone6/temp:23375
+Link: https://spacemit.com/community/document/info?nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/09_memory_storage.md&lang=en [1]
+Link: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org [2]
+Signed-off-by: Yixun Lan <dlan@kernel.org>
+---
+Changes in v11:
+- depend RESET_CONTROLLER
+- use warn limited print
+- handle return value of ufshcd_dme_set()
+- drop ufs_spacemit_host which not used
+- make ufs_spacemit_dme_attr_val as vendor specific
+- rework ufs_spacemit_pwr_change_notify() for configuring M-PHY
+- rework ufs_spacemit_check_hibern8(), use jiffies time delay
+- Link to v10: https://patch.msgid.link/20261203-08-k3-ufs-support-v10-0-d7120b1be330@kernel.org
 
-Thanks!
+Changes in v10:
+- clean up some unncessary documentation comments
+- fix check of ufs_spacemit_uniprov1p6_init()
+- drop header files and macros
+- drop a duplicate tag
+- Link to v9: https://patch.msgid.link/20261128-08-k3-ufs-support-v9-0-d27deb096d1e@kernel.org
 
-Tested-by: Shuwei Wu <shuwei.wu@mailbox.org>
+Changes in v9:
+- return check of ufs_spacemit_dme_set()
+- drop spacemit_ufs_set_dev_cap()
+- log ->saved_err 
+- sort macro definition
+- Link to v8: https://patch.msgid.link/20261116-08-k3-ufs-support-v8-0-e3b256972dd4@kernel.org
+
+Changes in v8:
+- enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND
+- rename to "ref_clk", see explanation in patch
+- add delay between enable clk & deassert reset
+- respect bRefClkGatingWaitTime, add wait delay
+- drop comment of ufs_hba_spacemit_vops, which got CI complaint
+- rebase to v7.4-rc1
+- Link to v7: https://patch.msgid.link/20261002-08-k3-ufs-support-v7-0-bb39007ff9ae@kernel.org
+
+Changes in v7:
+- check err return value of ufs_spacemit_quirk_host_pa_saveconfigtime()
+- Link to v6: https://patch.msgid.link/20260921-08-k3-ufs-support-v6-0-3479768a2299@kernel.org
+
+Changes in v6:
+- drop unused macro and dev_req_params
+- use global PX_xx macros
+- fix axi clock name
+- drop dts patch
+- collect tags
+- Link to v5: https://patch.msgid.link/20260916-08-k3-ufs-support-v5-0-1f5d71f1027d@kernel.org
+
+Changes in v5:
+- adjust clock names
+- add runtime power support
+- collect tags
+- Link to v4: https://patch.msgid.link/20260908-08-k3-ufs-support-v4-0-22aa2bd97d3b@kernel.org
+
+Changes in v4:
+- fix clock and reset settings
+- drop function which retrieve value of tx_lanes
+- propagate return error of ufs_spacemit_dme_set()
+- check return value ufs_spacemit_check_hibern8()
+- drop call to ufshcd_vops_phy_initialization()
+- handle compiling warning if CONFIG_OF not enabled
+ add __maybe_unused to ufs_spacemit_of_match
+- Link to v3: https://patch.msgid.link/20260806-08-k3-ufs-support-v3-0-037fb322acdb@kernel.org
+
+Changes in v3:
+- collect tags
+- fix dt-binding warning reported-by sashiko
+- fix low freq in opp-2 table
+- fix err checking in check_hibern8()
+- propagate err code in link_startup_notify()
+- update documents for event_notify()
+- ufs clock driver is merged into v7.3-rc1, update cover letter
+- Link to v2: https://patch.msgid.link/20260725-08-k3-ufs-support-v2-0-45036a2a2418@kernel.org
+
+Changes in v2:
+- fix missing interrupts property
+- move ufs node to k3-com260.dtsi
+- convert freq-table-hz to operating-points-v2
+- rework reset_control, fix header and drop global variable
+- drop dump_host_regs() debug interface
+- converge and refactor dme_set() operations
+- massive reduce of busy delay() loops
+- drop vendor specific hce_enable_notify(), fallback to default
+- drop unused member from struct ufs_spacemit_host
+- add COMPILE_TEST support to Kconfig
+- comment style fix
+- Link to v1: https://patch.msgid.link/20260702-08-k3-ufs-support-v1-0-1a64a3ab128f@kernel.org
+
+---
+Yixun Lan (2):
+      scsi: ufs: spacemit: dt-bindings: Add UFS controller for K3 SoC
+      scsi: ufs: spacemit: k3: Add UFS Host Controller driver
+
+ .../devicetree/bindings/ufs/spacemit,k3-ufshc.yaml |  56 ++
+ drivers/ufs/host/Kconfig                           |  13 +
+ drivers/ufs/host/Makefile                          |   1 +
+ drivers/ufs/host/ufs-spacemit.c                    | 610 +++++++++++++++++++++
+ drivers/ufs/host/ufs-spacemit.h                    |  52 ++
+ 5 files changed, 732 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260605-08-k3-ufs-support-c8b308e415e2
+
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
+
