@@ -1,117 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796945593;
-	b=4RrHXzz2ZejKHpBlcam1M7ZFeFxZ1KtwCVczrUyZpI2DCylTQROurchjRl/KVjyGJ2wI
-	 Jyo7WO8eDzK6VonAWMWRrXVxuC/DAEUe8GxqwRf6Imut3gzQw3dPzZYupRR3IkgKFABxQ
-	 VMpo+aIZ5v0Wv4IHJKSW8R/dfWW1xLNZfYV6RrYMsw74oiurGkUzeUnI5DV8BABUu7+Qw
-	 /czNxiHwxYG6nlFpPlFoAQu8ZVdLPgU+SCWzSPxaAPxStt4OlX1oe5PNI+7rZGUfgtXS2
-	 bw44oxGSmC9KKcuuRjtJyUxbOKR0CG9FeBKXtjAT95tlwvRlYEN3QoOfT4Ul0Y4ucVw==
+	t=1796978954;
+	b=qsjyhL9MAFVW7zxH5zv7mhK93pRsWb/BikzQsD9Om/VWc4jEKgKt5IPjAvpHqRaRipzO
+	 uogBsYUDZ98xt3u1845ZZXJRAvj2l5qLtGiQWtFKfGaGIkupseyAGx/W96sEpQE3ryNWr
+	 wMAaoONCMVsxKeWSNUArsEF5KerMdRIfvZs5W/IzfDqA/zbiAzoMIJHGdT1K/BI59YhJx
+	 iLKWDdYVDeaQ88oTd/7omluPq1Mt4xDBpFI67hOW8DLVxZwAe+mov8Lf/YVbk0Yg++5q4
+	 yOxbFQIlmmzTB7TLnjonp0fv9MLeGOclF+E2eoypiKkBrMNLFZAEVZ7bPMAxRLyhi5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:X-Rvlab-Draft:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
-	b=HTMTkuc9rdS5zE5neL8S5GhpZqfpRaIWIGigxBAz7c8khyO5RIty6gkxrFh+sdHFWSQh
-	 w1iqSzclSba8rF2bAuaKivDvEnBuZ1SCMTVdaXhY68KJdHf0D+AX+hRLuyJiZIo5sjkwa
-	 re1/5YuccJezvd0zOG6tBrzqE+ygsMnWbDOx+P6G27DlgH0hhU8Dtvr58PvUair5/9Cis
-	 Nb/FUlI1qL3s84aZRYLCSvF4k/3TRVOYtnzsN1ynOpWOlkncIbk2GTNZ3jVWGu/Ro7bt9
-	 HDaB+38KjS85/m2f5Tl1s1Ty9QE4cV9s8zFQQi3Bgyg2HU5sYnGA35/jU/i7XcZJ9eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978954;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=zaV33ohdE4uRLGxWK7nztReI4b+exmAAu/CeSHETr+Tyzv7sZxJEKkoXwzZTB7CoSieh
+	 WyKWBPHnKuDq3odPCkMZa3vRDk2KE6ceL0Fxaaln4WH/dq2aAUJp44OjhLtMXhn2jPpJO
+	 rhPQNwCQa3vw2NjyUFLrB/NAYg7diq8wtPd4u2jRpktzGFqetRNBSC/DIR+nH9IjAHIY3
+	 kmnyvEG2wglCwPHg3OK3lCY0RJIRtUJR1R25SG0dGbftv1U7a9RSYLf+jDbw4cvAOYSdf
+	 538dCUbub8o2140tbZH564kLaQVna5LOVSOKHLxIetbSAsWMk+2PeoQk+/xMUmjYU1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RlRf0vjc;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75095606A680
-	for <spacemit@lists.linux.dev>; Thu, 10 Dec 2026 23:33:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75095606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C92606A6A1;
+	Fri, 11 Dec 2026 08:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C92606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RlRf0vjc
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso395115ad.0
-        for <spacemit@lists.linux.dev>; Thu, 10 Dec 2026 15:33:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796945592; x=1797550392; darn=lists.linux.dev;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
-        b=RlRf0vjcs++6A8Eaz6mFzGmTCONquWoIfy7r9zqubRAe3zsNK2wMWFArEJ86ZgGe05
-         O6J9Q9WxDJmSVSJH0p9wIZJTcx1QACVT7VY09V/HoWSqNdBQTdV8Sfx/lNxpJ9hjfeIE
-         lShnoKI7a4Letnd+sgGL07KRSh2c43dz2C3sjAeepimpsS0o9Lb0aGQMgceSqNCPNyAs
-         vba2HTwW0dnFUGlwD9dzOrYB5MdJWAVsQddq4ayx4Kg4ZGkFqL1fEHuNcqmtYqddr0yO
-         0FK5HkgueMylaFOWuthTz4NZ2dz0haie4IgXcn+ExJK35TNjvlBM20ulvuHE/46/1erB
-         MJWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796945592; x=1797550392;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
-        b=I/ITJXnsmiSKBX+kF7AUiMs9RRLeOjNLzuThk+E07+D9nlbDy79VvJNMuf00rGggji
-         xX7ogfSqZrol0PsI3bf+LK19veEdzAnjIzNsS9r4ya9XpN3nL3c2isBjtJyPea5OgCUT
-         C28J8S/iamWUWim+oIsGP29dWxyy7zj9uN3X3FUUFeGhQBR6pYGnNNeR3r+UpxxUw/pW
-         H1d1o02srWcHJ1kZZFCSc/ZY42AcNY3MUxctWuIIaKX47WLM6Hv38cuWxKtZq8XsYkKc
-         lE/XX+i/mqJ1ryjxo3VJ68jZ9wdi6d2oL370eMByA+KKVcD4v7BGIzLJ8HhVKcaM1Bas
-         dLQA==
-X-Forwarded-Encrypted: i=1; AL+hErG8qxgZRI+8bFuqdvztWwumeQVyrVysxrasBwyA2Pq4MVnp+T6hOj+4mibR+rf7iRbjImNkjtxcwA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHDCQNrl+33F/qY/0VpOEKl5Fq12uq796b+rqoKR9pM4xPpwvOT
-	U+YdvmklrGIBuAPlMBKpoD09XGqNOeqcUJIQEHnAsChZhmsE88bHKscZvWlOo16RaIE=
-X-Gm-Gg: AZFdTZcfyVWUTDPdGQNW40iHITXl6oU7cVrnhj1AKM8qi1wGw1hpWgLCQG5tyO2/8mv
-	fbkViclia90h+Zgi3ONIvKUFRcmg/ePEcimOmjDGiB0xcL4pZV04y9BjR2O52npEvcnwQ1U4woh
-	p7dvvsesqMzxDGokXwIh+jN5uWGBHalphJxUmiWhP/bZ3IT6mJo7sGqOQYxh/C/PPw0Nl3fwszh
-	yIEjw2xAeAOxjnI1/yLuUPXuNMYwffQN9qOXCUBc8fiSdRLXDgRe+zRD7ZpESYhKlxboUp9xSPA
-	uUjiOgEwWed2bgp65Mc8Oe7XrcZJgeBsQ319Qgbi0pu+rIjffSXsAM+LJenEKdSwE+rRvfCCru8
-	YMBSJrzIIRps8izAZZQPfKW7H0iIcRm9A7rMd3armKd1OvcUq3zSv2LPe0Fq4Ji2NyMOLZmnvzJ
-	nrvP+qGVWZ0bvU/VN5AepK4WFt65R3GgWJ+sf+0WiBZG8a/evUIvmS2J3/IDBqKOj2aaH6LSMM5
-	yh6YVnBQeRl7TcaGNE9azTthdZur7SwFEDhIra2CHoamr+Cvt9voWdcaqjhcApP6CqmCK7P92Ao
-	CZlNLvGiuy2LWpgW+vUVcEWc+Q==
-X-Received: by 2002:a17:903:3504:b0:2e9:95b9:4bcb with SMTP id d9443c01a7336-2f47d36a88dmr4079415ad.14.1796945591773;
-        Thu, 10 Dec 2026 15:33:11 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f47d9b8413sm2766425ad.75.2026.12.10.15.33.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 15:33:10 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Yixun Lan <dlan@kernel.org>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Avri Altman <avri.altman@sandisk.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Bean Huo <beanhuo@micron.com>,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Jennifer Berringer <jberring@redhat.com>,
-	Trevor Gamblin <tgamblin@baylibre.com>,
-	linux-scsi@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yixun Lan <dlan@kernel.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v11 0/2] Add UFS Host driver support for SpacemiT K3 SoC
-In-Reply-To: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
-References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
-X-Rvlab-Draft: True
-Date: Thu, 10 Dec 2026 15:33:10 -0800
-Message-ID: <7hecbon22x.fsf@baylibre.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 74DD94E41953;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3982D60223;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5C83E11ED126D;
+	Fri, 11 Dec 2026 09:48:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796978937; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=bGeZJrf1r1xOlrpQxsfmcOX6nTX8f+ieih6pY+g2A5fqyUt8xJoN6uCEoy8CVLQe4kj8sQ
+	uj4zGVtBrPRgsl4MckDOWturVFdfelcNZaZ2nzu3DI3a3+8TF+UYvGjy5YVj3GXkn8KV9+
+	TrINXgSnMV3CK3Bo8g6vuEmMx7zklRgh2St/m7ysUdrAw8bZ4Uqv4sVZW1mdWLkbo8uOq8
+	vUSvG5ebEQpXTvmzmzhI2aR7gef9xwMKeIJmZFOkFKFGWFGKWGnqNmqYkBF2u7oTJWuWv0
+	GKdWsbysCiqbauFenK1rxBe4z64R7Coegw3o0Q0txhii9b6ybRXi9eNpK4OtIw==
+Message-ID: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
+Date: Fri, 11 Dec 2026 09:48:23 +0100
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -121,21 +62,101 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform
+ devices
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+ Romain Gantois <romain.gantois@bootlin.com>,
+ Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com,
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>,
+ Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Drew Fustini <fustini@kernel.org>,
+ Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>,
+ Jia Wang <wangjia@ultrarisc.com>,
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Giuseppe Cavallaro <peppe.cavallaro@st.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ imx@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, sophgo@lists.linux.dev,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ stable@vger.kernel.org
+References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Yixun Lan <dlan@kernel.org> writes:
+Hi Alexey,
 
-[...]
+On 12/10/26 09:42, Alexey Charkov wrote:
+> Close a running interface on shutdown, so that the DMA stops before
+> kexec hands its memory to the next kernel. Do it in a helper shared by
+> the platform glue drivers, as none of them but dwmac-sun8i has a
+> .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Leave the PCI glue drivers alone, as the PCI core clears bus
+> mastering ahead of kexec.
+> 
+> Don't rely on userspace taking the interface down first, as kexec-tools
+> does by default but not with --no-ifdown, nor an initramfs loader that
+> issues the kexec syscalls itself: on an RK3576 board with the link up
+> and LAN traffic flowing, the next kernel then fails to unpack its
+> initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+> frames sent after the handover found in its memory.
+> 
+> Leave an interface armed for Wake-on-LAN alone on power-off, as closing
+> it detaches the PHY and asserts its reset, while a running DMA is
+> harmless once the power is cut.
+> 
+> Hook the helper up in every platform glue driver, and call it from the
+> dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
+> leaves the DMA running.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
 
-> The DTS patch has been set in this series [2], Please grab and apply
-> if want to test.
+That's better, thanks.
 
-[...]
+However I think we should split that :
 
-> Link: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org [2]
+ - Send to -net the new helper + rockchip using it, as it's the one
+   you've tested on.
 
-Tested this series with the v6 DTS patch [2] on a K3 Pico-ITX: the
-controller probes, the link comes up at HS-Gear 3 x2, and reads work
-fine (~550 MiB/s).
+ - All the other glue conversions should go to net-next in a separate
+   patch (once this one is merged in net, then net merged into net-next).
 
-Tested-by: Kevin Hilman <khilman@baylibre.com>
+   We can't test on all these and having all of that in one
+   patch will make a potential revert break RK again.
+
+Maxime
+
