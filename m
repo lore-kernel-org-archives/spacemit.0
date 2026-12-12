@@ -1,112 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078176;
-	b=QOb/wl8ubAvjTAGrt8BJo0VT+SYXUpg37GO69zekRuxPKzxNN2R+r+w7SdNJqYcLdnND
-	 jI1g7QEkO8dFMUbPgppcRe5iJT3FJQs6CjzUFcnUO7xCsFt7re0PJyTGVTXnY3MISwBeb
-	 9g2EvYJAVK3HsLNroDHd2nnb3yzV6O9ApodDJ/C+AY8BQHkBrwUwkxWCYIT0kz3GNjaAe
-	 NvnCeJDRjId2n1h+PsJpZVAYlAbwD2pdMc7lSw/CNDGzEDBOHHKpzzGamcekEmtdzWBCl
-	 vJRdtZdnk8K9oeOJIYjOA97Gn9sjAnQpWkVFzwAE7bfQdgEezDooTm6pPzonNj3/N5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078176;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wXasdvMMpy9bwLL//Q2M93u7AtYuTvO+tSUoRQzpqVU=;
-	b=fK95upU+eoN4PSbTHIX+/K2KonQRVlm0gFk/C94b4IsweihO/KdP6w9zpG/jTDpB1E3f
-	 JTqYcMKBaqMN0QoZgxo7nNpWU4bcyPlgM95Ei96O5MEPS7vZYKE0Jw0yCUvOM4Ulr1MDm
-	 ohFI5EII8SRR3y+wAb1UQdRl+aAbRsDDrxj0+68JhLoCNeP6jaDz8tHnJmvg/tsygPYlf
-	 RmzyYjvSk9XLq3xJ1dGjzrLo1DbbXvVppa9qzC7Mq/EMnbMKyZ7RnbtVRXex0JqVqNsM/
-	 Lm4pyQiUaIv+I1iu91Sbpa/2OSZsHaexIQxbTL1SE1N+x6WMkzrpv+0U1chm2Eax2lw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNNtvl5W;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797094868;
+	b=Cc1y6XW+yF6WY5olE0T+yBBDlsTScKthGRUHha4zEMNdriu+/7N9Db2+m4APkTXXCtXu
+	 sG8B8uqrU120rHlje4lkSXJUVrbDMIHH4NvkJfTJSH3u1mwedeiRLHPDeF0hRHp+LOyk6
+	 7n63PNhYlqaQCaBxuJ0wc5sO6Fsjh18y6U0BRAN4KNZ/bb161TbG9LYDqrdNsFovOBbFc
+	 oI8LE0cH/4WP18Eru7FcFUcTiRpJv25POvI2yqYLSjT2q2roP7Zkq93NtfeAOjyoYj7Rv
+	 5zNab/U3RWswDIy9Tv7DDAxNePvrrIhJz/CpIx3x6lK5pKQlzof5AzMHNfD08Mf5Dqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094868;
+	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
+	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=;
+	b=qZZ9yWup1uGRsnXuOPJdvEItusmCzsBy9CYfrSsgyilfVCcd2abspBsUPELrwbgIaZyn
+	 Q/7u8QX0uDvCiIdXVYdu1z5XVeGw0LO7hO5qp8Gwof/qeQ5VgY0v78esk7tb/qv89ybow
+	 FXMJGGGuEy0D7b0jrIuCb8fz1EmiplzJ05jiQyAyNV0ltQe4Pub72PbV3Q+WSKuyT23rA
+	 UyPjK/0CV70/axgdQIMetkaUzL0ayy6YPq+jNk02MOEXEOwusadbJuGq7IBgtHTj0N9AG
+	 R2Xpt9BYsdfamDUzNXmCbCSVQQSlAA21eOBy7cRO4AAlUsSMlnw45fJmbSd/eedjzYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pigmoral.tech;
+	spf=pass smtp.mailfrom=pigmoral.tech;
+	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26DB606A31D
-	for <spacemit@lists.linux.dev>; Sat, 12 Dec 2026 12:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB46606A31A
+	for <spacemit@lists.linux.dev>; Sat, 12 Dec 2026 17:01:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB46606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNNtvl5W
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso1006568a91.1
-        for <spacemit@lists.linux.dev>; Sat, 12 Dec 2026 04:22:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797078175; x=1797682975; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wXasdvMMpy9bwLL//Q2M93u7AtYuTvO+tSUoRQzpqVU=;
-        b=zNNtvl5WRVq8/Qdnhz/NR5xZMiR+pIBFXTdkoZW5oNTs7fUsjRMotlOhNaGnz783NK
-         /sKE7g93y3gHJsFaSLf9hyLca3awa6VyRPWt+O+pTzOnmRXlw9GlwQjv3eUE48/zbkxa
-         61i7/7tTm0MAkRhscuACBSpmYhzumvJME5xNlXTtsyZLgUNHOLArlyg1QhK2AAz9Zwev
-         cfsvaRDG/oPxnD8XLbEIXomc3aajEXP7nvdrXuF3lRQnxwcc6rtPIKP7sxtAK8mWbPUw
-         igiv34VIYn9t99Kw//ce2F7d3cUiRycpJZeidnA26HXEnZnbzZizYsbrbzdDUKtI2QhU
-         WzZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797078175; x=1797682975;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wXasdvMMpy9bwLL//Q2M93u7AtYuTvO+tSUoRQzpqVU=;
-        b=XrsfVG+avvdhZz1TSmMV1PksTp+p9gN+gJ/rigUwHr42TbHTEyU4W1u157qyauhrM2
-         3T2/zqWAN2+B2SxByBEZVkrffOyi36GyW8mchdpGgzPaFEepwi38WQCJi81og50IYURl
-         hP20myTQEXj2q12L7RLHsYBm8noU4hlhJGDV/LXvCB7l3VSJJB6p/6PXdiFzrDceDQfU
-         w5tCw0wxKdcREn9n1fuGptggYTL7IiA7QJZz5PKdPvObuaPW40BCOSQARBjAERf52x6l
-         A3vRJ34yyUuL7Pyli09L3Ikrpri0UNndHZosPtl9ZUjE6EUt/XW5BsaALiaVEk7UQ2Hk
-         IF2w==
-X-Forwarded-Encrypted: i=1; AL+hErFl8196a0vWemipvxqaQuxphF8t8aue9oEOC6zkMPJGQVV4QvVsE9X2oyBGQNIQZ6afcQJ92DdYHA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHNL/eq7eEvvDFMzHC8uvUitpcqaydLIZGuH9PZnIjiJGYHa5c9
-	x0mlLiGNOnp1Z08acNzoc9ar3jtF3iQZvpK7ZoALW6C64t4Ly570TPoV
-X-Gm-Gg: AZFdTZd7PKnn3eirCvWUCn7x/uaU/2rRW6lUx+trpcShwWEGQ5DyPWIS6tVV4hB+ikK
-	JKMJIEIQIo/wZGqUH55d/K72jPGcPgwbtFH3QX31pcH6/avyhn2wB2dvkS9zcai72yZVCqUKwSM
-	6S+GUg2ybZqosv4U+OIe8Kwye8q+hCh+zqHftkmEv7ZwDQjJJChaKRYv6pn24uaSMMbxmijT8Qh
-	JfBSIYvQB62cqszoFjHnBflwCi2VoqFzAdkZpUdvkGRWxRv5XWmgBHK4AxOpgGdoBgxoTdy8jK/
-	T3+Wf5UjOsT17DTyM3VrHjs/wVmRrXEWrfDi/sfp2WlqUTyY+0J/Oa3umC+Gzw2k3/NQ/53AxLa
-	muz9FdnR4IRrap7lAT90JSlNE+3cqSq0NzGy29s9X3rJo842jdbYls+Wf3DbZrlP5Prb5pCLK+B
-	70t3IHz8ReJM7f9LF3lm0pv2Xq1nk9+F0AWbHj1TJHQPNhlcBvf7iIrYRPeELYmNa1ekMG9FXO7
-	QzWUcfxmPje8A9mUtEVUpX5fACYqqXsJXMhRufMJvdyF7PF5dKXfRbRQoNlk8/8X94YSEU3zmjI
-	5f2Ia+vHDAPv6WPJXNqV7bIqbu2gTh1D71UID6lbG0bLZAs2
-X-Received: by 2002:a17:90b:4483:b0:3ab:2737:3392 with SMTP id 98e67ed59e1d1-3b8e071d6fdmr1322075a91.53.1797078175319;
-        Sat, 12 Dec 2026 04:22:55 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf003da1sm8414395a91.6.2026.12.12.04.22.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:22:54 -0800 (PST)
-Date: Sat, 12 Dec 2026 20:22:38 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
-	Inochi Amaoto <inochiama@gmail.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Frank Li <Frank.Li@nxp.com>, Sherry Sun <sherry.sun@nxp.com>, 
-	Niklas Cassel <cassel@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Marek Vasut <marek.vasut+renesas@mailbox.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Xincheng Zhang <zhangxincheng@ultrarisc.com>, Randolph Lin <randolph@andestech.com>, 
-	Senchuan Zhang <zhangsenchuan@eswincomputing.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
-	Pengpeng Hou <pengpeng@iscas.ac.cn>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
-	Alex Elder <elder@riscstar.com>, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
-	Yixun Lan <dlan@gentoo.org>, Longbin Li <looong.bin@gmail.com>
-Subject: Re: [PATCH v8 0/6] riscv: spacemit: Add PCIe RC controller support
- for K3
-Message-ID: <ax08bI874Ay4LxMT@inochi.infowork>
-References: <20261125041523.242588-1-inochiama@gmail.com>
- <179683476550.82809.2664220943021474413.b4-reply@b4>
+	dkim=pass (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX
+ARC-Seal: i=1; a=rsa-sha256; t=1797094727; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=LpuD8XHAD2HpCT9JI7qCMsswMJ+JX6vkU8XxfkQcI8td2YxlG7Yst875yGgPOHfIRiYVoN+yzWVGmdSohgH5kFySyWsrXFjAwf5t7sgUScKKX9OGIjs/aRd36iionqNB6znj8oMJwZtYFukxZky8lO7Ve3QEV6CpNbH7kTK7Exk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797094727; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; 
+	b=XyEMLxn0FS7unqYt8Fmj/BF1/mt2RApSxxSuNo6qei/GKmwKiDa9Nd7SHRbQhWrCA/iW3rdh3rrYZdICfyTjLcaoFQl7zanztRUqpKCdN4KgQUR+2+Cos13X4g0B6btDzBcUfqIaf4ixrEngZXnqXq+LLqyqzqC4joB5i7p04l4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=pigmoral.tech;
+	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256; b=QZ705aOXIoe4Z4ZDXLjBodc771BGvhGhUyZjsxfftLVpAkQnRGDQLXsmrksMQlpm4k658rWPa5xNdSRSyVP5aECWIjKmGCdpLGtrtMXZkLMT10lgYsxpsz1jVLbQxGEdeTrVVOPnsHEd4veiBcDt3c0mEmko+DNtE4GlWz5SI6Y=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797094724642806.730746768663;
+	Sat, 12 Dec 2026 08:58:44 -0800 (PST)
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -115,35 +55,88 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179683476550.82809.2664220943021474413.b4-reply@b4>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 13 Dec 2026 00:58:35 +0800
+Message-Id: <DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech>
+Subject: Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI
+ node
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
+ <dlan@kernel.org>
+Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>, "Anup Patel"
+ <anup@brainfault.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley"
+ <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
+ <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com> <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech> <dae3d6cf369264b2aff9defe3089cb0b.guodong.xu@oss.qualcomm.com> <20261207072305-GKD107080@kernel.org> <20261207074256-GKA170650@kernel.org> <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
+In-Reply-To: <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
+X-ZohoMailClient: External
 
-On Wed, Dec 09, 2026 at 10:16:05PM +0530, Manivannan Sadhasivam wrote:
-> On 2026-11-25 12:15 +0800, Inochi Amaoto wrote:
-> > The PCIe controller on Spacemit K3 is almost a standard Synopsys
-> > Designware PCIe IP with extra control and external MSI controller
-> > (IMSIC).
-> > 
-> > Add binding and driver support for PCIe RC controller support on K3.
-> > 
-> > Since v5, multiple vendor fix are included in this series, you can find
-> > in [1]. And this version required [2] for phy bulk data support.
-> > 
-> > [1] https://github.com/spacemit-com/linux-6.18/commits/k3-br-v1.0.y/drivers/pci/controller/dwc/pcie-spacemit-k1.c
-> > [2] https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
-> > 
-> 
-> Series LGTM. But I'm waiting for PHY patches to get merged first to mainline.
-> Since Bjorn doesn't do immutable branch often, it would be better to get PHY
-> changes merged first and then we can apply PCI series for the next release.
-> 
-> - Mani
-> 
-> 
+Hi Guodong,
 
-Thanks for confirm, Let's wait for the PHY patches.
+On Sat Dec 12, 2026 at 2:34 PM CST, Guodong Xu wrote:
+> Hi Yixun,
+>
+> On Mon, 7 Dec 2026 07:42:56 +0000, Yixun Lan wrote:
+>> On 07:23 Mon 07 Dec     , Yixun Lan wrote:
+>>> hi Guodong,
+>>>
+>> ..
+>>> > >> +			status =3D "disabled";
+>>> I'd suggest to set as "reserved" status which mean it should not be ena=
+bled,
+>>> and can you add a brief comment for it? To let people know why we are d=
+oing=20
+>>> like this
+>
+> Thanks for the review. Will do in v2: "reserved", with a comment.
+>
+>>> This approach could also apply to aclint_mswi and aclint_mtimer, which =
+are
+>>> not used.
+>>>
+>> Correct myself, aclint_mtimer is still used by opensbi, so keep it.
+>
+> According to Junhui, aclint_mswi is used by OpenSBI too. His commit
+> cc6371a7f519 [1] says:
+>
+>   "MSWI and MTIMER for machine-level firmware such as OpenSBI, and SSWI
+>   for supervisor software interrupts."
+>
+> and his cover has this OpenSBI log [2]:
+>
+>   Platform IPI Device         : aclint-mswi
+>   Platform Timer Device       : aclint-mtimer @ 24000000Hz
+>
+> OpenSBI skips a node whose status is not "okay". Would you mind if I
+> keep both as they are in v2?
 
-Regards,
-Inochi
+I checked this with OpenSBI on K3 Pico-ITX, with both M-mode IMSIC and
+ACLINT MSWI enabled in the DT. OpenSBI reports:
+
+  Platform IPI Device         : aia-imsic
+
+IMSIC can provide M-mode IPIs, making MSWI redundant in this
+configuration, similar to SSWI in S-mode.=20
+
+So I think it is okay to mark MSWI as "reserved" as well, using IMSIC
+for IPIs in both M-mode and S-mode. MTIMER should remain enabled.
+
+>
+> [1] https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmor=
+al.tech
+> [2] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmor=
+al.tech
+>
+> Guodong
+
+--=20
+Best regards,
+Junhui Liu
+
