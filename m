@@ -1,52 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797094868;
-	b=Cc1y6XW+yF6WY5olE0T+yBBDlsTScKthGRUHha4zEMNdriu+/7N9Db2+m4APkTXXCtXu
-	 sG8B8uqrU120rHlje4lkSXJUVrbDMIHH4NvkJfTJSH3u1mwedeiRLHPDeF0hRHp+LOyk6
-	 7n63PNhYlqaQCaBxuJ0wc5sO6Fsjh18y6U0BRAN4KNZ/bb161TbG9LYDqrdNsFovOBbFc
-	 oI8LE0cH/4WP18Eru7FcFUcTiRpJv25POvI2yqYLSjT2q2roP7Zkq93NtfeAOjyoYj7Rv
-	 5zNab/U3RWswDIy9Tv7DDAxNePvrrIhJz/CpIx3x6lK5pKQlzof5AzMHNfD08Mf5Dqw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094868;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
-	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=;
-	b=qZZ9yWup1uGRsnXuOPJdvEItusmCzsBy9CYfrSsgyilfVCcd2abspBsUPELrwbgIaZyn
-	 Q/7u8QX0uDvCiIdXVYdu1z5XVeGw0LO7hO5qp8Gwof/qeQ5VgY0v78esk7tb/qv89ybow
-	 FXMJGGGuEy0D7b0jrIuCb8fz1EmiplzJ05jiQyAyNV0ltQe4Pub72PbV3Q+WSKuyT23rA
-	 UyPjK/0CV70/axgdQIMetkaUzL0ayy6YPq+jNk02MOEXEOwusadbJuGq7IBgtHTj0N9AG
-	 R2Xpt9BYsdfamDUzNXmCbCSVQQSlAA21eOBy7cRO4AAlUsSMlnw45fJmbSd/eedjzYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pigmoral.tech;
-	spf=pass smtp.mailfrom=pigmoral.tech;
-	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797124747;
+	b=1Pmpx+KpcLkRM/WiqoQv8W1++Hoa4B1XTZbrIYjnO2PiOYAUo7eZc5xQ3cU1DYoqcLU0
+	 qfwyKaAZuH4C7z7Dli7krUfK1rgqQWLdxuWqiQTVMqDVU9ZbJp7wuE/zyd3hpEWj313jC
+	 hEe5qjxzFTvUKVd5r5bTzt7xBXOAzy/rcPThsOgN45onaB4KX57s/QW70YqNKN2RuV1pz
+	 SVLINsJV19dOnMO/G2HoblmDWHuddaxkNT0Fv0DB2Pp6EuJ9RelVhD8p6pA1bwqcgW41J
+	 Y4UlH3R5Q16jhwgtEpaHWGGn9hOjbmnZB7M7z9Fq4Xcg/3i00Ppe8yGgRAoPmtarH4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124747;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Mime-Version:Content-Transfer-Encoding:Content-Type:Date:
+	 Message-Id:From:To:Cc:Subject:X-Mailer:References:In-Reply-To:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:X-Source-Args:
+	 X-Source-Dir:X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:
+	 X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=DCqB6Aol65UsllUb4x2pxD16IbEYzKn51iSZrlv8iSM=;
+	b=XX6A2B/gcpq9p20RUt35lMElTx5nj+WkYMFqnUDWHc8KaxC2Kefq1uHzaRQKhlhgti0V
+	 bt6ObWFl5AWz0H5fuOv9aosr2yLSFvmQD/87nq/UUXPZWsD7MiLAQ2jVME88DWu0bgTPN
+	 NGHvFjtdm3WJnD1Hr5M2D933aZcG4mqcD1lKhsDEBUTEhJ28Pe6crrw7vS5tRpGkCHE0L
+	 x8/vqez17wx5pt10RaaQELsWuWXrJdMkyCOcdvxvI9BYOXBBCmfTNyE3W3n07AwEpE3bc
+	 A3Q3/hiBQwYKrjK6rddRzkRdJuNzzA4dRvUUgboEEdme9lYXzzFeaykwd5e3eaycocg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=cetola.net;
+	spf=pass smtp.mailfrom=cetola.net;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB46606A31A
-	for <spacemit@lists.linux.dev>; Sat, 12 Dec 2026 17:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB46606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX
-ARC-Seal: i=1; a=rsa-sha256; t=1797094727; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LpuD8XHAD2HpCT9JI7qCMsswMJ+JX6vkU8XxfkQcI8td2YxlG7Yst875yGgPOHfIRiYVoN+yzWVGmdSohgH5kFySyWsrXFjAwf5t7sgUScKKX9OGIjs/aRd36iionqNB6znj8oMJwZtYFukxZky8lO7Ve3QEV6CpNbH7kTK7Exk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797094727; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; 
-	b=XyEMLxn0FS7unqYt8Fmj/BF1/mt2RApSxxSuNo6qei/GKmwKiDa9Nd7SHRbQhWrCA/iW3rdh3rrYZdICfyTjLcaoFQl7zanztRUqpKCdN4KgQUR+2+Cos13X4g0B6btDzBcUfqIaf4ixrEngZXnqXq+LLqyqzqC4joB5i7p04l4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=QZ705aOXIoe4Z4ZDXLjBodc771BGvhGhUyZjsxfftLVpAkQnRGDQLXsmrksMQlpm4k658rWPa5xNdSRSyVP5aECWIjKmGCdpLGtrtMXZkLMT10lgYsxpsz1jVLbQxGEdeTrVVOPnsHEd4veiBcDt3c0mEmko+DNtE4GlWz5SI6Y=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797094724642806.730746768663;
-	Sat, 12 Dec 2026 08:58:44 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F197606A31D
+	for <spacemit@lists.linux.dev>; Sun, 13 Dec 2026 01:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F197606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cetola.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cetola.net
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id cQCcxxcbBAR1icYEvxF6zT; Sun, 13 Dec 2026 01:19:01 +0000
+Received: from box2192.bluehost.com ([50.87.253.143])
+	by cmsmtp with ESMTPS
+	id cYEtxj435YsqScYEuxJFFf; Sun, 13 Dec 2026 01:19:00 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b1df284
+ a=j14/dPpTP3/5aO8YB4ELDw==:117 a=j14/dPpTP3/5aO8YB4ELDw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=jNmq5YGq058A:10 a=wTo936TsAAAA:8
+ a=wSxkZPFN328fUzPZB_4A:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=zZCYzV9kfG8A:10 a=J3I8QpufI4RFOXkfet32:22 a=dWMlSAZEh1Dptg_Be0X5:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cetola.net;
+	s=default; h=In-Reply-To:References:Subject:Cc:To:From:Message-Id:Date:
+	Content-Type:Content-Transfer-Encoding:Mime-Version:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=DCqB6Aol65UsllUb4x2pxD16IbEYzKn51iSZrlv8iSM=; b=bJjRIfMXxCRKIMq++GJ+NQBYCK
+	tabTna1j1ocRV2HfhUu+y1BfmOHW+Afpzxd5tWMz3KTA/Ghrb6ngcA0Y7i6BTXJxX1l5IQ3Gbugi1
+	3I+dC0nXQn5NR2jsKaPWKh/jrlYQjlVjuVJd07BLxwpiKSJvpS0htel2ewtP2QuO/NYU=;
+Received: from [71.238.14.13] (port=56550 helo=localhost)
+	by box2192.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <stephano@cetola.net>)
+	id 1xcYEs-00000004BRN-238f;
+	Sat, 12 Dec 2026 18:18:58 -0700
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -58,85 +70,52 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 00:58:35 +0800
-Message-Id: <DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech>
-Subject: Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI
- node
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
- <dlan@kernel.org>
-Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>, "Anup Patel"
- <anup@brainfault.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley"
- <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com> <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech> <dae3d6cf369264b2aff9defe3089cb0b.guodong.xu@oss.qualcomm.com> <20261207072305-GKD107080@kernel.org> <20261207074256-GKA170650@kernel.org> <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
-In-Reply-To: <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
-X-ZohoMailClient: External
+Date: Sat, 12 Dec 2026 17:18:53 -0800
+Message-Id: <DNJ7JSZ35XPD.1GI4BEOO41C7Q@cetola.net>
+From: "Stephano Cetola" <stephano@cetola.net>
+To: "Yixun Lan" <dlan@kernel.org>, "Adrian Hunter"
+ <adrian.hunter@intel.com>, "Ulf Hansson" <ulfh@kernel.org>
+Cc: "Long Wan" <long.wan@linux.spacemit.com>, "Troy Mitchell"
+ <troy.mitchell@linux.spacemit.com>, "Hung-Chun Tseng"
+ <alan.tseng.cs@gmail.com>, "Iker Pedrosa" <ikerpedrosam@gmail.com>, "Anand
+ Moon" <linux.amoon@gmail.com>, "Trevor Gamblin" <tgamblin@baylibre.com>,
+ "Vincent Legoll" <legoll@online.fr>, <linux-mmc@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>
+Subject: Re: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning
+ logic
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - box2192.bluehost.com
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - cetola.net
+X-BWhitelist: no
+X-Source-IP: 71.238.14.13
+X-Source-L: No
+X-Exim-ID: 1xcYEs-00000004BRN-238f
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: (localhost) [71.238.14.13]:56550
+X-Source-Auth: stephano@cetola.net
+X-Email-Count: 1
+X-Org: HG=bhshared;ORG=bluehost;
+X-Source-Cap: Y2V0b2xhbmU7Y2V0b2xhbmU7Ym94MjE5Mi5ibHVlaG9zdC5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBBRTLvMunBvtIelLRxrn6LHp6ahDL/K1FvMZR2ZJiVqlNeVw2auBmycZZ3nUw3RD3K7jR1QzHbGtTA06MOVysqtUbXetabJccvNtitXKcGd8i+Oi18E
+ F0Cn/LxZgh3L6Qm6EjNxMQ9gq1ycz4NhktPJnISjrqgCM/7tN1PV/6BsXawQiZ9BspxgfE5rJSsbpZJlEDwjnWvXNmKcDzVOw4U=
 
-Hi Guodong,
+Hi Yixun,
 
-On Sat Dec 12, 2026 at 2:34 PM CST, Guodong Xu wrote:
-> Hi Yixun,
->
-> On Mon, 7 Dec 2026 07:42:56 +0000, Yixun Lan wrote:
->> On 07:23 Mon 07 Dec     , Yixun Lan wrote:
->>> hi Guodong,
->>>
->> ..
->>> > >> +			status =3D "disabled";
->>> I'd suggest to set as "reserved" status which mean it should not be ena=
-bled,
->>> and can you add a brief comment for it? To let people know why we are d=
-oing=20
->>> like this
->
-> Thanks for the review. Will do in v2: "reserved", with a comment.
->
->>> This approach could also apply to aclint_mswi and aclint_mtimer, which =
-are
->>> not used.
->>>
->> Correct myself, aclint_mtimer is still used by opensbi, so keep it.
->
-> According to Junhui, aclint_mswi is used by OpenSBI too. His commit
-> cc6371a7f519 [1] says:
->
->   "MSWI and MTIMER for machine-level firmware such as OpenSBI, and SSWI
->   for supervisor software interrupts."
->
-> and his cover has this OpenSBI log [2]:
->
->   Platform IPI Device         : aclint-mswi
->   Platform Timer Device       : aclint-mtimer @ 24000000Hz
->
-> OpenSBI skips a node whose status is not "okay". Would you mind if I
-> keep both as they are in v2?
+Tested this series on a BPI-CM6 (K1) with a v7.4-rc6 kernel and a device tr=
+ee
+node added for the onboard Realtek RTL8852BS on sdhci1.
 
-I checked this with OpenSBI on K3 Pico-ITX, with both M-mode IMSIC and
-ACLINT MSWI enabled in the DT. OpenSBI reports:
+Without the series the kernel panics at boot with a load access fault in
+spacemit_sdhci_set_uhs_signaling(). With it, the card enumerates as UHS-I
+SDR104, and the SD card keeps working.
 
-  Platform IPI Device         : aia-imsic
-
-IMSIC can provide M-mode IPIs, making MSWI redundant in this
-configuration, similar to SSWI in S-mode.=20
-
-So I think it is okay to mark MSWI as "reserved" as well, using IMSIC
-for IPIs in both M-mode and S-mode. MTIMER should remain enabled.
-
->
-> [1] https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmor=
-al.tech
-> [2] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmor=
-al.tech
->
-> Guodong
-
---=20
-Best regards,
-Junhui Liu
-
+Tested-by: Stephano Cetola <stephano@cetola.net>
