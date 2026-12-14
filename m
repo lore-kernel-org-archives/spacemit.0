@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242351;
-	b=26WmVrYQDonIG+2qug1ic8kbQU3Ej1zCYwbPa4uwd1Z2LWrF9WgWa/auAM8NarWAwv0l
-	 gmSgF/f/rwQB35Um4aVYxhJmELpBZhY75nu8vZgWw4bbiYPDCYE3NK0YEzlYrzPM9/ZQs
-	 WecgdA7NuYU9YR73dx8dwxbq41Uoobd5/e+euhnO1yoc45jYSCsXqqy9bOCt4ptKVd680
-	 +t1Rrw2+Fceg8V14vcBUsP7VDIUZ9BYivou/5F1VLCTMHvbUwmSA1bvpXqERD8W19KNbg
-	 zaiM24lxM+nojCflZtli5W4q/o0T5LAUNYAtWOY1QNnnbvcQQJyjvu4rBPRGoo5iG7g==
+	t=1797242360;
+	b=V8AENgDOQGuFpSMT53ZZL8rd/IazkCsIcnWSM3Z0iSXvPZUqmx3jUz6uC32G+kkN8/zg
+	 cIL2dOLqcmQAM3T8aTbosF3BOYj4/Gjtvi/qWqT9AoXgLjvOvFm3mMc1RB1YLRx7XczHM
+	 yZqOaOudIjvWeEGm55H/aXYMyfhkpqi4zIfbF8KYekgZDTBOs5hNsiUSovk4uPpkEW+v2
+	 xCFAdumfYG7RXUid8fQR361RRhG0SLAQc3W+ktwyMochG+ZcYpuRbA9IXyWGX8hvxiqQB
+	 xLC95iUTLjMSdo8AtaWLT3toUkjiBDAgmI4iRRYs2XJNDggVu6o13iie9k+T258BzTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242360;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
 	bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
-	b=ma/hnYiKBIXMxMHRMAHTHirVWH80c3ve/7mutePwycgOzrw2TNYOZC5Y989Si6xRGmQ3
-	 3HEKvOqf8XSykjKJw4p23QVTBWKukTFKltFK2sb3a5dyZEX2K9bkoj/YMvY3Mg+Kl91bv
-	 FYsw36iz8RIg3gQwgOii3GApurMsVweeCMx+HiSvZWdEYhtU+AOZN3ddSWBi417GdCZqm
-	 jebHYuYQldnxeA60YZ40/jXU1bFPi54krZrPck73S0MiaCVllx36h9JQ25Vq1QtKhZ7pv
-	 Ohmi/uB3W5ClbgOahrN0cOGxMxcnvx+KkiA5jKXvgzaOxwf3f3pbreoDm3ZB6SaoRvA==
+	b=xusKyWPEr9VUYBwcc26ACeJEEDb4+30Wi+2mMLgJMYT6HQ964AsOuM6s9Y59+uV2PXCO
+	 qIxd66foGGMXXCGKsCtb9ajfWg2iHFjfz5xpKyuphZeeigfPpxSuMSRht996CsivhsaJG
+	 HS/wdgrcIOvhf+wlyX0OqmhTc2X17LelTyYN0fOQogMUDfzFqEyTk55o5+Ssm8YSko+AZ
+	 M+UZPy27KJuN54I2PVkIbCWSntH0bq/iCG9LOOxbd2YrxHQ/wMLB2yOwyb+hdOCWSLqF0
+	 vpD5STLtB2dUbpFm0THsCzvFyKOVjpAkmzQiuPQAnBfN69naFMnlsbvqk4IHaqXodTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=v-m.hu;
 	spf=pass smtp.mailfrom=v-m.hu;
-	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=nP69jaFD;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=aRf7GEUM;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E8EE60A2611
-	for <spacemit@lists.linux.dev>; Mon, 14 Dec 2026 09:59:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E8EE60A2611
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06271606A31D
+	for <spacemit@lists.linux.dev>; Mon, 14 Dec 2026 09:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06271606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=nP69jaFD
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1739696f8f.3
-        for <spacemit@lists.linux.dev>; Mon, 14 Dec 2026 01:59:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=aRf7GEUM
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so10572045e9.3
+        for <spacemit@lists.linux.dev>; Mon, 14 Dec 2026 01:59:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=v-m.hu; s=google; t=1797242350; x=1797847150; darn=lists.linux.dev;
+        d=v-m.hu; s=google; t=1797242358; x=1797847158; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
         bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
-        b=nP69jaFDrpTa+WluvhV9FS+tmrY4Sq7z9SufCLoFYOrK6u74jDZnv4SKuaxLkvZ1d3
-         an1ZuUm5ki747bS+QZ1CIpoQ31ooUHpKvbeuoKgw4GBRXyAGUbLnu/al/d50PZaQm5LW
-         KnhyoDt2+A30FIn3iXLpDa5m5IZPl2xLvR7WUgBLL+//jqQTw5KBhU/ITRsXYzzLt4yA
-         IlRHcc4UupncS5ZlYza0WhCMsmEMDdrw926mphGvgl9BBO0wI+5SuBeVAuDZwm2kOnjX
-         PpSEb0+8OQK6fn6/CqsMyoN7gS+o8iWy5lxIScH/2iD93pAPbxv2goavu9gF7N2N7/iJ
-         WLig==
+        b=aRf7GEUMpkcZQHv6K0Qef7aHc9ejdECeWupIKWAbvpReRRHNsJnFBPzmyl26wB1VpU
+         LRc7kh9PhjxNzJ9kHxQiLwvBU8OG1yoIGESm/0uCGbQm43ZNmgayaWifWxXqOPQv/CyH
+         eQp+yt28RVJtjZpWhsf8Hoj4G/493AN3R/AT3sSxQXlJsk3/k9oqdQnura4P18R8/PSH
+         zLQCoPQ6gIkXDWG8b8CGsTSgP+gbTrNPwwUG8PbVJGmZdTEikvnVdEjz3Th+8+6wdOQk
+         YcNzD27KUy8RmD65t4ghOwZq2cSMuPcxaNOsChHvhFfUFIo4+StpmxFXgqYNKL/YWSRU
+         kEPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797242350; x=1797847150;
+        d=1e100.net; s=20260707; t=1797242358; x=1797847158;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
         bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
-        b=QyxNvUs7aTU7Tm2s8Iokp1W3bvs+PYQjrG+OHo1aKTJIUt5lzcbxuToB5D28khmFf3
-         rVHQhDoI+qXxr1FrWTYmWdRM8zBLpezawm4ov3RSiDfu5OpoZWnGdg2G8EotrAQ0Zs57
-         JZNcR0rejjiJS8WrxlB7tcfNe6UpVkoTaNxxFCiGnBJgJ4P6/TGw3j94T3EcDyGhlHv6
-         wtekCcCq0EMqtikgatXSQ+mGiphP5o32vcJ8fB9KstU1/TOmIV+9aXa36SkSjYTjjZ6e
-         HNyNG/0EDaexv3mtlcMMJCEPFLVk+lQzr5/jPM0GULc2rDko0nsd3UUgVtu0SucGxLxL
-         ehJw==
-X-Forwarded-Encrypted: i=1; AL+hErEZtbuazMggxw9EcUmEp/3LVC3opo9oNxtevVA2/BTJvl4Ki15ym5HpkjAF5bAKa3WQ1rBgNRcqEw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFuCvgRT0BAqz+7LrzXQqErvB4PNBmGKqLs133gWZjbtt+Y6SA1
-	XC1qewTnHT2/14+UyQ+TcxpeLuxncgp+SE58Iz6hrkVaqiuvJ3hz8fb/RFQHCJqMDvs=
-X-Gm-Gg: AZFdTZdwDSq145p7ux8IYTJHVrdLIrLvVnlhFIiwbGWiGHtHFGfVhPJELgCZhjKft9f
-	b2dmyEl1jRIRE2l3/ruXyXiT7/9gCIPzzOY4zr0SRhFY29NNBVoGxpi4hb2eZjWTpUVOVaZziCA
-	Vb/G0zspgnpNSgxoHNQbO3G3YzVXDNHCa3KNXmnD/iGaSYE6uf/ZSUiaqRdZ0MK3Ydu78Dd5laI
-	RPWMtHKeQ9TUA3WYRU0VyfUtjlY1616Kbrss9K8pE24QWXvG05cxZ2JyTq3yGuY7C06nWnM91/p
-	ACwWzo0u66CFNYjfPBDF9JxIlv4rjmeOUr+41MGOgVgRtbRlvioH8EQ/pFFyg+PHuoiUFZfnDuE
-	bLnfvXqW9FqwbICFgrRzYFICeRaBowPpG2fdC18wx/aycCRwCb8qkefqS98xvWPSyn3OlniDHUj
-	C+wRZ4HCD1Ba/tqFGMvL6WLmtPMn9D6Iw3D/Nydes5YL/zfTBAlNK+3jK1frsr/GI7sf6bzBWa/
-	cgNRCkWdAVKjvWiTxIHVUiYHPLtNrL3TWmVB8Ka8GUmrvMURy/m+ptDeE9wp7vilR9hfOhJnbnB
-	sWV0bv1Xik146iM3c7k6+JSxWd2HuQq0HV/8XiCCCSbdW+WD5N9P3aQc+j5kh8WcuBOPoNAhlyY
-	pSNfXnXU5bADodkiQrPdU5Q4C31Y=
-X-Received: by 2002:adf:e00e:0:10b0:4a6:bc53:246c with SMTP id ffacd0b85a97d-4e4e837f047mr7997621f8f.42.1797242349649;
-        Mon, 14 Dec 2026 01:59:09 -0800 (PST)
+        b=uuuzYmQJ1u5G5zFN1WvmO9xrjuuyqVt/Hb/KfF6yhI2L4PsZu+REDT00fRrslbyWsu
+         L5eugsP4o84688NucvZyvNEuZfj22Wgvo90THfedRuhm+2s900uItoOQHRfGmRhSWUDY
+         mZjNTf45K69INqcL8grTM6eGlHapt4WTtDHq0hmIQmVcsERlbOfLRS69aVP0rvgRC8pr
+         TYVmNqfm7tTECUR/8PhehZWowQD4veRdqZctaLY9P5jlDDlI4KzkvRRg0tM14VGR8ja0
+         F4gSTErcWXze+mc6926GNH4arSyyLPJho9gXxrlS+71+KQhUAwZNIYBtPadEYYdNCBY9
+         veCg==
+X-Forwarded-Encrypted: i=1; AL+hErGZhrsm7RygomYCvf2b7sqGLI6n7npDSaHCTnM32Zbt3hOOAUHviY2NzvPrQlEV/1IUcGp3OGLSCg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+g1TZyu7Hi7JdcdgCJ5L3NZts+rd++jDurvrRlVQXlFpRs3WKj
+	3JgxaY0U0MOVGMJY420Oh0GQC8wR9Gkgn0g0HtElZsNdEen+rUKfZo91KmxS4L8bPxw=
+X-Gm-Gg: AZFdTZeka4vQ0Q0EYTSdZ00EEm08nDiAoqAU34Ex6K2/ohOxV/xq9DwMG3gsspxVE1r
+	Lj/k+Y0wrZQLcVpZiFGjEcvdENZ11ZUlT7LCgQuYg9quk1lEgWiNxOtsOtcKh8Ak8wAMFnVX8f7
+	NZfnrRxZON44qTV9eiQ/h8awod5oalSOWLneKmQfRquxjrE/Dod6sx3stsuHEZoBOs3X1ezP5Dc
+	BDJdt+aYcaL7Ebt3fON45vvu7+/ARu7x0aWXE5Imv54cNA8Uab1Tx3zCV4NsbqqidZDxeRqnFW9
+	oWNTt/dlcioKxKJeLcXRnXSlaKO+4XvL2qAixsr1HX+FilFmrSP4KcSrscRvPvNMyGTJPyAtEGM
+	S+/HzFGIeB0oU0xSJqm+4eYgHCzqEuzUyOX8CLVINkAEEGFZIpWBVRzp3IOPi+dU9j0Wy2IRgEo
+	QNClsbRwfkkPaFkuezIf+p/5jEcm9FOV/0yzumffl4viANIh3DrTxJBTzYM309ccI70/iHsA64u
+	5Vi9E51IJ6UNQ4o96OTd+DRhACKe86OASXY5Fpf8rfPz+FlDayJOSDx/li/18Pp7qXpHisDT9UV
+	OWcpImBAmIHRpghta9ov967uS5rLy05U18OUtYWv5mdw7QXVH4t7KxEMHMXa5+/IOkYMqUzapzH
+	K2lAKZ58NZ38dZKccj0IdARP+mCA=
+X-Received: by 2002:a05:600c:c4a6:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bd831cf3f6mr36477135e9.26.1797242358269;
+        Mon, 14 Dec 2026 01:59:18 -0800 (PST)
 Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209425sm8999327f8f.10.2026.12.14.01.59.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm9988088f8f.21.2026.12.14.01.59.17
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 01:59:09 -0800 (PST)
+        Mon, 14 Dec 2026 01:59:18 -0800 (PST)
 From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
 To: Yixun Lan <dlan@kernel.org>
 Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
@@ -90,8 +90,8 @@ Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
 	linux-pm@vger.kernel.org,
 	linux-clk@vger.kernel.org
 Subject: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
-Date: Mon, 14 Dec 2026 10:59:08 +0100
-Message-ID: <20261214095908.40719-1-varadi@v-m.hu>
+Date: Mon, 14 Dec 2026 10:59:14 +0100
+Message-ID: <20261214095914.40797-1-varadi@v-m.hu>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
