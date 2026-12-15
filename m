@@ -1,81 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318633;
-	b=eIKH2YLJW3Fa0jdb1kgB/XIBd6zy3wmzV7s2RdBVz1nbN+8+r410QMDAnGT7AFWwBjfj
-	 K9x2Qd+HxvJNGqwlLLm1TKUKQFQYP3G3AKlueipfa19E+IykPv/Y+rGObT6KWBeXBNNat
-	 x50eBDeufacQF6FD75e8e6zpDKUOsgW5O1VqlWITCcWv05q1krsW5qoO4lZpLOX7wlxq4
-	 /TptO8x1OtJrmThFNHCvKMemOL/HKTia9ZwGWMOy5zRGtKyq6EPVPRaknSwX0dfLzix+c
-	 0fguEK9+TYCpm+NpxKzACwuhTp1/cHq6UAV7KKUtpcgfR4nHV/naaPLPOBsYuTFu8tQ==
+	t=1797337464;
+	b=3ZzcVJaIkKCPkGunKDZE0y7RP8J0njj0ac7fI34ucf5y742fZInBrvL8A+XUwc2HK6l7
+	 mCNRcMlAv9XBEfdIyy6wTS4Oc7F1PdnvAwe9U7C7Lsx6dPdGwPZj+kQQ/2fBDclEcFsX9
+	 AJng+RI5oJcXiTEByXNId2X6y7pDvY30GCm/fs79HXYfoATBSkH9EsQwNquIQ/Hx/3tEX
+	 ieRl3MR7mnQRC3CxJeTE3wzScmaYgr99BbQwucyNbkjhfZq6XAWa73Tbnl+yXLhvr2beE
+	 P1J8yXgTEOFFWBpGy0cnuk3fjr4XpelX/Ogni+XerUaCJvqK4ONf7AlwuJ62XE299ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318633;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
-	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kpNLWwDLIVMUvlxTyO9GA6bzJCCaLbycAEERSb0RNPs=;
-	b=VA+QEF0GreFP71pC6Q8QMsVhp4D+QqW3JiwAT6+4YLQVy6R3fvvCTRHh1+HFeRpm9P//
-	 zAEKikEEBkZmpUJC7CcLvw/XAPFKMB2/RH3vMB5IaZRWHW1I3/yFbiF24rO78mS+VqNF6
-	 P19m5rSpDhFTmmtxfGR0QdkRzyTh1QQIRnY2xkH/SFRO10rS2EtntSfPkxxHKYWfWphuG
-	 NOqyYsOLxlYSLR0BjVxWsKsScuSWZREuDCxdwgF4TvdUs/puCEoLLNlWiqBmvIeyruzeT
-	 VJ1yuPu641mPPnpKplsSScBBVZURy0fiACnkg3R6Sg8cp0LxkriAQYb8JZTdOEQHFqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337464;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=jJtB5JrOGEL0VCn6/DiVLR8/u/jJO3NZ64tt+OjckQM=;
+	b=yEpBTxoZEcPaoXHoPeVZDvhDV0zr1R0vtuWKMcBBFd9i6plcuu5XrpI0RYZkDuAOPpu7
+	 d+m42dHcFkMOZSgAQfwPB//0gpo8a/yrwJv48GYfIAK/FsDhqhLVuUN168VljYR39Vcc1
+	 6jx3QNxM+mMABCFQBR/Ewd39CiTYTI/s2FMqjeYMeD5Srqg6xYVkBL8vAb2uj4eSpYsDZ
+	 w192vSCYuX7WgtiilvvOAKMfAbJ5B2rUImXruLe6Os3uC8MCMYqqRXgSc/wfdcq4f0jn5
+	 6r4Bs1GvQ12wfuEPw38saR3/K2LmkvPml2GxwYJUwbaLpfFvEu4354DZSkQm9OSPV9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cirad.fr;
-	spf=pass smtp.mailfrom=cirad.fr;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=T++uAg6Z;
-	arc=none smtp.remote-ip=194.199.235.221
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HyfMGSoN;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7ABF606A31F
-	for <spacemit@lists.linux.dev>; Tue, 15 Dec 2026 07:10:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7ABF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3160B606A326
+	for <spacemit@lists.linux.dev>; Tue, 15 Dec 2026 12:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3160B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=T++uAg6Z
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id DD83A20D17EB;
-	Tue, 15 Dec 2026 08:10:24 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id B6B7F20D4CB7;
-	Tue, 15 Dec 2026 08:10:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr B6B7F20D4CB7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1797318624;
-	bh=kpNLWwDLIVMUvlxTyO9GA6bzJCCaLbycAEERSb0RNPs=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=T++uAg6Z6CffKTrckKyCcDVv2RH24r9BjHSr0geo9qxomqVAbAJDcbiRAiyLk7FyV
-	 zpKnR7AeeY6Xe9vNYq5cxaC3NnSEzxYbeydMLrQAkOGoKZvYf1/oZf3SwBcaykBuTC
-	 Ws70tmIAtjKrv6bfG23T+IaxamWsvbb/nBzF2Og7uvoiFVGD5xsIZRFeiwRcqOb2a1
-	 OfBxN7MiYewsQzyZR6IiAWNzDlyRnItYqpyRHa1nZNYYcusUvEan4AXDMDbvaD8nMg
-	 2Vv1fSmqtFkVw5cuRaf40q5qoyQhJq7ZQX5GVKHIusXeF/oMafFKh2p6z51KsgWaKr
-	 FujaptyidLLHw==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id Ogd6j9NY3kxL; Tue, 15 Dec 2026 08:10:24 +0100 (CET)
-Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id 0A66620D17EB;
-	Tue, 15 Dec 2026 08:10:23 +0100 (CET)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
-Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Shuwei Wu <shuwei.wu@mailbox.org>,
-	Andre Heider <a.heider@gmail.com>,
-	Vincent Legoll <vincent.legoll@gmail.com>,
-	spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
-Date: Tue, 15 Dec 2026 08:09:59 +0100
-Message-ID: <20261215071001.1281091-1-frederic.mahe@cirad.fr>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214095908.40719-1-varadi@v-m.hu>
-References: <20261214095908.40719-1-varadi@v-m.hu>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HyfMGSoN
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jpbnw1BGczMlsr;
+	Tue, 15 Dec 2026 13:24:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797337460;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=jJtB5JrOGEL0VCn6/DiVLR8/u/jJO3NZ64tt+OjckQM=;
+	b=HyfMGSoNxeohE8pN+OWQBG5DbygIj4a3ekrsa9joFcIUMQWSMmS102GIJfMNC1mmwJEVTJ
+	k4hHlrgKu0ngJJqmuGhUq/zhUhCcHa5FIUtjIhA6J8YpnPOghKXjbZFyV5isGpy9VZDX7g
+	BXiubMvuD41E90KvWnRjvOmhXSli8WZ8xah5em7P9XlfM+gFlg4vXWuhxBeJva/WcmxUpb
+	Wowp1wGlbu9GptPEAHJJnZYjuHW3z8Rphvj/Dzz5WU3Ef+bEX4e5fauNSMYI9T8xSn9Xx+
+	1U+Cay3BUy6LwYCPo6q9t+Td1Ob3elMNptCh5dLsOXbvCxA3ap0b5f6EbIpW1g==
+From: Shuwei Wu <shuwei.wu@mailbox.org>
+Subject: [PATCH 0/3] cpufreq: Sync initial OPPs for clusters sharing a
+ regulator
+Date: Tue, 15 Dec 2026 20:23:58 +0800
+Message-Id: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -85,31 +65,84 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAF4xIWsC/yXM0Q6CMAyF4VchvbYJHVCjr2K40NFhNUHshJgse
+ 3eGXn45OX+CKKYS4VwlMFk16msqoEMF/n6dRkEdisHVjslRh09CPy/B5I1Bv7gesUXzjE0XuG0
+ o8IkHKO/ZpOy/8qX/Oy63h/jPnoOcNyehmid7AAAA
+X-Change-ID: 20261215-k1-cpufreq-fix-v7-4-rc6-35f6431f696d
+To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
+ Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Shuwei Wu <shuwei.wu@mailbox.org>, Aurelien Jarno <aurelien@aurel32.net>
+Cc: linux-pm@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797337453; l=2129;
+ i=shuwei.wu@mailbox.org; s=20251125; h=from:subject:message-id;
+ bh=Ny1v1rSj3yvIP939ODnC77znHS0MbIPMfzPx/s1Ccvw=;
+ b=CUffH7j7q0nOLKe/9RpZaQLWh0Cq7RW8CtGfJ2oWXfe7iXjhJmhxCLXzNivHa45HkTPjca5xl
+ Feq958jelN+CE9g0HPZWl2cfsszSvTiZ+myf68m6JckGmizKFV6cvlC
+X-Developer-Key: i=shuwei.wu@mailbox.org; a=ed25519;
+ pk=qZs6i2UZnXkmjUrwO5HJxcfpCvgSNrR4dcU5cjtfTSk=
+X-MBO-RS-ID: 1859efe73fc61ece44c
+X-MBO-RS-META: szxbnb6h8z6ht8czga4yqnkqzoo6cusg
 
-On Mon, Dec 14, 2026 at 10:59:08AM +0100, Imre V=C3=A1radi wrote:
-> - Has anyone seen this on other K1 boards (BPI-F3, Jupiter, Muse Pi)?
+On SpacemiT K1 SoC, both CPU clusters boot at 1.6 GHz and share BUCK1.
+If one cluster scales down before the other has voted for its boot
+voltage, BUCK1 can drop to 950 mV while the other cluster still
+needs 1050 mV.
 
-Not on a Banana Pi BPI-F3 (16 GB) so far. Mainline v7.4-rc6 with the
-SpacemiT dt-for-next DT (same k1-opp.dtsi, cpu-supply =3D buck1), vendor
-OpenSBI (SBI implementation version 0x10003, like yours), cpufreq-dt,
-your "churn" load:
+In cpufreq-dt, apply the initial OPP for each policy before registering
+the policy with the cpufreq core. Only K1 enables this behavior.
 
-- schedutil, 60 min: ~945k transitions (both clusters), no fault
-- userspace governor, random OPP on both clusters in a tight loop
-  (~240 changes/s), 30 min: ~200k transitions, no fault
-- schedutil + churn started 31 s after boot: 5 min clean
-  (one boot only, not a boot series)
-- schedutil + churn, 12 h: ~10.5M transitions, no fault, nothing on
-  the serial console
+Tested on an Orange Pi RV2 running Linux v7.4-rc6 with Debian 13
+userland.
 
-buck1 follows the faster cluster as expected: 0.95 V up to 1228.8 MHz,
-1.05 V when either cluster is at 1.6 GHz.
+Reproducer: on a fresh boot with the performance governor, before either
+policy changes frequency:
 
-So either it doesn't happen on this board, or it needs more time or
-something in your setup (the Armbian 7.3.5 patches, 4 GB RAM, the
-board's PMIC/buck1 behaviour). I can run something else on the BPI-F3
-if it helps.
+  echo powersave > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+  for cpu in 4 5 6 7; do
+      taskset -c "$cpu" timeout 60 yes > /dev/null &
+  done
+  wait
 
-Fr=C3=A9d=C3=A9ric
+Without the fix, policy0 drops to 614.4 MHz while policy4 stays at
+1.6 GHz, and BUCK1 falls from 1050 mV to 950 mV:
+
+  buck1      2  2  0  unknown   950mV  0mA  500mV  1050mV
+     cpu4-cpu   0                      0mA    0mV     0mV
+     cpu0-cpu   1                      0mA  950mV  1050mV
+
+Loading CPUs 4-7 then triggers a kernel panic:
+
+  [  108.712410] bash[318]: unhandled signal 11 ...
+  [  108.802763] Unable to handle kernel paging request ...
+  [  108.869033] CPU: 6 UID: 0 PID: 322 Comm: yes ...
+  [  108.987345] Kernel panic - not syncing: Fatal exception in interrupt
+
+With the patches, both policies requested 1050 mV at boot before either
+had changed frequency.
+
+---
+Shuwei Wu (3):
+      OPP: Add dev_pm_opp_sync() to apply the current OPP
+      cpufreq: dt: Support initial OPP synchronization
+      cpufreq: dt-platdev: Sync initial OPPs on SpacemiT K1 SoC
+
+ drivers/cpufreq/cpufreq-dt-platdev.c |  5 ++++-
+ drivers/cpufreq/cpufreq-dt.c         | 13 +++++++++++++
+ drivers/cpufreq/cpufreq-dt.h         |  1 +
+ drivers/opp/core.c                   | 34 ++++++++++++++++++++++++++++++++++
+ include/linux/pm_opp.h               |  6 ++++++
+ 5 files changed, 58 insertions(+), 1 deletion(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261215-k1-cpufreq-fix-v7-4-rc6-35f6431f696d
+
+Best regards,
+--  
+Shuwei Wu <shuwei.wu@mailbox.org>
+
