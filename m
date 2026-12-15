@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290469;
-	b=5qHoB/r09Bqvw6UNwTTdxDxKE3/8AxJA4BafE23X4boSM/yGDKmT8OluKqTUu81YcIfZ
-	 dxp9xalsZBGtx8Zk/vG9SFlQJoMm2FW9O9QRJ8afYbDrtaHstSOFVko6OJsoIDPFZT+3G
-	 ccUKozjSqc5AQ+rHtc8VBECjAhBdrb4lVfunzfAFz9BlZ+lMKpPNJ1uiuyUnmKt1kQGtA
-	 1BYBw9dBiEj8TkQMN4zQju562n5WJqyn7Ky8viofPzW3SwunkoEl2XVgMSStafdrPcYVD
-	 YGfQGew7r/CzXx6dv6xxlf9eT9V/fgCLFDl3WmPjPGqIPXCJ/53EJ16O4PUpACLZ4RA==
+	t=1797318633;
+	b=eIKH2YLJW3Fa0jdb1kgB/XIBd6zy3wmzV7s2RdBVz1nbN+8+r410QMDAnGT7AFWwBjfj
+	 K9x2Qd+HxvJNGqwlLLm1TKUKQFQYP3G3AKlueipfa19E+IykPv/Y+rGObT6KWBeXBNNat
+	 x50eBDeufacQF6FD75e8e6zpDKUOsgW5O1VqlWITCcWv05q1krsW5qoO4lZpLOX7wlxq4
+	 /TptO8x1OtJrmThFNHCvKMemOL/HKTia9ZwGWMOy5zRGtKyq6EPVPRaknSwX0dfLzix+c
+	 0fguEK9+TYCpm+NpxKzACwuhTp1/cHq6UAV7KKUtpcgfR4nHV/naaPLPOBsYuTFu8tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290469;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bqIYzR/nQjpilt55MIVKT/PZxor8g0r90VYn0Mza4j4=;
-	b=L7G6cXa0+fejBHo4ZfG7Djnh+LHgsscAkgkm5jMhTOyvaLH78pZzjRLSnIU2K02le3mE
-	 pT5+3qKcKgKbVjuQBL9N0SJzlTZJuIu74jJpn8CNy+bGuxMONE6uDC5lxPA2rXoSLkUnX
-	 cmsTWzci73jOlXXaWdDIorE5gawozADxSx6Hs/gEsmm0cFcFMrHBhx7yeUHH6BIPzieHa
-	 5Y3vtGfHZyUAiKees5w9ZR5OUK/A4cqFuXTR330/wXjy5HFTZheCjkCZZEqmGD3Ofi4Aa
-	 HpgzAFsAim4ceD0nsehBUo2EbS/lPHSD2D9IEh87gWlHUSvnexY8yCF6UfTPAbjN/Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318633;
+	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
+	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kpNLWwDLIVMUvlxTyO9GA6bzJCCaLbycAEERSb0RNPs=;
+	b=VA+QEF0GreFP71pC6Q8QMsVhp4D+QqW3JiwAT6+4YLQVy6R3fvvCTRHh1+HFeRpm9P//
+	 zAEKikEEBkZmpUJC7CcLvw/XAPFKMB2/RH3vMB5IaZRWHW1I3/yFbiF24rO78mS+VqNF6
+	 P19m5rSpDhFTmmtxfGR0QdkRzyTh1QQIRnY2xkH/SFRO10rS2EtntSfPkxxHKYWfWphuG
+	 NOqyYsOLxlYSLR0BjVxWsKsScuSWZREuDCxdwgF4TvdUs/puCEoLLNlWiqBmvIeyruzeT
+	 VJ1yuPu641mPPnpKplsSScBBVZURy0fiACnkg3R6Sg8cp0LxkriAQYb8JZTdOEQHFqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qse9v16W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cirad.fr;
+	spf=pass smtp.mailfrom=cirad.fr;
+	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=T++uAg6Z;
+	arc=none smtp.remote-ip=194.199.235.221
+Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CFB606A31D;
-	Mon, 14 Dec 2026 23:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7ABF606A31F
+	for <spacemit@lists.linux.dev>; Tue, 15 Dec 2026 07:10:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7ABF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qse9v16W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3E3F1F01565;
-	Mon, 14 Dec 2026 23:21:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290469;
-	bh=bqIYzR/nQjpilt55MIVKT/PZxor8g0r90VYn0Mza4j4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qse9v16WK0PVgpRSy3daA2JmrM+xQOk5ADt/6xrYxZN7V8xdLsOcnbbvM063uCmZD
-	 V8VZNvmrxwCeU9LAvZWzWf/XMnM7FgYcE6l/BeutROymVjElmrkGImJI9BWe72WcDX
-	 99dm8w7G4jP64WdqTK0e2XKaD/p/P1/XfRF5TuCR3lYaHCS2Pz0dAfXbIxnCXAxfiM
-	 kNr42DLA7FTWWFAOVcA0VqA8Jyj/W89RJ/Scl3u7xwS6aBJ9mcEOTywXgzw/M6y+wD
-	 Rx4lmV7/AOIafosYJKnPHhi6YhIw9mowcUpsEDqI227E0r40xCwiuhWMM/2smN4bL4
-	 vyJEGaLEl/dPQ==
-Date: Mon, 14 Dec 2026 23:21:06 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: Long Wan <long.wan@linux.spacemit.com>,
+	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=T++uAg6Z
+Received: from retz.cirad.fr (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTPS id DD83A20D17EB;
+	Tue, 15 Dec 2026 08:10:24 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTP id B6B7F20D4CB7;
+	Tue, 15 Dec 2026 08:10:24 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr B6B7F20D4CB7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
+	s=573E3878-7916-11F1-BF4B-F68474317960; t=1797318624;
+	bh=kpNLWwDLIVMUvlxTyO9GA6bzJCCaLbycAEERSb0RNPs=;
+	h=From:To:Date:Message-ID:MIME-Version;
+	b=T++uAg6Z6CffKTrckKyCcDVv2RH24r9BjHSr0geo9qxomqVAbAJDcbiRAiyLk7FyV
+	 zpKnR7AeeY6Xe9vNYq5cxaC3NnSEzxYbeydMLrQAkOGoKZvYf1/oZf3SwBcaykBuTC
+	 Ws70tmIAtjKrv6bfG23T+IaxamWsvbb/nBzF2Og7uvoiFVGD5xsIZRFeiwRcqOb2a1
+	 OfBxN7MiYewsQzyZR6IiAWNzDlyRnItYqpyRHa1nZNYYcusUvEan4AXDMDbvaD8nMg
+	 2Vv1fSmqtFkVw5cuRaf40q5qoyQhJq7ZQX5GVKHIusXeF/oMafFKh2p6z51KsgWaKr
+	 FujaptyidLLHw==
+X-Virus-Scanned: amavis at retz.cirad.fr
+Received: from retz.cirad.fr ([127.0.0.1])
+ by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id Ogd6j9NY3kxL; Tue, 15 Dec 2026 08:10:24 +0100 (CET)
+Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
+	by retz.cirad.fr (Postfix) with ESMTPSA id 0A66620D17EB;
+	Tue, 15 Dec 2026 08:10:23 +0100 (CET)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
+To: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
+Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Yixun Lan <dlan@kernel.org>,
 	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
-	Iker Pedrosa <ikerpedrosam@gmail.com>,
-	Anand Moon <linux.amoon@gmail.com>,
-	Trevor Gamblin <tgamblin@baylibre.com>,
-	Vincent Legoll <legoll@online.fr>, linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev
-Subject: Re: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning
- logic
-Message-ID: <20261214232106-GKB253862@kernel.org>
-References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+	Shuwei Wu <shuwei.wu@mailbox.org>,
+	Andre Heider <a.heider@gmail.com>,
+	Vincent Legoll <vincent.legoll@gmail.com>,
+	spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
+Date: Tue, 15 Dec 2026 08:09:59 +0100
+Message-ID: <20261215071001.1281091-1-frederic.mahe@cirad.fr>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214095908.40719-1-varadi@v-m.hu>
+References: <20261214095908.40719-1-varadi@v-m.hu>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -64,55 +85,31 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ulf Hansson,
+On Mon, Dec 14, 2026 at 10:59:08AM +0100, Imre V=C3=A1radi wrote:
+> - Has anyone seen this on other K1 boards (BPI-F3, Jupiter, Muse Pi)?
 
-On 10:54 Tue 01 Dec     , Yixun Lan wrote:
-> This series includes some bug fixes and improvement to
-> SpacemiT SDHCI driver, which relate to pinctrl, PHY,
-> clock, tuning logic. Most of them are quite independent,
-> but put them together here for people to easy review.
-> 
+Not on a Banana Pi BPI-F3 (16 GB) so far. Mainline v7.4-rc6 with the
+SpacemiT dt-for-next DT (same k1-opp.dtsi, cpu-supply =3D buck1), vendor
+OpenSBI (SBI implementation version 0x10003, like yours), cpufreq-dt,
+your "churn" load:
 
-Could you also take patch 1, 2 for v7.5 cycle? They are quite
-independent and should be really safe to merge.
+- schedutil, 60 min: ~945k transitions (both clusters), no fault
+- userspace governor, random OPP on both clusters in a tight loop
+  (~240 changes/s), 30 min: ~200k transitions, no fault
+- schedutil + churn started 31 s after boot: 5 min clean
+  (one boot only, not a boot series)
+- schedutil + churn, 12 h: ~10.5M transitions, no fault, nothing on
+  the serial console
 
-Due to I was unable to find enough time to iterate and test,
-so probably will respin other patches later..
+buck1 follows the faster cluster as expected: 0.95 V up to 1228.8 MHz,
+1.05 V when either cluster is at 1.6 GHz.
 
-> Reason for the RESEND:
->  Rebasing on top of "Introduce tx delay DT property" [1],
-> it would make sashiko bot fail to apply [8/8], so decouple 
-> the dependency and resend base on tag v7.4-rc1.
->  
-> 
-> Link: https://patch.msgid.link/20261125-07-k3-sdhci-dts-v2-0-a069659ba025@kernel.org [1]
-> Signed-off-by: Yixun Lan <dlan@kernel.org>
-> ---
-> Changes in v2:
-> - Fix clock defer probe error
-> - Fix pinctrl state check
-> - Add macro for tx_tuning window limit
-> - Link to v1: https://patch.msgid.link/20260902-07-k3-sdhci-fix-v1-0-b15c5d0f64fd@kernel.org
-> 
-> ---
-> Long Wan (6):
->       mmc: sdhci-of-k1: No pinctrl state switching
->       mmc: sdhci-of-k1: Improve power control
->       mmc: sdhci-of-k1: Configure PHY mode
->       mmc: sdhci-of-k1: Use finest delay granularity for RX tuning
->       mmc: sdhci-of-k1: Improve RX tuning window
->       mmc: sdhci-of-k1: Implement SD clock gating for voltage switch
-> 
-> Yixun Lan (2):
->       mmc: sdhci-of-k1: Handle clock probe deferral
->       mmc: sdhci-of-k1: Drop duplicated voltage settings
-> 
->  drivers/mmc/host/sdhci-of-k1.c | 84 +++++++++++++++++++++++++++++++++---------
->  1 file changed, 66 insertions(+), 18 deletions(-)
+So either it doesn't happen on this board, or it needs more time or
+something in your setup (the Armbian 7.3.5 patches, 4 GB RAM, the
+board's PMIC/buck1 behaviour). I can run something else on the BPI-F3
+if it helps.
 
--- 
-Yixun Lan (dlan)
+Fr=C3=A9d=C3=A9ric
