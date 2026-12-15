@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337464;
-	b=3ZzcVJaIkKCPkGunKDZE0y7RP8J0njj0ac7fI34ucf5y742fZInBrvL8A+XUwc2HK6l7
-	 mCNRcMlAv9XBEfdIyy6wTS4Oc7F1PdnvAwe9U7C7Lsx6dPdGwPZj+kQQ/2fBDclEcFsX9
-	 AJng+RI5oJcXiTEByXNId2X6y7pDvY30GCm/fs79HXYfoATBSkH9EsQwNquIQ/Hx/3tEX
-	 ieRl3MR7mnQRC3CxJeTE3wzScmaYgr99BbQwucyNbkjhfZq6XAWa73Tbnl+yXLhvr2beE
-	 P1J8yXgTEOFFWBpGy0cnuk3fjr4XpelX/Ogni+XerUaCJvqK4ONf7AlwuJ62XE299ZA==
+	t=1797337470;
+	b=R2ufs7h0SOye5HgEoSl1DTdHjhuBgzcHVfWrRzXqkh9T+nsUo8W4PaIWAnFJ52mW2FJP
+	 BQSZwEJg91kpHMyubvh2GPhPvlBWr+AFrfeVspI+129l30quBj1Ti63D6dvvhNNqcszCN
+	 GhZODr0Ly24QCe857al8xwb5j5MDGz2UnRR4J5uHpQ15dwhEMlSaEZzzUvBrKuPJLU+Pn
+	 3SsLIlTonxZEtS4A0zuUkFngliExzeNrYvQHZ9usxMK9q2eCwcrhaDg0RzVtdu/cED4wD
+	 ylL1kyZZaNhQfTQVEEX1WnzZzOJwJ7orkjGSdKlnblxXxinXWPRclJkDN0kbC4OBxTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337464;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=jJtB5JrOGEL0VCn6/DiVLR8/u/jJO3NZ64tt+OjckQM=;
-	b=yEpBTxoZEcPaoXHoPeVZDvhDV0zr1R0vtuWKMcBBFd9i6plcuu5XrpI0RYZkDuAOPpu7
-	 d+m42dHcFkMOZSgAQfwPB//0gpo8a/yrwJv48GYfIAK/FsDhqhLVuUN168VljYR39Vcc1
-	 6jx3QNxM+mMABCFQBR/Ewd39CiTYTI/s2FMqjeYMeD5Srqg6xYVkBL8vAb2uj4eSpYsDZ
-	 w192vSCYuX7WgtiilvvOAKMfAbJ5B2rUImXruLe6Os3uC8MCMYqqRXgSc/wfdcq4f0jn5
-	 6r4Bs1GvQ12wfuEPw38saR3/K2LmkvPml2GxwYJUwbaLpfFvEu4354DZSkQm9OSPV9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337470;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=1/vdQ2mZNZ5ypaVJ3mU+ltVxPilorKzQ54wOdQo6Ink=;
+	b=DPvsf/oQrNCXfp7UdDayJSZzEBIfOG3cAD8EaDII32DyqkTJN0YhnWgElG3dofCuk5LC
+	 q390mXurLCksUTbvEupiOlAMswW8OxmiySJ5Maqtv0uHdAmO8GvPcc8BoSMDIDr9PJO+x
+	 /gu+IbhKyVoSVEI8MzTX2KzCwr6vzzg1bhqWT0PaGRGcZoRi1Zz68LKT7rnExdWDeyoSA
+	 NJ9NgM58Wd5qBQhF/3EXUFhoXEtbkqNttqDEXIOVo6dpWysaUlGUguIioICZKF3e/bZ/b
+	 4cjBeXoq6u/nz8YZ/BMSyxQ8XAz/qheU0g/MufKdPcmdcgrMro8i1NDGLSMfHMZF4Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HyfMGSoN;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=SESXZLA5;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3160B606A326
-	for <spacemit@lists.linux.dev>; Tue, 15 Dec 2026 12:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3160B606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3791E606A31D
+	for <spacemit@lists.linux.dev>; Tue, 15 Dec 2026 12:24:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3791E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HyfMGSoN
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=SESXZLA5
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jpbnw1BGczMlsr;
-	Tue, 15 Dec 2026 13:24:20 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jpbp14mtnz8vlc;
+	Tue, 15 Dec 2026 13:24:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797337460;
+	t=1797337465;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=jJtB5JrOGEL0VCn6/DiVLR8/u/jJO3NZ64tt+OjckQM=;
-	b=HyfMGSoNxeohE8pN+OWQBG5DbygIj4a3ekrsa9joFcIUMQWSMmS102GIJfMNC1mmwJEVTJ
-	k4hHlrgKu0ngJJqmuGhUq/zhUhCcHa5FIUtjIhA6J8YpnPOghKXjbZFyV5isGpy9VZDX7g
-	BXiubMvuD41E90KvWnRjvOmhXSli8WZ8xah5em7P9XlfM+gFlg4vXWuhxBeJva/WcmxUpb
-	Wowp1wGlbu9GptPEAHJJnZYjuHW3z8Rphvj/Dzz5WU3Ef+bEX4e5fauNSMYI9T8xSn9Xx+
-	1U+Cay3BUy6LwYCPo6q9t+Td1Ob3elMNptCh5dLsOXbvCxA3ap0b5f6EbIpW1g==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1/vdQ2mZNZ5ypaVJ3mU+ltVxPilorKzQ54wOdQo6Ink=;
+	b=SESXZLA5RXilpLQKWgpLEGkuVlawdp7aJUR+SP7O5d0CdhjfChLH+J94cRd3ShIo69Qtxd
+	7LXii9qAe6F2VNjqBRgmwdKzJUj3fFWVJ9aouJd4sm2AYKfL+MO4RVpFxUhz+MGjvq2Kg0
+	q3CsuBJUzzM8MpI3Cd//jeuaTatriobG1Z5RNNRoKSb/pAEZpISmGBZ1vEMPGTvMQdmBSZ
+	Uy2BDHMPkPNNVUOd/xnMdEj9eoSbd4Soi0cZtVHzZMykh0TiqXmWaReC19VmZIDLgFmkxD
+	5YNlv4jXg0OBCRXDxcm1x9aTTrOxVP0WCRlQJ+0FW+nykrBogb5n9PoLOUaDVg==
 From: Shuwei Wu <shuwei.wu@mailbox.org>
-Subject: [PATCH 0/3] cpufreq: Sync initial OPPs for clusters sharing a
- regulator
-Date: Tue, 15 Dec 2026 20:23:58 +0800
-Message-Id: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
+Date: Tue, 15 Dec 2026 20:23:59 +0800
+Subject: [PATCH 1/3] OPP: Add dev_pm_opp_sync() to apply the current OPP
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -67,10 +66,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAF4xIWsC/yXM0Q6CMAyF4VchvbYJHVCjr2K40NFhNUHshJgse
- 3eGXn45OX+CKKYS4VwlMFk16msqoEMF/n6dRkEdisHVjslRh09CPy/B5I1Bv7gesUXzjE0XuG0
- o8IkHKO/ZpOy/8qX/Oy63h/jPnoOcNyehmid7AAAA
-X-Change-ID: 20261215-k1-cpufreq-fix-v7-4-rc6-35f6431f696d
+Message-Id: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-1-a0a03cd70564@mailbox.org>
+References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
+In-Reply-To: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
 To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
  Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
  Viresh Kumar <viresh.kumar@linaro.org>, Yixun Lan <dlan@kernel.org>, 
@@ -79,70 +77,95 @@ To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
 Cc: linux-pm@vger.kernel.org, linux-riscv@lists.infradead.org, 
  spacemit@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797337453; l=2129;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797337453; l=2783;
  i=shuwei.wu@mailbox.org; s=20251125; h=from:subject:message-id;
- bh=Ny1v1rSj3yvIP939ODnC77znHS0MbIPMfzPx/s1Ccvw=;
- b=CUffH7j7q0nOLKe/9RpZaQLWh0Cq7RW8CtGfJ2oWXfe7iXjhJmhxCLXzNivHa45HkTPjca5xl
- Feq958jelN+CE9g0HPZWl2cfsszSvTiZ+myf68m6JckGmizKFV6cvlC
+ bh=qPlSpXSMVpylpDbPua2W8zPs9GMEyCrCKUNIfHTCjr4=;
+ b=48F3NL7+OTcuKlDHisx6pCNdKi8cTGuHiwN+pykoZuvL9GgS4/7DccC3O8vMoRr2s9EOgGmAN
+ KPRhs0ql+fkCzvte96n+FBD76z78uu0ElrCV7OhwPNtiXWjb4D5EoXj
 X-Developer-Key: i=shuwei.wu@mailbox.org; a=ed25519;
  pk=qZs6i2UZnXkmjUrwO5HJxcfpCvgSNrR4dcU5cjtfTSk=
-X-MBO-RS-ID: 1859efe73fc61ece44c
-X-MBO-RS-META: szxbnb6h8z6ht8czga4yqnkqzoo6cusg
+X-MBO-RS-META: n38bp869s8u5rki7zko4e7ayssds3paw
+X-MBO-RS-ID: 74f827e72ca5b5f6829
 
-On SpacemiT K1 SoC, both CPU clusters boot at 1.6 GHz and share BUCK1.
-If one cluster scales down before the other has voted for its boot
-voltage, BUCK1 can drop to 950 mV while the other cluster still
-needs 1050 mV.
+Allow drivers to register a device's OPP constraints while it is
+still running at the frequency set by firmware.
 
-In cpufreq-dt, apply the initial OPP for each policy before registering
-the policy with the cpufreq core. Only K1 enables this behavior.
-
-Tested on an Orange Pi RV2 running Linux v7.4-rc6 with Debian 13
-userland.
-
-Reproducer: on a fresh boot with the performance governor, before either
-policy changes frequency:
-
-  echo powersave > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-  for cpu in 4 5 6 7; do
-      taskset -c "$cpu" timeout 60 yes > /dev/null &
-  done
-  wait
-
-Without the fix, policy0 drops to 614.4 MHz while policy4 stays at
-1.6 GHz, and BUCK1 falls from 1050 mV to 950 mV:
-
-  buck1      2  2  0  unknown   950mV  0mA  500mV  1050mV
-     cpu4-cpu   0                      0mA    0mV     0mV
-     cpu0-cpu   1                      0mA  950mV  1050mV
-
-Loading CPUs 4-7 then triggers a kernel panic:
-
-  [  108.712410] bash[318]: unhandled signal 11 ...
-  [  108.802763] Unable to handle kernel paging request ...
-  [  108.869033] CPU: 6 UID: 0 PID: 322 Comm: yes ...
-  [  108.987345] Kernel panic - not syncing: Fatal exception in interrupt
-
-With the patches, both policies requested 1050 mV at boot before either
-had changed frequency.
-
+Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
 ---
-Shuwei Wu (3):
-      OPP: Add dev_pm_opp_sync() to apply the current OPP
-      cpufreq: dt: Support initial OPP synchronization
-      cpufreq: dt-platdev: Sync initial OPPs on SpacemiT K1 SoC
+ drivers/opp/core.c     | 34 ++++++++++++++++++++++++++++++++++
+ include/linux/pm_opp.h |  6 ++++++
+ 2 files changed, 40 insertions(+)
 
- drivers/cpufreq/cpufreq-dt-platdev.c |  5 ++++-
- drivers/cpufreq/cpufreq-dt.c         | 13 +++++++++++++
- drivers/cpufreq/cpufreq-dt.h         |  1 +
- drivers/opp/core.c                   | 34 ++++++++++++++++++++++++++++++++++
- include/linux/pm_opp.h               |  6 ++++++
- 5 files changed, 58 insertions(+), 1 deletion(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261215-k1-cpufreq-fix-v7-4-rc6-35f6431f696d
+diff --git a/drivers/opp/core.c b/drivers/opp/core.c
+index 4ccce7b6afcb..ce5271a04c5e 100644
+--- a/drivers/opp/core.c
++++ b/drivers/opp/core.c
+@@ -1491,6 +1491,40 @@ int dev_pm_opp_set_opp(struct device *dev, struct dev_pm_opp *opp)
+ }
+ EXPORT_SYMBOL_GPL(dev_pm_opp_set_opp);
+ 
++/**
++ * dev_pm_opp_sync() - Configure device for its current OPP
++ * @dev: device for which we do this operation
++ *
++ * Find the OPP for the current clock rate and apply it forcefully to
++ * register its constraints.
++ *
++ * Return: 0 on success, a negative error number otherwise.
++ */
++int dev_pm_opp_sync(struct device *dev)
++{
++	struct opp_table *opp_table __free(put_opp_table) =
++		_find_opp_table(dev);
++	struct dev_pm_opp *opp __free(put_opp) = NULL;
++	unsigned long freq;
++
++	if (IS_ERR(opp_table))
++		return PTR_ERR(opp_table);
++
++	if (IS_ERR(opp_table->clk))
++		return PTR_ERR(opp_table->clk);
++
++	freq = clk_get_rate(opp_table->clk);
++	if (!freq)
++		return -EINVAL;
++
++	opp = _find_freq_ceil(opp_table, &freq);
++	if (IS_ERR(opp))
++		return PTR_ERR(opp);
++
++	return _set_opp(dev, opp_table, opp, NULL, true);
++}
++EXPORT_SYMBOL_GPL(dev_pm_opp_sync);
++
+ /* OPP-dev Helpers */
+ static void _remove_opp_dev(struct opp_device *opp_dev,
+ 			    struct opp_table *opp_table)
+diff --git a/include/linux/pm_opp.h b/include/linux/pm_opp.h
+index 789406d95e69..05114af18420 100644
+--- a/include/linux/pm_opp.h
++++ b/include/linux/pm_opp.h
+@@ -215,6 +215,7 @@ struct dev_pm_opp *dev_pm_opp_xlate_required_opp(struct opp_table *src_table, st
+ int dev_pm_opp_xlate_performance_state(struct opp_table *src_table, struct opp_table *dst_table, unsigned int pstate);
+ int dev_pm_opp_set_rate(struct device *dev, unsigned long target_freq);
+ int dev_pm_opp_set_opp(struct device *dev, struct dev_pm_opp *opp);
++int dev_pm_opp_sync(struct device *dev);
+ int dev_pm_opp_set_sharing_cpus(struct device *cpu_dev, const struct cpumask *cpumask);
+ int dev_pm_opp_get_sharing_cpus(struct device *cpu_dev, struct cpumask *cpumask);
+ void dev_pm_opp_remove_table(struct device *dev);
+@@ -469,6 +470,11 @@ static inline int dev_pm_opp_set_opp(struct device *dev, struct dev_pm_opp *opp)
+ 	return -EOPNOTSUPP;
+ }
+ 
++static inline int dev_pm_opp_sync(struct device *dev)
++{
++	return -EOPNOTSUPP;
++}
++
+ static inline int dev_pm_opp_set_sharing_cpus(struct device *cpu_dev, const struct cpumask *cpumask)
+ {
+ 	return -EOPNOTSUPP;
 
-Best regards,
---  
-Shuwei Wu <shuwei.wu@mailbox.org>
+-- 
+2.55.0
 
