@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435536;
-	b=Scpk7aFPPm7taB01OZDTdnJfyzczvlnVPCoVjuzu9e8c3fJpFI4IFQVZvw/SMtk91sjZ
-	 bwB736TgMXcO33kHTDhBoK2EAS1M1CQRi0ZmEY+Sux0GuPQ3mS+F3UoTuKEKLAiONr9LA
-	 ckbUNLK4e7LxjcZ3ejz9RrTgF6coXGnLT1loLGAY8XwdtS8wOHp+kZMSyencVEvvuVqSE
-	 uFCz3r0/+uHgJk8EbGEUv6l3EfoxTRcBYBrQFUUVhYH2VasOswOTfHffeyS3tI0gbVvPQ
-	 9tCyPlTwAau2KXquYU31H/2fA6XlVUdRwdQABCDycElXhwPjyuAknZIk7IKDxInEraQ==
+	t=1797440381;
+	b=tDL7Und8wdz0disMeFvb/RXPwKTDmw1IPkKunDqlMrxHlI12e0FBvjOONzzapXsWGCOo
+	 2SzOd+ze1lbJYeQhIqQXbn5vHAaug3X6yqhyxHCdJIDQ7dJ+d3Gv4J0NYScXJEqzpI1Q2
+	 9GoT/OZEy4k3pE5kDg4j5H9Bhb+MivJMnGJObP6BaNUB3cVx81rIpQRTAcdDJso8MKoBi
+	 8xb6XgzYM46EmG+S3TuBeDv/4wCyz8RX7tNC31LFzYizuE7xJRbWQ8XL6YOm33fyeIjmQ
+	 7uoDDFwq0cDdP3zjCi65hFCJ1VKidDFZ7SFFGmpnLjLHprIynJsS6z70mGYL2R8ne2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435536;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=Zmvnehg2vuR8lXdY5KdoLV4cNrUglo4XVgzdSGvkPfE=;
-	b=5fTkZDo234iOuVieD8emmmvhykXPHfYqVnlmHQixBRG5P8zwvkdDsmmPLJl8Qp29SVwx
-	 TTv7/9mZ70H8lgrDlPUOhgryPzYBFnOt1fowmYLcLz6rHltxgqCqse3L/72rCLnkHP9vF
-	 Na7QcY7ark0fahp/VJgI4zvn6uF2klB3Y6lxkDeXeOm7vWEKkWctA/fq+5aNzJ6RLhBFy
-	 45cCqzAkp1P7mbRyqcfFnSTPxh6MMVqMrzfoA5b5rF7iqDBY+/C0tVvUY9omvqyIsxAuC
-	 zXFxhsQiT3VWBtNN2ev90H0BsdOCWK0vV5PzTMZ9f/LaKUtbcA1S/z8iqIBsCiDIkqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440381;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=QeTk+zAVG9gJ/bXXnFlVbKNwipknNLy3jtswmlBDZuk=;
+	b=u6JpWkOqg+NECEllmi+K3+O0B+79k97kmoK9pas/Ez/9UyaWyYawXpHgZJsQrTdTRd43
+	 /54fZilGSVW5O21atmzy8+l3EBTmKUOKKzixgkI348zp5bhhnEOjo7UUPGhrCInD66xBi
+	 po9kkFFxhSLMmQ6cDJcUy0SxDjd3Y7IIyFaM4TVOJdqGmvY37DD0FJieav4snQ9wMrKdV
+	 fprgHePZKfs3JPXiLRbxWzXOGO2pW58itBWk/NysRDHK7bdcOMMz11UjTLXI3exfLO16V
+	 EqAw4fKfjv6aC7NlXNbxXRrEifrpsRLd2MJ6Y9ZyQXoHlj4EpxdK3WtZPpGG6DptkVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0c+V7lz;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TeRzGKNz;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C0A606A331
-	for <spacemit@lists.linux.dev>; Wed, 16 Dec 2026 15:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C0A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D9A606A326
+	for <spacemit@lists.linux.dev>; Wed, 16 Dec 2026 16:59:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D9A606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0c+V7lz
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jqJ3n4gV6zMlNH;
-	Wed, 16 Dec 2026 16:38:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797435526;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Zmvnehg2vuR8lXdY5KdoLV4cNrUglo4XVgzdSGvkPfE=;
-	b=Z0c+V7lzvq702rDiHLPfGHfVVVuJG5KVNAZfrc5AviV0HbykJWFFoHBbfGYYA5DCY/lJtm
-	4e9vZRAB4VMpHcTThD8zqNY7MzCPmUCgRPEWv7XeUoE2W17caDNhdy7+zdrz05xrdmrqLo
-	5TjvMQNiYZNpRmKCagnWNiBPT9F+nzOF/KVFh5ZawdcO+QTcuNklvkaFXOA4vnkGMbwiR7
-	4jkNryyCkXfhOYJAwskhxSgUBkPTlB8Cnheb2pTSmMAr5DtJzAnFwmaDmqM3754w/9k0VQ
-	EWDRgGhkxVbL4glTs81Qdc+aH2CohKFP5x5UhVdoEpWxKlPfqyZa22OU7V29yw==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TeRzGKNz
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f156ce1844so272756b3a.1
+        for <spacemit@lists.linux.dev>; Wed, 16 Dec 2026 08:59:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797440380; x=1798045180; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QeTk+zAVG9gJ/bXXnFlVbKNwipknNLy3jtswmlBDZuk=;
+        b=TeRzGKNzmAMdFCIqecmZNP2u5tuT6yMmcMN/0vowNxoMVYQEk3bm7lIAggZ3Vcy3Qs
+         kImYcy7fFB04ALcbTT5ZxiHNg6bvk+OQf9vnCn/KdfPruwwM8IJnEmTBDNA451mBC2Fm
+         M0rk7dLCY/IWkdLMegylCZltJZwwYusDvIOWrPq4cnEihZq26MNXLIKP9oPG4iPaJNJG
+         jM5lP27zOrzSFcH64MANu6TG7M5+c9oOk1t0s6MofLVOQ9BOe27Wu4UGgEnBNLFzZtiY
+         KmMDlgt2wMS88SKKIovOCHrCv9BNFcByYIxZDsrLsgsmpWUM+299aDoc6ctpywvg+Nfw
+         nBlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797440380; x=1798045180;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=QeTk+zAVG9gJ/bXXnFlVbKNwipknNLy3jtswmlBDZuk=;
+        b=TrkGraWBtmOm5sIsR0JYZIBuwxquTGsOFXcIsLuWRo8iuVJGKNRZdFBgq4NAmd1WN1
+         jZyjT+uYkVzM8DcB0VFGn2++gCU1YDsRk4Hd6TdOb92sEu2UfJZzChJa49wu4gm5+7Kh
+         rfou03dmFblf3kAidAuA/msP2H5ufe0IfXSI3oNgXRg4TylXf/SAS0kmuQyduo6riiJ/
+         wwRiWDuh5lbGsFX3H6Lo1gIMoOVHp5otMflIA5yflYceGbCgIV8E5oA9mzeAEX3pzbBn
+         mbtFLL9cXL+MSGmT5X5URsw9Ei47M5KNVvLNE9KgLRdm9OFve/gCr23q3iMgx92VUZW/
+         Fxuw==
+X-Forwarded-Encrypted: i=1; AL+hErFePLt0rG46D500RJexmoqUjE9/egE/UayHuKMUugkJMKIZ3qfJG1BgnnFKcPpnKRBJrxrQWfy0eQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG0TpM42cLso/YyXXpRDRWF80NTiAIJO+GZPC9euGfWysrtbkh7
+	5lkTph6EZoj1qqY7CvHaIGEhp56dVQvCZ59kzkeJXQBRkpNVgYdrTTKS
+X-Gm-Gg: AZFdTZdEc1KfNKAVo1FNralu9pwxPc1jdUICxk6aLW4cGlzEgXlrIBysckQ9W4S9Zfm
+	Tl//2i9hX/HQkPFuMIR9VfE3moF+pgNeOzTqSeWtQ9tgqxl03mmeKZUiJBSBOH3MApvD1iTK/5d
+	B+KIhJpMQqY2BFkSGPC+5IcAGAymSSNO6OMpepNmZxUEAq67nDIBVsQWNJZuiVr+UC5Jz8rmvA6
+	bfnPeCqYCsYBXYz120vhKR63AhAu1ZPT3vc+HvqjKSrW3wFQhkXJj1lfqs8vc+1uXDveMu69wqP
+	29S0V8j2m1hjtjocY0G4coGk0e5YGMEUdRtaYjtLF1dTQzdaPWOYiVMU/+6+Mk5jHn+fJ797wf5
+	02OuA4HoBZwYIV4NzbT7+8KOh1Bh1i5ueDIsY2YqXxNosA0FAEflPVFJ9gLvRP3dXikeY8mvn1p
+	mNr3RpQh7S0ZVD9zGnZMc6K7m68w6UciXlkq/4CiwqCx2Y+vbunPn5rAeM9sjJnYfJ0nbqdE7Yb
+	suoFR8D3cSAtK7DVRbzNxu4G+rAa/OHj8d0Na2fyEXbNNfQSi/pD+yF5UzB3R30vv537xXWL9Qk
+	u76t666yJ04Nz2+nU/n3T8Eyehy+6i5p9PyHZSo+4f3fBdI=
+X-Received: by 2002:a05:6a00:408f:b0:8e2:a5ee:b3bc with SMTP id d2e1a72fcca58-8f08c547ba1mr2780461b3a.19.1797440380039;
+        Wed, 16 Dec 2026 08:59:40 -0800 (PST)
+Received: from duge-G3-3500 ([138.199.21.229])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703654sm5984035b3a.19.2026.12.16.08.59.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:59:39 -0800 (PST)
+Date: Thu, 17 Dec 2026 00:59:27 +0800
+From: Jiayu Du <duge1256@gmail.com>
+To: Iker Pedrosa <ipedrosa@redhat.com>
+Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
+	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
+	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
+	srini@kernel.org
+Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
+ K3
+Message-ID: <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
+References: <20261204142313.137015-1-duge1256@gmail.com>
+ <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -59,133 +104,56 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 23:38:32 +0800
-Message-Id: <DNM9PN6PE2U7.2XGGC56BOPN3U@mailbox.org>
-Cc: <linux-pm@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>
-Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Chuan Liu" <chuan.liu@amlogic.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Viresh Kumar" <vireshk@kernel.org>, "Nishanth
- Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Viresh Kumar" <viresh.kumar@linaro.org>, "Yixun Lan"
- <dlan@kernel.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
- "Aurelien Jarno" <aurelien@aurel32.net>
-X-Mailer: aerc 0.21.0
-References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
- <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
- <3171e457-051e-4d7c-821f-54224ca33a10@amlogic.com>
-In-Reply-To: <3171e457-051e-4d7c-821f-54224ca33a10@amlogic.com>
-X-MBO-RS-ID: 939b13d7808b662be05
-X-MBO-RS-META: g4mwyop4c6z6oue3bpio4hcmtswrhs7r
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
 
-Hi Chuan,
+Hi Iker,
 
-Thanks for the review.
+On Sun, Dec 13, 2026 at 06:44:38PM +0100, Iker Pedrosa wrote:
+> 
+> Hi Jiayu,
+> 
+> I have tested this series on a SpacemiT K3 Pico-ITX board with the eFuse
+> v4 series applied and can share the following observations:
+> 
+> - Both drivers probe cleanly. The eFuse banks holding the trim cells
+> read back all-zero on this unit (which I have confirmed to be unfused),
+> so the driver takes the default-calibration path and logs "Using default
+> temperature calibration" as expected.
+> - All seven zones appear through both the thermal and hwmon interfaces.
+> - Idle temperatures sit at 34–38 °C across the seven channels. Under an
+> 8-CPU stress load, all zones climb to 41–48 °C and decay back to
+> baseline once the load stops. Repeated reads show no drift between channels.
+> - Regarding the initialisation sequence: with CFG bits 25/26 left at
+> their reset defaults, the sensors sample and track load properly on this
+> board. That is one data point suggesting the downstream sequence is not
+> strictly required for basic polling, though it says nothing about sensor
+> accuracy on fused production units. I am also curious to hear what
+> SpacemiT say about those bits, as understanding their purpose would help
+> settle whether the sequence is needed.
 
-On Wed Dec 16, 2026 at 10:22 PM CST, Chuan Liu wrote:
-> Hi Shuwei,
->
-> On 12/15/2026 8:24 PM, Shuwei Wu wrote:
->> Add a sync_initial_opp flag for platforms where multiple policies
->> share a regulator. When set, apply each policy's initial OPP before
->> calling cpufreq_register_driver().
->>=20
->> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
->> ---
->>   drivers/cpufreq/cpufreq-dt.c | 13 +++++++++++++
->>   drivers/cpufreq/cpufreq-dt.h |  1 +
->>   2 files changed, 14 insertions(+)
->>=20
->> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
->> index eb15650f99bf..f4a861bc88dd 100644
->> --- a/drivers/cpufreq/cpufreq-dt.c
->> +++ b/drivers/cpufreq/cpufreq-dt.c
->> @@ -280,6 +280,7 @@ static void dt_cpufreq_release(void)
->>   static int dt_cpufreq_probe(struct platform_device *pdev)
->>   {
->>   	struct cpufreq_dt_platform_data *data =3D dev_get_platdata(&pdev->dev=
-);
->> +	struct private_data *priv;
->>   	int ret, cpu;
->>  =20
->>   	/* Request resources early so we can return in case of -EPROBE_DEFER =
-*/
->> @@ -293,6 +294,18 @@ static int dt_cpufreq_probe(struct platform_device =
-*pdev)
->>   		if (data->have_governor_per_policy)
->>   			dt_cpufreq_driver.flags |=3D CPUFREQ_HAVE_GOVERNOR_PER_POLICY;
->>  =20
->> +		if (data->sync_initial_opp) {
->> +			list_for_each_entry(priv, &priv_list, node) {
->> +				ret =3D dev_pm_opp_sync(priv->cpu_dev);
->
-> I think there is still a potential issue when the clusters have=20
-> different initial OPPs.
->
-> For example, suppose two clusters share a regulator, but their initial=20
-> voltage requirements are different:
->    - Cluster0 requires 0.9V.
->    - Cluster1 requires 1.0V.
->
-> If dev_pm_opp_sync() is called for Cluster0 first, the shared regulator=
-=20
-> may be lowered to 0.9V before Cluster1 has registered its voltage=20
-> constraint. Cluster1 is still running at its initial frequency and=20
-> requires 1.0V, so this can still cause an undervoltage condition.
->
-> The current implementation synchronizes the initial OPPs sequentially,=20
-> so it does not seem to protect against this case.
->
-> I think we need to ensure that the voltage requirements of all clusters=
-=20
-> sharing a regulator are accounted for before applying any individual OPP=
-=20
-> that could lower the shared voltage. This is exactly the problem we are=
-=20
-> currently facing and trying to solve in Amlogic [1].
->
-> [1]=20
-> https://github.com/chuan-aml/linux/blob/61a0f014f33ca73ec77737c13891f5f45=
-1b870ba/drivers/cpufreq/amlogic-cpufreq.c#L467
+Thanks for testing both series on the Pico-ITX! It's good to see all
+seven channels track the load with the default calibration.
 
-In my tests, both clusters ran at 1.6GHz from boot and the regulator
-voltage is 1.05V.
+SpacemiT confirmed that setting CFG bit 25 enables auto-zero
+calibration. With bit 26 clear, TSEN reports temperature. Setting
+bit 26 selects an internal voltage for debugging.
 
-This caused me overlook the edge cases that the API should account for.
-I will collect feedback form the other reviewers, and address it in the
-next version.
+On my COM260, bit 25 was already set and bit 26 was clear at probe.
+For v1, I've set bit 25 and cleared bit 26 explicitly before enabling
+TSEN. There's no need to toggle them afterwards.
 
->
->> +				if (ret) {
->> +					dev_err(priv->cpu_dev,
->> +						"failed to sync initial OPP: %d\n",
->> +						ret);
->> +					goto err;
->> +				}
->> +			}
->> +		}
->> +
->>   		dt_cpufreq_driver.resume =3D data->resume;
->>   		if (data->suspend)
->>   			dt_cpufreq_driver.suspend =3D data->suspend;
->> diff --git a/drivers/cpufreq/cpufreq-dt.h b/drivers/cpufreq/cpufreq-dt.h
->> index fc1889aeb4f1..e926298520fa 100644
->> --- a/drivers/cpufreq/cpufreq-dt.h
->> +++ b/drivers/cpufreq/cpufreq-dt.h
->> @@ -13,6 +13,7 @@ struct cpufreq_policy;
->>  =20
->>   struct cpufreq_dt_platform_data {
->>   	bool have_governor_per_policy;
->> +	bool sync_initial_opp;
->>  =20
->>   	unsigned int	(*get_intermediate)(struct cpufreq_policy *policy,
->>   					    unsigned int index);
->>=20
+Would you mind repeating the load test when I post v1?
 
---=20
 Best regards,
-Shuwei Wu
+Jiayu Du
+
+> 
+> Tested-by: Iker Pedrosa <ipedrosa@redhat.com>
+> 
+> -- 
+> Best regards,
+> Iker Pedrosa
