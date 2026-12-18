@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797613946;
-	b=YIoCmrUkrp+Q22W/VAue7vI4lWNo+MksGpDbiSi9gLvOd6tldrVn7Q+AHL5deDFhAwP8
-	 zdELXRQEkL6IosOFdg5KHhiG9j81GrciMBcdR01y6Jd/rhO+jIlYnYXjFuDPJkypU9Zqw
-	 qABmYOLI0hmWf8/qvCc6UG5AZr5L+8WMtI71uHOnLpERFwtiZB6jSW0/LV9j3Mbf8eQdX
-	 1KCwNNKSEoB6gxwmE9dgTleKKd2RfZE9+1R2nwEshiouTwARSrhPoh4W9h17BOt9EFbQ8
-	 duLcseteSpIJ1oDONKY50hcRYQFg9jOau9tndeIMk9u34xeQZl5Q/NLPsfmaxPHjncA==
+	t=1797615532;
+	b=1dZqSx54vRGo/ranpXUfpv2uNJOy0XzGANdaXmF854RqYA4kv43mnUIG439k8oBAogLi
+	 I56HcJuxdnACFepXbw5QvFumKhWWlHmzuMgJ4D7bIB8Ev9QSwSrdrIj37grK42AHLh9Ez
+	 qLN7evPlOylKeXMTmStdGXux6xLxnV6Kc5NzuZQt2KIzRZqUDjG4a8RMfJMLtIp/GfIvr
+	 5FSat1N1ZilA8a+6nSUrs6FXCMvyHmZlMd1uAZBWsFiRFgjGGQCwQdOJMefBvF+38WR7q
+	 jheipOJXhWEZNwNexDt7l1l/GDl+Jg29zzuwEmIvnCFGMWqzGtw7qXuP8G4MZKWZCQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613946;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=vMX740IWMERwmQ1prcB/0V8JdsQdAUFnPvqZu3QZ0gc=;
-	b=kcMn/fDauiFt7LS+KoQFRL5yCLpMgc5r+Xj4jpfZvRwhBlJgUswaLOHy7jEBhdah81D9
-	 6VLZQkvgMwZ6rIFbLHRYAPn9XX3yKqXogYMRTzdfROqu9s6cx8Nhjd50WU0+3zjZD8GMf
-	 YTlOJMkDtJd/HsbX6olvXt7qDArUCfutbwoV9wDeVrqA9xbMYcnQjNltGGLcuRv73uk8K
-	 l4UuDf/bH7bEK8kJMsoos9BUAL91Si5fM6MC5P9SVscEaYZN55HRardO216qTuEpoTDgJ
-	 5s2D5/wlk1Nacy4EVFLk0s1q5stz3m7Qi/97JRekKZ5OmoRK4+TgJ3Se5tWKk1iluhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615532;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cwujviXBLN+cpB9j9TCcExlySECFSYUFlf4ggs6DfXk=;
+	b=EqhQC/OExtzcd3SIh/CYRDtCqWPNswKxHfFxuAmsVTShgrGsjS4ZH6g5HOlEUbJ/3Z3V
+	 vXSM1C6WZTkLaHaqgSBhLzi5UfqYp2YUZrEGBKGpb67C4m0O5f9GXrLd3vc+QUn01IXDB
+	 O0vYdy7J6pMozH6P44rRYEHNn9YqJHo27xrclvZoZNllIqwJnRqm70GqN5QskBPhMCkxH
+	 Nwt5eHKqeL8ExP7mkNDvOkHHQlvMDcoiLDAffoImiYPqHks1KXrjGtWWdLkSiBlP4gzgX
+	 Da60E4PAI2hnpKOYxw4efzHd6gyOWVICfCwbsnW3VHJ8IsqLNgycHG9cbpQORbmpX/A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u2IRyRb3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbqvc19Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC224606A32D;
+	Fri, 18 Dec 2026 17:38:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbqvc19Z
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797615532;
+	b=sd4de7cxY/goU2pmvPmWk5fHfQlch/8qJcyQEuJQqvHfJabr5iXufH/rOw1AkkGIQLbu
+	 GBGwjhmZV8fGABQvYqfo8DHcu2AvY9bmCDdseD98g27NEJzUrN42/SXmA78GamJAHI+zP
+	 y9etUsGl1unV6J1A4aIh0K0BJxFRL6iE5cUub5t6OFPCF2IhHfHquAUsppWFCO522GDuY
+	 /ZKGfrpANrZdDIpBc6FTcO984sNMI7lVxiDviFNeTgpaVMCJB2mrlGggWVEp6/twH9f9r
+	 KW5DfNAd31JnCL+gsLUW0C8ZlQ7K1gvAx0RdCLNyN61uAbr65TLR73iXxtmsDtfelgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797615532;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cwujviXBLN+cpB9j9TCcExlySECFSYUFlf4ggs6DfXk=;
+	b=ycShzHxLW0dvG5zL7usOXITDuR4K8ku7ovqJhxuybHz8iqTrN1UUZMUOtADSYqIBHvCR
+	 F+2guZYoFcnYYGIi/bZm08o/oKMRdg1jvTYXcPC+mZJ/L/pIWeF5xT+EWQQrSREmdoedj
+	 pa3jHVv7akKVlZYJkoUi8QF5ocg0Fk8Z+C8chbKvoQSBR2nGZYZOzaq3W5hL0ZzQQw9sk
+	 9AFwELPRP9MCPYU/6gMFkcGGOhRhZzA2D052Phrkpz16xdCuO+CY66iSGNoXxAsa1yvE8
+	 aN0agcoMd7gT0YbUMuM9mIGpJaDxlKkbJMjE36bHKvsXdXm1Dsc05LPNPE8MBDY5Yjw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DE3606A331
-	for <spacemit@lists.linux.dev>; Fri, 18 Dec 2026 17:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87DE3606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u2IRyRb3
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso20556001fa.0
-        for <spacemit@lists.linux.dev>; Fri, 18 Dec 2026 09:12:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797613945; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JDva0g6Gt8lr90OiE7HxBGYvF24koWDoXdcSjPJ9Ay1DtIRwyW0CyFAbwotP4tg2Aq
-         HrNO7tWy8yN4babfcLhHz/xLcK+SIrH8ujjQpkuIXGuk7/01U2PYND6Ikv2rdYMKCjo+
-         2bMmR46VhvPpCnzMwQYbuAJI/9skpijuITkPYOmFArNXhte3RQkOxiyZrVyT0hVvZnRR
-         3xtcli2VCZH8/tvBD3fszPiw2TKMKJA/WgTEf8oaLClLUWq92CKt10/rrCp3uOqNe1Be
-         KmK2mTQl8p2+Kyu/jv9qbk6sKlslOHszNcrtfg0kLcGbHMrkQS/yFJLgPYCgGoR1ZnB2
-         cXhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=vMX740IWMERwmQ1prcB/0V8JdsQdAUFnPvqZu3QZ0gc=;
-        fh=jufP3fkbJ+pgq6VqCe2qxgb+1N3rjPJ2jhHAmPWZCD0=;
-        b=kktAHvfxOIL4UkjPhKzF2uygqC49tn1SenLBoiNg1QvU2w72Ok/lrZitvQYv37zuSH
-         UEwmn7FQiA99K1Wx/E/8U51NiEuwyKiU6wu26QrwEb5tNuueaEmVmVYJHkacAoYLfOum
-         EeL4bbB+ZaShC907FUKXzox4WSShRVh1vT5tQ4sruVVjjW87Yzfy0klYN9KxeIKgfI7M
-         ApgWjGchFjfQbR6cC1+10Bo+SN6ob0qhSWtUWuofWw6E9r2OaLJ2Hw2KDB7Ciau0a9jN
-         cp+Bv5+SAa/pbUM9tVqQqMbCkqSR2+SK4Xb/mZnHPKc+TdTwDUnLvdLXIB9/7H3LTBmc
-         I/ow==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797613945; x=1798218745; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vMX740IWMERwmQ1prcB/0V8JdsQdAUFnPvqZu3QZ0gc=;
-        b=u2IRyRb3884xkzK4F4Ac9NLLRyq6VmmuZ1SDvY2jjHVz0hmoDCR/Qhssf76d95aaSE
-         99QFutiM5OmIO60+gl+tQ6aniEOYz8JYe4/LhEWs5qBSYYIcHfZUG7ZGMs94tOMHKoAd
-         PA+Xnop5pNOrbuJhJP1vvheysXT4a2vXtyMCguUHT54zcohTYvIJjITCC4Wt7/FaiOKe
-         ioMgY0G9bZEkhfgPTcC+yZ3ObQnxKzAA47rbbZkO0AoPCJMdNaoo9GTUmEMUQM2QrAib
-         fRseTdjFnj3wwWqfiGsbCZPdy6xOWvnLaIAM5J1HT9JlGIG/ulleW08VtGA+fFmzLFhw
-         P6PA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613945; x=1798218745;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vMX740IWMERwmQ1prcB/0V8JdsQdAUFnPvqZu3QZ0gc=;
-        b=mmucKAFIYZ7xH4uPzUJN2y2CZftIq2BuEE11E60cWDNKYnpkerkMtNl8Ic/r9Vnm4x
-         fZYbKcWVQCOrGnWkLkD/FCgwT8C4inavpM1z6qRR9UUzy87H9kF09TKEM/ys8SRBv0Mv
-         7pK4XytSc8Nh7QHWrdeDlXEG03TAv6OWjxlHdv80w/4+T62079Wa2UsVUvtOuWPoCST8
-         a1Gutt73+8sRKFGlBA3VrPtvNEA+VSdm4/Xe04ccC1iXtDaN9kpssvD15clKBqgQ6MFm
-         zYFCKtTrd/nLawSbdvwyOdroXhInEQHBJJNASNKjn8tVyzE4zD75Fp4f9XltK0eN0VvT
-         Lt4g==
-X-Forwarded-Encrypted: i=1; AL+hErH5fK5Y9VGFyuo8kKGn6X221eLkRrR82ZBuWx9jLweei4TQPlISwY43zAraiTtQaM7jn5Q1ZQZ4IA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGLCDW+QotqzlDwVnce+WJuTEGLO9OqXTssaKc9qxrR0gVbIEmM
-	WPrej65uQJaH857R0GnvTB5OFUHVtwBsZS5730vZbv1HXh79gy/qHx8tehzV84Sz227prq5Ka/R
-	FXm4KEzb0jXxwFX+sBqOMrE1V3/G6UYE=
-X-Gm-Gg: AZFdTZdIYN8obpeRK+4zV02jHNjp62uOUJ/kzxuAC0hniYFInRrd3kF7aa9trC0+aca
-	LGh44RmDoN7ZADXGrN3bTLnLSKGNNKfPdsc922vHu+5r7rKIAE/xz0ufwVmwqmkxCndxeWrT6GD
-	vDLjDi/iAVvepglzB0o1+h4SvMAAPuZ704U4yal5yaPMjJqcOMst8+BTSVLeeSSoUerI+pNqoc3
-	IwekV/dLLfu5UGdU47vtPql0VuomMI8ecwfOf4iar/qIU2iRy8QOum1iJ/97wf2gGqUkMfuHjYZ
-	uVqLApYBy0pAGZ7mTY2uR8FRGYhmk8A4CbZzwnaq0ST0/6B5YcxBcyVCt9khBOYvKW6jAdXl2uc
-	8ct6BIwKALy8YzNelSrqNvc4PxvN9yQF10rZGdRMMvTJniZxvAOqNlKbg7ccpjWWB/TbLr7qPP6
-	/YYfervmv0agwgAucIbylGO0dfcnST8KU4
-X-Received: by 2002:a05:6512:ba1:b0:5c3:8fd0:4b08 with SMTP id
- 2adb3069b0e04-5c55ad8cfb2mr1523714e87.53.1797613944456; Fri, 18 Dec 2026
- 09:12:24 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 09:12:23 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 3308F1F000DA;
+	Fri, 18 Dec 2026 17:38:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797615532;
+	bh=cwujviXBLN+cpB9j9TCcExlySECFSYUFlf4ggs6DfXk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Gbqvc19Zu0Filb41HcZs78N/G1tV03xBBitIxV5d87M0boxaasUYxx9XokLS3Dm6q
+	 iwaY6RMKcRGezd6Z9Ms0VacaSeOXgGzXR1HLnj7bauQub/aVAZZO+F2lltCOucIFN2
+	 7znZpiT0PlowYFoNCA7MM7naLkDozT4YZpramprj+F/za5uPEdMxUzXtpq8hmgttru
+	 r2jimg0BGmNDqphUZE/Jt5PKV11/151ql1OXNIIVepbJejCjfSRKp56jhLHZNJ02Eg
+	 IZgtqP8EKW4iqwOEaE6oppU+/N7p/Ae3HkoFSC8NsZbZyG8Nli8cRlb0ttUR5TTv5j
+	 qiNYX4rfiXPiQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AFBD955416;
+	Fri, 18 Dec 2026 17:38:51 +0000 (UTC)
+From: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 01:38:47 +0800
+Subject: [PATCH 1/2] dt-bindings: can: flexcan: Document the SpacemiT K3
+ controller
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -104,39 +83,63 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: pengshun2007@gmail.com
-Date: Fri, 18 Dec 2026 09:12:23 -0800
-X-Gm-Features: Aa3M54ryvfS2ZUvmydNns-r_6YbSAOKuxxcFAhszYWt_g1Bm1TDg6Fdq-_7nhxc
-Message-ID: <CAAYdFTec8kG5MPD_MsJbkQECGLb8Pc8HqJXptNT3g1jHCMxi_g@mail.gmail.com>
-Subject: Re: [PATCH can-next v2 0/4] Add support for the SpacemiT K1 CAN0 controller
-To: Liu Changjie <liucj1228@outlook.com>
-Cc: mkl@pengutronix.de, mailhol@kernel.org, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	spacemit@lists.linux.dev, linux-riscv@lists.infradead.org, dlan@kernel.org, 
-	frederic.mahe@cirad.fr
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-k3-flexcan-v1-1-420f5025a676@gmail.com>
+References: <20261219-k3-flexcan-v1-0-420f5025a676@gmail.com>
+In-Reply-To: <20261219-k3-flexcan-v1-0-420f5025a676@gmail.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, Yixun Lan <dlan@kernel.org>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
+ Peng Shun <pengshun2007@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797615530; l=1026;
+ i=pengshun2007@gmail.com; h=from:subject:message-id;
+ bh=6CpGTU0FbAMBJSH4HTeAHW3sCyfhql469UVmCJKfqFQ=;
+ b=6Tr6h3SnX5xqbRIRTrENKdEneTdJzq6L9ULYHD9rhQjnYv+v+V43QfuqSdqkPJYe8PVb8xbe3
+ 6nwck45LSf4BJCWTAYTgS0u0mUMCBVYctN6UoBzM11ZDFwDYYwPcS2p
+X-Developer-Key: i=pengshun2007@gmail.com; a=ed25519;
+ pk=PcxB1P611n3ND8UiPiuKGNas9VBq2nchxephyca3YYk=
+X-Endpoint-Received: by B4 Relay for pengshun2007@gmail.com/default with
+ auth_id=1927
+X-Original-From: Peng Shun <pengshun2007@gmail.com>
+Reply-To: pengshun2007@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Changjie,
+From: Peng Shun <pengshun2007@gmail.com>
 
-Thanks for the K1 series! I tried the FlexCAN driver from Marc's
-flexcan-spacemit branch (3e4f6134a287) on a K3 BS01DCMA. It built
-unchanged against the vendor 6.18.3 kernel. All five AP controllers
-passed internal loopback tests with Classical CAN and CAN FD, with
-and without BRS. I don't have access to an external bus.
+The application processor FlexCAN controllers on the SpacemiT K3
+use the same register interface, two clocks and reset as the K1
+controller. Add a K3 compatible with a K1 fallback so that the
+existing K1 driver can bind to these controllers.
 
-I've drafted the K3 binding and DTS patches using spacemit,k1-flexcan
-as a fallback. Is anyone else working on this? I'd like to send the
-patches once I finish testing.
+Signed-off-by: Peng Shun <pengshun2007@gmail.com>
+---
+ Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-One thing I couldn't find in the K3 manual is what INT1 does. It lists
-both INT0 and INT1 for each controller, but the BSP only uses INT0.
-Do you know which events go to INT1, or where that's documented?
+diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+index eeb5272..f28caa5 100644
+--- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
++++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+@@ -27,6 +27,9 @@ properties:
+           - fsl,lx2160ar1-flexcan
+           - nxp,s32g2-flexcan
+           - spacemit,k1-flexcan
++      - items:
++          - const: spacemit,k3-flexcan
++          - const: spacemit,k1-flexcan
+       - items:
+           - enum:
+               - fsl,imx53-flexcan
 
-Thanks,
-Peng Shun
+-- 
+2.56.1
 
-I used Codex to help with testing and patch preparation.
 
-K1 series:
-https://lore.kernel.org/r/CH5PR19MB997156F41FAD95AC9CE2D38588AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com
