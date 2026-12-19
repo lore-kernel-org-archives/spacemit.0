@@ -1,78 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797695520;
-	b=t8sYJKI7j79PobMM8tErevzUv6Ry+nxeZOQjh4zN3LNU909at8lBam3LLjD3tNU8IKhk
-	 HxTtCYNKbjyCVRA8wbNLs6VyRr9gx+ePU6cVwx8PULiQqSi6Dm9dCizTRH9YD3xX6pQ1A
-	 ircqz/ANnCckORAY0wLqHUR4719NL3i/yUEhuuUmWC54CQeLsw4J4r3RopsCAQETEBNjo
-	 yd41umpPmYUc7gRdEgAVxvdbhfQcLSJo6oWZzfIeDDJfltQ/2nXQkDQTo0Xrnb3vKD5jW
-	 PgVAbw3zB1EbEN7pdYvGnWKtYiEJVyfEPUgHcN5Y1HeOg9x8ENLFGC+THfSxwkOL3qQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695520;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X0nk0FC+fdeOvUu5rdmUSkrhViz2jva8gSoVlv2rlcQ=;
-	b=nWF4Ja/p31T1Fag7bpxsW4cPE/bPz1q+ii+mGbHXOZFrHLPplFoKlr6ftaxVIe5cfuWA
-	 YTK4Mapg2gNZa1bhTAiPfSi2g12fpM9fAkYwdRPHE2bgs+hP79O45N7U/jkfzMENnV2ti
-	 zxyfqB6i7KQn4X6Pm8OPTVnYjp9mGq3vTQ39nJEn0t33slmZrMwMd0DcAupxUKrEvR0Y2
-	 DE+N56gh5FIIevbEzgviz0Kc9yWvKdIkTxEUkju7rV/ZokzkjOwY/JE2+EDjeFyDSzQVe
-	 yidAZs1iyausknpwXbhbs5m/Vx8sTNy3BZMQg43pzRT6y5YJdKFlYIwxfE1cokMcADQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KD/aXIno";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFD2606A336;
-	Sat, 19 Dec 2026 15:52:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD/aXIno
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797695519;
-	b=oMQNR15fDD3hDMwXp7IAaMVmwO0VsMS2YvpJpv21Lb9xXfRq9fjmMyByfQ0JtBS8Ub9e
-	 KEK/M3ue9OMbMKIvJchGv+mXk83Q6lD/GyrZ2f0OxOo1/9zsAcFc9eblcV5vHq+xsHt4Z
-	 aj82J3Ij5aCHf5kon98IQWgG4KrxCLtBZP1dhcHmhXBXujRf80VvQzvjVVDQxP68vPtqJ
-	 05mGlfR66e45hdM8EenPahMDmMkq/5D6CxjqYovF5GCBFhExEIojkSPjMwiqm4EpGE1C8
-	 /9tY/VYvZ0K46ggpga/q5sw0i3BndeQq7mjObVkPDz7msLxrUchYjVKd2Sh8rbFTwcQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797695519;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X0nk0FC+fdeOvUu5rdmUSkrhViz2jva8gSoVlv2rlcQ=;
-	b=XWjW7FctzYGo+iJKOL6rvZm84n6sg9p2pbsjilEM68+oowDVdpStZRFusgJBTMYP0N+h
-	 kV0CFW3QAtCkC3jKYItaco15sPGOfBCCwkgz3Z0r42fH0uNE4CIQcYm4OF1jiJdB+CuVE
-	 ox9LxL01NYlfh1xIh1quw5GcPmMIutQ0IfxjHBxHJbS7NmoqBpxWrvMD13yUPh96qH4Qh
-	 9vtOQhA1GALcPVePYFzhdfs4ujBJpevB+HK0SAwng5/Lx6Woo3F3N10LZTCROHPQdubwP
-	 Fa5+df7WTCTrHQG/k7+4C5anNzE6OICPp34pRqtvS6938Uvpzcj1xTcODVHkgznMjzg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797706263;
+	b=lsO21ZZX1xep7ZQ3rpZBQetT0RH69vTqhMxjkaq/AjNpcGOPltx0JnEcPaZJVIGN98ON
+	 /IcVb+0u9gJdjFOIdc/ckGL+sgVED0ZL/UsfDOZ+btH65eQj1aA59CwwyPp83uDrQGNOD
+	 oTbcvL4b+xPjxE+sEyeXqv9UcVrwoQFCgykmAkMWkG+rM5nSfEPJTbhax8It6LDhL3NAp
+	 gCFPPlSyDgOmdKm+AwmR6+OpnkZ0GXuBoorK+LnBungBVBzf30/GGwDP+IGI+rqxiNJSY
+	 LJkiloU5+JO3wFRgAJQz2hNRaLGIMw673tqdTeXEWiXOn/9tcrKsH5+xhHsmkIRnf1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797706263;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=avJiIwoq9BOYfZqIXpFjCYmSRQ4e1InZMHEKvpSMXfc=;
+	b=ZBhHDLM55yyJ8eDksKN5rJjBs9J4GH+O0TIuyf0UWavdgEMGimSk46XC7GSlbDztwmtE
+	 rfHK4gXZAaDln/xn5YFG9yeTUmLfud90+Re4sFiTFXiZMBYJROPVP973LRgec2+/nLKlF
+	 WE8XgHwou9IL7G/OXrjBfLH6Ne/1mqVtaXm9kmsSML8btAq8GVl9noP1WR/28BONnmQz1
+	 v23HGdkTwnL5xSoZZsNV647t3LtNgdXZeaIKhYABcUei/GGE9gLYwFz6vbvXTPQm3BhEu
+	 QD9uiAf3Ue7LKlv/Slf2VcS+iJE7f2tIOyKLlvm8T8+NDXeOFM9TVHUiRVNHWjAv3jQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=v-m.hu;
+	spf=pass smtp.mailfrom=v-m.hu;
+	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=BXpfbPNO;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7640A1F000D9;
-	Sat, 19 Dec 2026 15:51:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797695519;
-	bh=X0nk0FC+fdeOvUu5rdmUSkrhViz2jva8gSoVlv2rlcQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KD/aXIno5YeHWQb97xl5FlHjzxWDJPe2i6LWobI55cqoHcHljoKuIQCFu7QT7Q+34
-	 k8ChaLH/adjgqVMg3BgGTjWDRjO4UGItFm7qNNP3D7sPUok3cx0DtFhVSL1BPPjj5P
-	 ByqU4JB9g+XEQ+knq+vaz2+69o9UflMWmyLyuRaIgKsqD/25tS2dhwEa1ktf9JDFMw
-	 WlJHED5CN+gafbfQ9h/5FbeP1fTuv5VsUJlZaMCC1yY4NoUywSnNDzETW6UN1qCHRk
-	 zcmgtZ8caZJH3gBHcbaDDv0/q5aqMLFNFshqMKtYs+mM5gIGQq7ptOVWMhgW+7H1hP
-	 t16BXkCZvf5Pw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C89C255928;
-	Sat, 19 Dec 2026 15:51:58 +0000 (UTC)
-From: Liu Changjie via B4 Relay <devnull+liuchangjie1228.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 23:51:51 +0800
-Subject: [PATCH] riscv: dts: spacemit: k1: fix the GPIO register range
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E38D606A333
+	for <spacemit@lists.linux.dev>; Sat, 19 Dec 2026 18:51:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E38D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=BXpfbPNO
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so1117517f8f.1
+        for <spacemit@lists.linux.dev>; Sat, 19 Dec 2026 10:51:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=v-m.hu; s=google; t=1797706262; x=1798311062; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=avJiIwoq9BOYfZqIXpFjCYmSRQ4e1InZMHEKvpSMXfc=;
+        b=BXpfbPNO3m/LPN4RavjuNu/xDByfXKLqXDpxsiHgoFkddXz3+ziBhINSFO8ncj56hr
+         9w/1bEZS8XIXCOhcpotFcEjId8Y2SpazEEnvpRq1OL9Ez+Y6zh7I5ALagSBrgb0KmuvD
+         mZwdrHk5S/YZ478KRDa1Gr92qLCDdr00meGsybnDTHHnC3qpru3mthZg7VSRpijOqEPC
+         0Xli6g2VSpt2qlBR9n30vD43ToGSOcNEGotdad+KrjIcdSxVBSNJx84jxHd6XYwDnzla
+         SG+vWJXkasq4zxXGBLWjrvgMKQ2XyMkJtzCRLsT22C6+FCCsaXpSI6avE6QqLpFnxToV
+         kyow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797706262; x=1798311062;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=avJiIwoq9BOYfZqIXpFjCYmSRQ4e1InZMHEKvpSMXfc=;
+        b=E7L6Q+5cCcAKB/uZg+Vw5J0GmvN0Qdlucx8rFo1kDlA1WDQhZe3riC099rp7Lixgd5
+         25wmO6mmRgr2KPQQZSCL2cZtfwM9/PO8OjiKTo4C8NkM3E//DcjxrMzWrDMcv5Fm0Xvu
+         F6W6aZjFNHulNJBEhTwIcCQfDovk3kZ84mFt+1Y6B16lQt4hkHX4ehFaajFN/ccj3aVA
+         a/Bt6jhLqYyLiQ5/V6H813NtdKgZBZPkScnXwc69PHTSkCUL1z1JbLeiTd4gbGhs/uH8
+         WX6mdhBwBiPDsDfowVwYyw1De4BH39TfSfo/Weq5/hk3yLiceebSjyUXdiWmCEFiQ6IR
+         tdJA==
+X-Forwarded-Encrypted: i=1; AL+hErFCmcvd7fQ0AzlzkrdzGkVOK/2hOW3b862LUDwg5COSPd9e4sFejzIh2FY2ZegDdNmxiIFXWOmVhA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFHXTq+mRLZeyzATHVA/6pmUsEwYKOdRtoR+C/R6ZxndxYR1buH
+	BAySu7d6cE2Iry2dkQcXUheiPQYmMQDEC0jlHYx5bcjE8FHIDdv9xjmfHaP+OK7NCMU=
+X-Gm-Gg: AZFdTZcH4Tv/ICxRCFOtvafp10t2yDgy/cZiPQa3O3prhO6bfLnnjJ+v9+oM/m+32fc
+	EOYxl4PJxNKBHngaEnztRnFuX/pUeJeDoIvQtmIM/PAhfKi1CNQ0ywgKTPYNlnKe9DTgE9qqm1R
+	j4z5YEg6L1d1aqhssS4HAYNhhYotcoVQbt5Lfe0kL44sISI4ZzZht+3RdusA5lN6lHIg/k3btV4
+	g3fEFky1AIz9tMFDGJ5KSJAedseV29MONYnB2dqS/b6mwFcNMm6IsafjAbkcZiigMEa4604yf93
+	Cf3cd8vtJYS3BDllcgdmldQsOYSDSN6MgopYZe4LUoJbT80ug8NUFmHgMO807rhg59rGE1Zg61q
+	/a1mkJLm3HFp2Kvg6nNVN4hhJ9nm2syTAp0yJQjjSYtCmBIUor8x+5CJhI7AXFRQCV15qwgoGpg
+	6N4kHNbDls7bxGK3SvmXzyFotX5sRd1SRQ7ykgfYzMeLcj0+pbpHRPDVGiD2CIg88KShuchu5dk
+	F16Mi3mCsHiXmSLQmD9s6zP5EbNtmhLYaJcMP3ikEwIVYpzpA9FJC3am9kJAXtnYzfsVce6tKL7
+	2yD2ae/z49gIQOQ3osdJCfyPDGtxWvkDWqdvkzeKWti7i8xmOYGoQh2azWq8S78BGSQCoLhTcae
+	/sLlX5g7+6RRY2AY7WU1Z7JlfMi7m6FZsQR98blvuqy7AYZjTFpk=
+X-Received: by 2002:a05:6000:616:b0:4ce:6b61:1405 with SMTP id ffacd0b85a97d-4ee50514436mr8106506f8f.1.1797706260788;
+        Sat, 19 Dec 2026 10:51:00 -0800 (PST)
+Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee141a452sm5745413f8f.32.2026.12.19.10.50.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 19 Dec 2026 10:51:00 -0800 (PST)
+From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
+To: Shuwei Wu <shuwei.wu@mailbox.org>
+Cc: Yixun Lan <dlan@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Andre Heider <a.heider@gmail.com>,
+	Vincent Legoll <vincent.legoll@gmail.com>,
+	=?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Natanael Copa <ncopa@alpinelinux.org>,
+	spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
+Date: Sat, 19 Dec 2026 19:50:54 +0100
+Message-ID: <20261219185054.96141-1-varadi@v-m.hu>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261215222341.64978-1-varadi@v-m.hu>
+References: <20261215222341.64978-1-varadi@v-m.hu>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -82,87 +107,59 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-fix-k1-gpio-reg-9addt5p1-v1-1-26595e1fa49a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAwFr1J5jQXpBxGuUrFwGzc1iLRyAkKqe
- ncSWM7TvNkgsgpHuFYbKL8lyhIymEMF40zBM4rLDPWpPpvaWJzkgw+DfpUFlT1aci51q8FL05C
- 11E6u7SDfV+Xs/tL97c/xNdx5TKVXjIEi46AUxrlMi4qXcHxSTKyw719X2kuxnAAAAA==
-X-Change-ID: 20261219-fix-k1-gpio-reg-9addt5p1-833a99a4fd45
-To: Yixun Lan <dlan@kernel.org>
-Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, spacemit@lists.linux.dev, 
- linux-riscv@lists.infradead.org, devicetree@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797695516; l=2467;
- i=liuchangjie1228@gmail.com; s=20261130; h=from:subject:message-id;
- bh=bkfgSPK44FDH+8t2qYTosyJjyBcdsXPxhnHAXgO7SWc=;
- b=qMxsVGiSKvBYhPKM4j7PoxObddJ1LALY0MRRWQtOnvgojmyBIXFZc05shN4oZjSD6Kdztyx6L
- gjrtimurhpMAPnGm9mdSlR7u9tRuAnwhTQDA7Nwmn/5bzvCfVhlOtf9
-X-Developer-Key: i=liuchangjie1228@gmail.com; a=ed25519;
- pk=i6BFrdiJNG0UOwuAiyXtF9ecxYEuqwWBjlQd1+CLrx4=
-X-Endpoint-Received: by B4 Relay for liuchangjie1228@gmail.com/20261130
- with auth_id=1931
-X-Original-From: Liu Changjie <liuchangjie1228@gmail.com>
-Reply-To: liuchangjie1228@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Liu Changjie <liuchangjie1228@gmail.com>
+Hi Shuwei,
 
-Section 6.2 of the K1 User Manual lists the K1 GPIO controller as
-0x800 bytes at 0xd4019000. The current 0x100-byte reg entry stops just
-before bank 3 at 0xd4019100, but the driver writes the bank 3
-interrupt mask at 0xd401919c during probe. Because I/O mappings on
-RISC-V are page-aligned, this register can still be accessible even
-though it falls outside the region reserved by the driver.
+Results from my board (Orange Pi RV2, 4 GB) with your series, as
+promised. All runs are on my 7.3.5-based tree.
 
-Extend the reg size to 0x800 to cover the full GPIO block through
-0xd40197ff, stopping before the separate GPIO Edge block at 0xd4019800.
+1. Your series, stock OPP table, schedutil
 
-Fixes: 59333128999a ("riscv: dts: spacemit: add gpio support for K1 SoC")
-Link: https://github.com/spacemit-com/docs-chip/blob/ac1d1b2c32f9aa82131684c261f76d834a5ca408/en/key_stone/k1/k1_docs/k1_usermanual/6.Address_Mapping.md#L82-L83
-Link: https://github.com/spacemit-com/docs-chip/blob/ac1d1b2c32f9aa82131684c261f76d834a5ca408/en/key_stone/k1/k1_docs/k1_usermanual/16.Low-Speed_Interface_System.md#L2576-L2579
-Signed-off-by: Liu Changjie <liuchangjie1228@gmail.com>
----
-Built the Orange Pi RV2 DTBs with the RISC-V defconfig before and after
-this change; the decompiled trees differ only in the GPIO reg size
-(0x100 to 0x800). dtbs_check and a separate dt-validate run came back
-clean for all 67 DTBs in either build.
+   - Your reproducer: no fault.
+   - Boot series: 12/12 clean boots (6/13 without the series). So the
+     series fixes the boot-time faults for me.
+   - Churn load (the two dd loops from my last mail): silent hang after
+     18.8 h. Same signature as before: no Oops or panic in ramoops,
+     netconsole stops at the same point, then the hardware watchdog
+     resets the board. For comparison, the stock table without the
+     series hung after 14.6 h. One run each, so I would not read
+     anything into the difference.
 
-Booted both DTBs on an Orange Pi RV2 with the same kernel
-(7.4.0-rc4-rv2+) and rootfs. The live GPIO reg size went from
-0x100 to 0x800, and /proc/iomem grew from d4019000-d40190ff to
-d4019000-d40197ff. spacemit-gpio bound on both boots, though I
-didn't toggle GPIO96.
+   During that run I recorded cpufreq and regulator trace events for
+   20 s every hour (19 samples, about 0.5% of the run, roughly 2000
+   switches to 1.6 GHz per sample). I never caught a cluster at 1.6 GHz
+   while BUCK1 was below 1.05 V. The coverage is too thin to rule that
+   out, but it fits the all-OPPs-at-1.05 V hang from my last mail.
 
-OpenAI Codex helped trace the bank 3 write, apply the proposed
-one-line change, verify the result and draft this email.
----
- arch/riscv/boot/dts/spacemit/k1.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+2. Single OPP at 1228.8 MHz, 1.05 V, both clusters
 
-diff --git a/arch/riscv/boot/dts/spacemit/k1.dtsi b/arch/riscv/boot/dts/spacemit/k1.dtsi
-index 5d5f7f8a3..60e7266fc 100644
---- a/arch/riscv/boot/dts/spacemit/k1.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k1.dtsi
-@@ -621,7 +621,7 @@ i2c6: i2c@d4018800 {
- 
- 		gpio: gpio@d4019000 {
- 			compatible = "spacemit,k1-gpio";
--			reg = <0x0 0xd4019000 0x0 0x100>;
-+			reg = <0x0 0xd4019000 0x0 0x800>;
- 			clocks = <&syscon_apbc CLK_GPIO>,
- 				 <&syscon_apbc CLK_GPIO_BUS>;
- 			clock-names = "core", "bus";
+   Same kernel without your series, DTB with one OPP per cluster
+   (1228.8 MHz, CPU clock from pll1_d2_1228p8, 1.05 V), so no frequency
+   or voltage transitions. Churn load for 48 h: no fault. The board was
+   still up with the load running at 71 h, when I stopped it.
 
----
-base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
-change-id: 20261219-fix-k1-gpio-reg-9addt5p1-833a99a4fd45
+So far, then:
 
-Best regards,
---  
-Liu Changjie <liuchangjie1228@gmail.com>
+  fixed 1.6 GHz, 1.05 V                       48 h, clean
+  fixed 1228.8 MHz, 1.05 V                    48 h, clean (71 h up)
+  stock table + schedutil                     hang at 14.6 h
+  stock table + schedutil + your series       hang at 18.8 h
+  all OPPs at 1.05 V + schedutil              hang at 37 min
 
+Both fixed frequencies are stable and neither the voltage nor the
+1228.8 MHz clock setup alone triggers it. The hang needs frequency
+transitions, and your series does not remove it on my board. With
+Frédéric's clean 12 h BPI-F3 run in mind, this may still be specific to
+my board or tree.
 
+I am keeping the board on the single 1.6 GHz OPP in production. If you
+have a debug patch or a tracepoint set you would like me to run, I can
+do another 48 h churn run with it.
+
+This reply was drafted with the help of an AI coding assistant (Claude,
+Anthropic); I have reviewed the content.
+
+Thanks,
+Imre
