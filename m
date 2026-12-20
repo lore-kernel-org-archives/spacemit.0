@@ -1,102 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797757631;
-	b=hVYwQ1+qsebkgXgulYN8v+p+rQ32XiE7dYhuKS3p+HuSlM1sLf3D3G5eVYZKp0CRyY3Q
-	 H7yp7uPRMk9iM9Aq80d1umoNJerayhhN38iK3OoS9wmlprZS2JPXBA+dFQaYwTqFiE8IB
-	 L3MaYvg5I+vQvV8yaydDg3L8KlIDBFyE/AB8tMENUJvd9Jb/aPzQsPf+5hoSq4EXVPT64
-	 MsxLQj0moicncmVWYCNys1axOzubmRtBuQrk3hdvKktS/CYpqM0pYoOaEqD9b/Rs/niru
-	 80Dov7Bh7ZXPprJF/2slmKxG9aaXSF1vzgBzJSfvMvQnXExLT+Gw60zPNF/ekdlytuw==
+	t=1797765756;
+	b=dhlUAEQ8woekc1bgqnYOqXynLj7AJ4VRAvn4MY9QIe6+SEyd113NOsuSulSbMzjwWADp
+	 VIqCtIz9C3FTzWRmU7t+2TIVB/UjoOGirAy/gkgOgtVVXgFxZVyT6HX8GJ/X3utd0Z1fP
+	 AHy3O7V3hF9E/6ZWlXTBJ3qcbk4oc/Hv+7jvmO5rSjnS6gvDiIW7Xw+PItiuiat24uZUL
+	 duFNeKssJ+FhWDdLt0LqJ8iX7nraF9DnSPwZbt7GsIMVDor+WuJr8FVbPlLs1eanvTbTn
+	 oW0obaFH3yv4pNERj1XuO55rLdmHoRWYuyBdFysRdAAF0DX/WdKI7C+Rr0nJfxKHbfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757631;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=8xjmAp1emmQg7tB8iwy5afEHmjEJtsvFDFIJqPygSiI=;
-	b=08b+pPPRE+2VQdvptLG7YK/cl5AxZgGZrE1KYikFc3+gEhrvxia5hUzaC5BYMYK0US0D
-	 NorINmuHZsxYL8N5GkfJouUzAttJDkS3DLxkT6MOzcMg+Wm6+h2PA9r6kv7R3OQdidfa5
-	 gUS+Mx1/m4sG4YquIsWpO8UG3+vTQ32SCZQioAK6QKxV81i+AjHt9cHdxBJAzT0TiwsWo
-	 Hy/C0kWaMfm7lwgxDH0rjmzL4O3a6wc03j5fY2mg5naqVxpH4K5LMIwKw9DE4ji7bpVUr
-	 jyS7SuYoWU4H+3OMkt6mhUo9INLSvb02ElBs4W4H7PqTRuopGfzxsa400BRJH0D5KnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765756;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=ciOFYwr9KgYPUSKi9SChNJZj7sMCIkOYSb0JLpbiMa0=;
+	b=oveWzzAAdaAfNzjtxUPpx6H2rFF4iD1vxEQzAJBTjyHdgQS4QoJgsWhXNa5edyPKpIeA
+	 TQJpzG26MaiN0UtYkBpXqSSC+8FiiklV9r9MCipW/JuTdtOTMu1v0fUIpGTTnRfHn8xJI
+	 kW8wPbuEpzMEo2ICna7svj5F1cKQZCS2825AvJoF3ZExcPy86HyrzKUa9KWyt4Rcqy0EW
+	 9QHVWZJZlKofY+Xwh7krBCll7EQfgLVdDW/EAJvZyH0kXJz5VR0jn/ggwS3NZvMIEZjqj
+	 RGV5HAAGn266WQs/rMGG1Qmy32WU4z7K3bP49nGN+aHfqdYxwgzEQMD5wfe05d0xZrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPjxQxJx;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GiOKtC+N;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B522606A325
-	for <spacemit@lists.linux.dev>; Sun, 20 Dec 2026 09:07:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B522606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C9D606A325
+	for <spacemit@lists.linux.dev>; Sun, 20 Dec 2026 11:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C9D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPjxQxJx
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a43c0b706so5511027eec.0
-        for <spacemit@lists.linux.dev>; Sun, 20 Dec 2026 01:07:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GiOKtC+N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797757631; x=1798362431; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8xjmAp1emmQg7tB8iwy5afEHmjEJtsvFDFIJqPygSiI=;
-        b=aPjxQxJxlpI2yBI+z53vjwKsiyOEH90FeBNq0psXgFWe3e/m1QFteYBX+4/gRKJNKZ
-         dATExad8lthnBGIuW/LQ50Q55kl/QXKGAtUlCat5SkYeH2SA+K9UQwstA73O3lFsenZ8
-         SH5mACZ1xIfUi/SAaIumdxlg85P6TM3lomNuE/nCFoNijjDZmK4Qay3IFPhLduGHMJm8
-         fMbiuDR05NbZ/EPFe1xTQFj1/P/UsAmbuK8PmaJnRVfWApj1QUX0Cbf22lyFHcbNXwa4
-         l8KJysre+GOuD86hrZrJoRfg9d6IlHsFB9M17G5zclMWlCqMe0CwtMJqj2H/C/2EeglU
-         Niyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797757631; x=1798362431;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8xjmAp1emmQg7tB8iwy5afEHmjEJtsvFDFIJqPygSiI=;
-        b=A+UEgTPLslo1roO4dh4nhfDczLSGUbzPTtmK/iqLU6bBfHWxxzj13LTmH8lT2L447p
-         rL+fgFWVSqFuBiSifweEpAge5wZFwCCbTa3tGfnaP5xF5DsOEzfGdCBRhiG2kXYZgWG9
-         BKPY7mPXnTsm2JAXsgjLvWkd3wZqr+px7rBUwx1Qo8CDn3fSGUCmkNTO+Ulv7zxO7YLU
-         nhNGDI+2AMiDTHaIvCM7mn6+ITW0ABp0MVuVBSCM/HxpfZldDcflo0Rx+fFQadwqKtCs
-         u95sJjBGmQAdMNIdSBUXr8jHizxPrRlRodnnYPi2GYzKgJjpWMTOg0aSc6RLC3s1uJHH
-         L7vA==
-X-Forwarded-Encrypted: i=1; AL+hErElgf0nVgQuvWYPOxXakn01RtRuwKKMflKWGW2IYxXa8ek4HvxeBE0/uabelHgQxOCF3n99Nk4aZw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFGFOmOYaf5PVwJPFuX4A3UELw8QiQWBVfKOj6gmEdttHIEB3yg
-	W581QVl4nDUHsXNTl5jzXPUS/MtqHvvt9jQC3MGeawuqS440086qNNfY
-X-Gm-Gg: AZFdTZcihnwKqOzxcYo9hYQgxvww35otNgyiYb0nlj5bRniDWtAp0GDN1UFXy9HqukP
-	Amv3yVTXlYwawUtQbAJhA2iuApm9X9vZ4IjLRhJdfQhxmbKCc9Nd8BXeNR2+fnVCRJ8ctuGmSkX
-	h7xnj0GgldDCLb7MSRJ3W9xuTu3p/W9YhDGuTc6SS23sNOctSm+wORU/AT05RRW6HOe1BTZhsiX
-	sZ0RM5F5aNxXz/SNqfwA4LBDBK3k6rw6qtKQIlTMWkJAQCA6bhqXwYnECWAlaSnnCTTOH7tZI6q
-	oDHGED9htVCb5kAvnVI9lwdafbAJmxulNgta4wMEEVceU1h6FlVSVe8OYE/HXBWVQ++IU1+vKLw
-	Bj0a158nikNYmKTB6DrU8CTTWCD4+iNPAhX/R27T0Is0QZh68KV8TAFIjY13hDgfzkrTiBXCNB9
-	6myT/0mfIFPzvX9sjt8iq01z1yLgRcr8QGbIe9BSIFzPiFhqBcKEu2IODHjswP8ecZ2qqWC6iih
-	mbBUd/KEwe4pQmXImpmTF+cKuMS9GSJlhz2RhGajSAYxD3fYAn6x9RtQs+YsSxshQnk+bYZoV4p
-	ymIn7i7OLNtnms/waIPqpwVUAQczyRVevtx6GQcmkDQpZMw=
-X-Received: by 2002:a05:7300:a14c:b0:386:3e56:d039 with SMTP id 5a478bee46e88-38a9a0d4ac4mr6498757eec.9.1797757630485;
-        Sun, 20 Dec 2026 01:07:10 -0800 (PST)
-Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm12987779eec.0.2026.12.20.01.07.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 01:07:10 -0800 (PST)
-Date: Sun, 20 Dec 2026 17:06:58 +0800
-From: Jiayu Du <duge1256@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
-	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
-	srini@kernel.org
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-Message-ID: <veoeubzircyuzsoccr6xmophe2buaoggmmqmrzbfmin2tjswg5@pviyyqsg3ffv>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
- <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
- <54541b31-6364-4b6c-9489-3f191196e1b6@redhat.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797765756; x=1829301756;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=ciOFYwr9KgYPUSKi9SChNJZj7sMCIkOYSb0JLpbiMa0=;
+  b=GiOKtC+N584KR0QI1rD3Q0kJ8VbeRABiOyp+Vh4O8JcDRgrIWSguoxkd
+   sqRi/YZ39nXETt9FRT8O1nvpJhglv+zvtLDiHOvtzfVfuZObgfr5V4Ftu
+   UxZgK1AudfXZkB9QYmnO6pqPAGoTcMHcjyycb9fvsbsv8gy8f1Ol8uvtK
+   9sQRpLDVZaW0vBHX97e10OJ1qAdL+PpT9rOirHvcOKwN2SrohTmM/3lt1
+   gmw+eYNrs1yGKgi8DeV7vBFYeoEJZcshIEEzElpjyDK3La+0SAeGY/JjK
+   MoPp/jT4lmJQUUIdKuD471dD2zt3xUJR4gZ6t4imzOL6Gvt/1CIu+HzU9
+   w==;
+X-CSE-ConnectionGUID: R3I+hqsqQVOdz27nSTAoXw==
+X-CSE-MsgGUID: +QsTWP3TS4KI7AwLPVNjLA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6884535"
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="6884535"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:22:35 -0800
+X-CSE-ConnectionGUID: XB09xUpJSA+yhLBAPFTc2w==
+X-CSE-MsgGUID: jlFHi/49Q9C/NhxV3oIUig==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="18179367"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:22:33 -0800
+Date: Sun, 20 Dec 2026 13:22:30 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Imre =?iso-8859-1?Q?V=E1radi?= <varadi@v-m.hu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Yegor Yefremov <yegorslists@googlemail.com>,
+	Stefan Roese <sr@denx.de>, Yixun Lan <dlan@kernel.org>,
+	spacemit@lists.linux.dev
+Subject: Re: [RFC PATCH v3 1/2] serial: 8250: do not enable auto flow control
+ when RTS/CTS are GPIOs
+Message-ID: <aye6dj1XOkEB4HoO@ashevche-desk.local>
+References: <20261219192433.98708-1-varadi@v-m.hu>
+ <20261219192433.98708-2-varadi@v-m.hu>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -106,50 +86,46 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <54541b31-6364-4b6c-9489-3f191196e1b6@redhat.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261219192433.98708-2-varadi@v-m.hu>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Iker,
-
-Thanks for offering to rerun the load test!
-
-On Fri, Dec 18, 2026 at 10:03:03AM +0100, Iker Pedrosa wrote:
-> Hi Jiayu,
+On Sat, Dec 19, 2026 at 08:24:32PM +0100, Imre Váradi wrote:
+> serial8250_set_afe() sets UART_MCR_AFE whenever CRTSCTS is requested on
+> a port with UART_CAP_AFE. MCR-based auto flow control acts on the native
+> RTS and CTS pins of the UART. Since commit 4a96895f74c9
+> ("tty/serial/8250: use mctrl_gpio helpers") the modem control lines of a
+> non-ACPI 8250 port can be GPIOs instead (rts-gpios, cts-gpios). The
+> native pins are then usually unused or muxed to another function. If the
+> native CTS input reads as inactive, hardware auto-CTS stops the
+> transmitter even though the CTS GPIO is active.
 > 
-> On 16/12/26 17:59, Jiayu Du wrote:
-> > SpacemiT confirmed that setting CFG bit 25 enables auto-zero
-> > calibration. With bit 26 clear, TSEN reports temperature. Setting
-> > bit 26 selects an internal voltage for debugging.
-> > 
-> > On my COM260, bit 25 was already set and bit 26 was clear at probe.
-> > For v1, I've set bit 25 and cleared bit 26 explicitly before enabling
-> > TSEN. There's no need to toggle them afterwards.
-> > 
-> > Would you mind repeating the load test when I post v1?
+> Set UART_MCR_AFE only when neither RTS nor CTS is a GPIO, as
+> omap_8250_set_termios() already does for its EFR-based auto flow
+> control. With a GPIO line, flow control falls back to the software path
+> of the serial core: uart_throttle() and uart_unthrottle() change RTS
+> through set_mctrl(), which drives the RTS GPIO, and CTS changes reach
+> uart_handle_cts_change() through the GPIO interrupt that mctrl_gpio sets
+> up in enable_ms().
+
+> The problem was reported by the Sashiko AI review of v2 of the next
+> patch, which adds UART_CAP_AFE for XScale UARTs [1]. It was found by
+> reading the code and has not been reproduced: I have no board that uses
+> GPIOs for RTS/CTS on a port with UART_CAP_AFE, and no in-tree device
+> tree does that for an XScale UART. The change was build-tested only.
 > 
-> Happy to repeat the load test on the Pico-ITX once v1 is posted.
+> [1] https://sashiko.dev/#/patchset/20261214133342.69714-1-varadi@v-m.hu?part=1
 > 
-> One question for v1 or for the SpacemiT thread: does auto-zero need a
-> settling time after being enabled before the first DATA read is valid?
-> Is the 1-2 ms channel-settle window enough to cover a full
-> calibration cycle?
+> The change was analysed and prepared with the help of an AI coding
+> assistant (Claude, Anthropic); the submitter reviewed the result.
 
-The 1-2 ms delay in get_temp() is for channel settling. The driver
-waits at least 1 ms after each write to SELECT, including the first
-one after enabling TSEN. I couldn't find an auto-zero settling time
-in the K3 manual, so I'm not sure whether that delay covers both.
+All this goes to the comment block after '---' line below.
 
-The downstream K3 driver[1] sets CFG bit 25 and then clears it without
-an explicit delay. In v1, I set bit 25 before enabling TSEN and leave
-it set to keep auto-zero enabled.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Troy, is the 1 ms wait after selecting the first channel enough for
-auto-zero to settle? If not, how long after enabling TSEN should we
-wait before the first valid DATA read?
-
-[1]: https://github.com/spacemit-com/linux-6.18/blob/7d17e358c660f1046eb1f27f26eea33955813afd/drivers/thermal/k3-thermal.c
-
-Best regards,
-Jiayu Du
 
