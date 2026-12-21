@@ -1,101 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797859611;
-	b=XwzfrqYMyCTzg+cNqeqcoqAMLrBx/2Z5HZo3ps2+eioQXTrprrIMVC8HP1K3m07TJNag
-	 r0Z2kqXmtAJMytOB3Z6iTNPJFwGFLHs2b62sSNMpwhiZdctqO7PoRj/dmgbXA/O8M/9RK
-	 72rFIblsdgpAiEmAgRGELk+iuy4YqY2h6jtwHsVZJsvMgIBtlfWHs6hp6Jt1sCgOUR8Uy
-	 jfK3hPBYOxNmPQz9p/p0J79wNk3dATajNCy/m2dWCTNUWoNiCkAukULopuUIcf8c/oRF/
-	 AScEnJMTaQOCefbuby3OVuISp/+ONnSkA93JvvsYK0r0uyJ+UitusefpPpSzofVd78g==
+	t=1797861444;
+	b=GatS9+8s/Ua+BHtd7j5Wbos5jovPzQicIFschxTmLVkU7Miq3rQh2dEU0sfZOUZCMfR2
+	 Bt69Uw2D+eNSUMe2U7wB0cyG0K8pqZT81wmAkWs4kdVnEqvQ0SOj3+n3026jq4jhd9CkB
+	 KZ+31Ol2pzx9JrZ8Mzk0kQxvL1EuS4foxOE4AWa7xmzPB9qxM9MsfkSjMknQtErxQpZPj
+	 Lu+/QNwGEWmdDAZ2RYx1UWIJq/26LTShEKe8q5B8LtjEk6cbDWUVHdYKJG8p3dEWqjgGe
+	 eXdxeSLklbH0HqtKJZKODrbX8Jx6wVWZ2Euv/2XVxZVzcbzr7Fg0gTOSgiH2j6d8pCQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859611;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=v8ZhdUxSNbj2ye8rLXC0il7S3YVjBHRQoVwHw0g+IKA=;
-	b=RjsArbmvydpZHdbhSKL6wxGUP56SCj0TJUi6ej9gzxb4kUxjJUTlC6hVUKl6+LvJxOkT
-	 PQRsCeXHSePS+d2qcivLiuzCxpp/Blklt5PokHu78+5nsoG2GEQ5im6g97GbMwmXgOW0k
-	 DjXZ8U0RSiVfu7Nz71Ht31aOZEvpknrQXT+axwenje2D8nWTIyyubEC/gcDkqJjjk9Jsx
-	 GEUg8/4djxcwUsHbdl1ni5Kjb21C4GphugtKpNkinVD0OdGKAlu8s8BXqM7JuWqvi49tN
-	 SLtRgKpyU1VmyOmXSfUmZjKQlYNBQeUIgy/IdyyOlOWm3bN0KV3k7MfNknG95cR+5Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861444;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=F21H6ZnCa/hef4IXsQtqTzAYLqE4L4sAP9d8fG8G8k+0MZxTblrLAnPWB2ZRvMa6+0De
+	 iwh3GsDQ5ylrAcxx6gd6bcg1TxNPhdY4sU8Zti5ZsMyAYHz0HdJcbIlJsOV5TblQh5XHk
+	 JseRMlIYujloX1LdqxiKZuf8O3IVGU4CMA9St3H/DeX1i00W+LdPAXa2D5Ik/duap60pH
+	 5/nvx+KsWu+owu6JxtMJNi/ESISTHcIPAjcav2ECHccjPqvHiOakA84AQtHkWJDzuYB0O
+	 /IFpyQ/J4iNqcZh0i1U75fizFm+4a/BxGQMO4sobTyQymhlCTXqGyHKJf/DilwIRgzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzcVK2jG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a7c66ran;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41FD2606A31A
-	for <spacemit@lists.linux.dev>; Mon, 21 Dec 2026 13:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41FD2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B734606A31A
+	for <spacemit@lists.linux.dev>; Mon, 21 Dec 2026 13:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B734606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzcVK2jG
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c56e8381bbso114425e87.1
-        for <spacemit@lists.linux.dev>; Mon, 21 Dec 2026 05:26:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797859608; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DvSKIZb4hWgA2fY+dVEhdAQdu02Cbt+ceCFqEADQCRb9VQj6A47e78G246tDE/zHGh
-         Kp8pln3Lsyz1Jn2NXQn0kT6+peosE1BPlrZSIwcth71Tt4hGZe1e3bZ460PGkqhqTpW1
-         53fdq0jVSrbqEU+I/agHhmlKYoJ2lcK1qO3G2+Hm6krtG4hCgKKfiPX6XytXXOan70iP
-         SV9fC3PvPZnzevRre2s6p7o8wrYXiLqgIP97ftJ4XsQI+QgZaPF+MetFTvU6g6idgH8w
-         h5cV6s2eQ2efy5yGnjULsG1KAX67C8OjiwgExV4Y72BI7lZxVq+NnXlcBACIIHfpqguB
-         DMMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=v8ZhdUxSNbj2ye8rLXC0il7S3YVjBHRQoVwHw0g+IKA=;
-        fh=/rlyKHa2J2GOSjCsVku5z334l6vNUJt56vZWH9L+tug=;
-        b=nXEOXsVUNgLGOj8SnVxD1YIgjR1LTP7h8eoYW56SHSwSiwrwYLAIPYQhNKr+YcfDrP
-         NIcHA/bCKDKM96vSekbb2wyZ4RoLxljWJfUqAYnfKDQ8OtHe7KH196JwjUBo9Y9ErbzK
-         Be5GWzjVbuzvJ2nbDtamh00SyhMx9fbxiBu+tHjc7lWqUqDI+ARgRxVrR8qkHcxFJ7B1
-         lx+g+PeyeWOCVhBnCEkJVuDQcFnj1h9Un7eDnw1LYgLthkeJ/rpddFaalqexvZYJkQqX
-         0nvoJtDSBTIY6raf0stCkdVlewV72Sztt35ag1Qfh5buFbxkqHTUVFzErfElWHzBCTHT
-         N6YA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797859608; x=1798464408; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=v8ZhdUxSNbj2ye8rLXC0il7S3YVjBHRQoVwHw0g+IKA=;
-        b=JzcVK2jG3vdMwPEONUGrStaU51Nj/wskOwg5XqQbPn8DBKw/9EofGj+leKtBgMQ44q
-         bNVU2ya3pTkI12owwjw5AIaZ0BkJgS/PAKaCx2zPdM3waOKAzLHqrgWQxks8AZmrASjS
-         8lnqQ9zjRIunvWmWJE4L8C9ryv9SVUUHccXNL8DRL5AMzcWRMZzGNxm6HUzi+rOn+he0
-         ep0IO8ORAYbwhcMl6ZLk/kj13lbOSnZyf6w+LDTcR/iDqGz1npXpxgUkrrzuQBO9FT0u
-         UfPfM6kYXYnzw11e/TbXpsrBg+ea3s0lrBfdWQ0BUo3KHNehP6mBlsj+8BdcO7SnglXG
-         PStw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797859608; x=1798464408;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v8ZhdUxSNbj2ye8rLXC0il7S3YVjBHRQoVwHw0g+IKA=;
-        b=N7B0QhYBtrR+YLHv7TOwMNPSRuZQwgjSucyWtTalG6W6mLqawvuJgDsMDpIMJM3cFb
-         O2yiUp7lfDiMrRkHRAOGk1ad6zxzzkASJKCIit+VfIFHd+FZdxiRlEjb1PO5VN9EVBid
-         FJvuqFU8METm8M+nJniimZzRTJ2Cc5kViPpfpepphwPY9jFJd0jIEQqTIPDgX/+5K2u5
-         y3W3rcUDq6XpEZeUIpg/SOSjll05MXihwxCKkZnfh5cQzIR0c/DFfiXrY4V9tUcMLpp+
-         dQ+ZFhNfP1C42VSo+tXRC5U3udd6MO10BK+tDmEuatJ3Iah3xYIUsk/8r0gDfhO0eAVq
-         1S/g==
-X-Forwarded-Encrypted: i=1; AL+hErF7CLgptGfXRfLnnMKjkK4uqvha7J3nGj6og4cyjlpROTwubBj5qpUsnM36nAOgxqtCOW5bYfL3tA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEi0Ip4C0Yx2T+H+nV1Bhgxtm/ozfopmqZsFCKZmTwOSzn0M1Yn
-	btBaIyoKpl6n49Du5q823yLaHh3PUeTobmQqRxDidMvTVrIcDTN2pk8ZowUvVJHEzsEn4IV5Q+i
-	EjGcWjV6xqhJpu5IlcrapQ5gNkfW7bCM=
-X-Gm-Gg: AZFdTZcwmS8TkyQF8WBJqRCcZ4OWfQQU22AEb6Xus/pIJC51GXX+zhlEmKMSXLaa0c0
-	6fkOnhZhCD/bJ5r+cGazI6jWGIBwnCLNvfNeKidbnpYuuZ/KCvqM+QlOrjkrfn4XW2aO0p9gS+O
-	KJV9w92RhBKD6KnpdjRoJdU56T0oQXbYjVlEzG9RuFAr6C5TKI8NGyfKgM4so/pCxWIAeKkvYxD
-	rE0yzJRvPcOQ1T57aWCoKphULC+5QeZpwbE5jn7VmSM5hPfOM9+VPzjbZmIvwmgBbytdlS5qsMn
-	Qaic1X2J/T4LBR44zCaaWB//zIfcFZr+7Ubbw9jlJnbfeZeoJbVdSLFaYMT1BVTbfUjRhfNLfy9
-	Z8G3qn1d/hJ+yAABilfllLxJV5lVBQZHGFcqECdHzyyEAo3Dnn8k31nu5V6z0wYHc4BLnF5/euG
-	soMKWEMTdH0crcVnrQ
-X-Received: by 2002:a05:6512:2306:b0:5c5:827c:5e4d with SMTP id
- 2adb3069b0e04-5c5827c6061mr1160285e87.38.1797859608078; Mon, 21 Dec 2026
- 05:26:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a7c66ran
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9FF8F2010AE;
+	Mon, 21 Dec 2026 14:57:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861442;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=a7c66ranatSzFCZk7dKBU81kOSLzLlGrlTH/F+mzBFHC4PrO4893Lmyck12W3fED9O09xQ
+	FoxBW+7zyLgGpygmJ1XxA4Qv4lMlQcek8COTNgpciXDtURBtlAKaxdI93Fc3avt6mOkTld
+	jOeligFNIIXQTUaSSPFlLABANakAVnKkEPG0NaKwBCUjw7kmTzPMjFV6oMsxSxszvCQLfU
+	D1m8doxn5lPU4OhLDvoyOazvW4Y2zlEfmA9b889ioQL7ZANq4VDUZoP95xoDrIJCLAo6RA
+	A7nALegX1hHXnm60DCFAJwyzEvaFV6Nwj/UkDZr/JN9ZDHfHKKN7Lx7Tmf9mEA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861442; a=rsa-sha256;
+	cv=none;
+	b=QBnwu21IkyMk+4rxsje83ioHxkXkJ+DjvMLuhIMI+kczpK1FttCTZs1cLLRyHhjJhGMFsU
+	k6rC1YPkC1gYwyyMu4zBswgpSpX7VMX8RtuejCOO9ns1nz4+0FjygKJCkMQ0gzgdSCHWo0
+	oXuj1mAnAUk7FQ5ImNOzD0mbTOSxoEpxkocaYXBm+WDEc6WxQz//KazwVhDI9llMqw9gCC
+	clqMnOHM+RF6pJlkQ4a4M/FrGBgm8Bt+IkFzgl7/g3eyKYxpsAEKdkRCycMV0vFxy9CzFE
+	OXkVPYE5XgG/nRID/iNzELyYAtwDxi49Fg3iIxomjRXTZ6VCLPYvrRTbFj/X9A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861442;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=Rk0C15gBcHm9lqrNMGPVI1sPR3hjIXgsgoz52SxfRIAcuMsZDbJmmA079RoC4akaGJilta
+	LJnuaeM70IJIgQ53DLpVZH3xNAIsCZK1Gs66fAqQsrfrI4Nid9TUoBioTHTdrXg6x/4ZTg
+	9J3zOUYxzfU5ZdNrGsN5bGYsYrHnBVHgZ9P2sA8yZN4Zef0LuOC/UXMqlb7FWQ+g6pYCce
+	OZwpA7vHd06ne8+TXNqR+P0BmMdP2zAJp2JFQ6KrrrPMEI9RQFqfr1JtIPRdTvMmx73lpL
+	wDxzSqIwh8eBrarL/JpM4IsVqJu4lLlsrPWkMI/tDxMci6TZ2XoJnd9pQK+vkw==
+Date: Mon, 21 Dec 2026 14:57:21 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: shun peng <pengshun2007@gmail.com>
+Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
+ CAN controllers
+Message-ID: <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
+ <20261221105315-GKA342804@kernel.org>
+ <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -105,171 +95,68 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
- <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com> <20261221105315-GKA342804@kernel.org>
-In-Reply-To: <20261221105315-GKA342804@kernel.org>
-From: shun peng <pengshun2007@gmail.com>
-Date: Mon, 21 Dec 2026 21:26:10 +0800
-X-Gm-Features: Aa3M54pWs9VJw4FbRvSHHT-xlWBq1oTzS68R1u3duhi6McTdrcZ1Eb-L_Dcxm5k
-Message-ID: <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN controllers
-To: Yixun Lan <dlan@kernel.org>
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jaitmiqjmkjg3bcl"
+Content-Disposition: inline
+In-Reply-To: <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
+
+
+--jaitmiqjmkjg3bcl
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
+ CAN controllers
+MIME-Version: 1.0
 
-Hi Yixun,
-
-> Could you clarify the actual reason behind to choose clock source 0,
-> or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
-
-I did some experiments on CAN0 to check this:
-
-I switched the functional clock between 20, 40 and 80 MHz and tested
-both CLKSRC settings, keeping the same number of clock cycles per
-nominal bit. I also verified the CLKSRC bit by reading back CTRL1.
-
-The FlexCAN TIMER counted at approximately 250 kHz, 500 kHz and
-1 MHz respectively with either setting.
-
-I also removed fsl,clk-source from the live DT and verified that
-Classical CAN, CAN FD and CAN FD with BRS all passed internal
-loopback with the driver's default clock source.
-
-I haven't confirmed how the two inputs are wired internally, but
-I couldn't find a reason to override the default. I'll drop
-fsl,clk-source in v3.
-
-> No need to repeat above, I think it's a default policy that to have
-> device status set as disabled, then enable at board DT level.
-
-Sure, I'll drop that paragraph too.
-
-Thanks,
-Peng Shun
-
-On Mon, Dec 21, 2026 at 6:53=E2=80=AFPM Yixun Lan <dlan@kernel.org> wrote:
+On 21.12.2026 21:26:10, shun peng wrote:
+> Hi Yixun,
 >
-> Hi Peng,
+> > Could you clarify the actual reason behind to choose clock source 0,
+> > or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
 >
-> On 16:35 Mon 21 Dec     , Peng Shun via B4 Relay wrote:
-> > From: Peng Shun <pengshun2007@gmail.com>
-> >
-> > Add the five FlexCAN controllers in the application processor
-> > domain. Each has a 16 KiB register window, an APB bus clock, a
-> > functional clock and an APBC reset.
-> >
-> ..
-> > Select protocol clock source 0 as in the vendor device tree. The
-> > driver defaults to source 1 if the property is absent. Leave the
-> > functional clock rate unchanged and use the INT0 interrupt for
-> > each controller, matching the vendor configuration.
-> >
-> Could you clarify the actual reason behind to choose clock source 0,
-> or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
-> Not we do like this but copy from vendor.
+> I did some experiments on CAN0 to check this:
 >
-> > Keep the nodes disabled so boards can enable the controllers they
-> > route to a transceiver.
-> >
-> No need to repeat above, I think it's a default policy that to have
-> device status set as disabled, then enable at board DT level.
+> I switched the functional clock between 20, 40 and 80 MHz and tested
+> both CLKSRC settings, keeping the same number of clock cycles per
+> nominal bit. I also verified the CLKSRC bit by reading back CTRL1.
 >
-> > Signed-off-by: Peng Shun <pengshun2007@gmail.com>
-> > ---
-> >  arch/riscv/boot/dts/spacemit/k3.dtsi | 60 ++++++++++++++++++++++++++++=
-++++++++
-> >  1 file changed, 60 insertions(+)
-> >
-> > diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts=
-/spacemit/k3.dtsi
-> > index e89d2cc5ca8c..716c7515d777 100644
-> > --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > @@ -1276,6 +1276,66 @@
-> >                       status =3D "disabled";
-> >               };
-> >
-> > +             can0: can@d4028000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd4028000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN0_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN0>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN0>;
-> > +                     interrupts =3D <161 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> > +             can1: can@d402c000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd402c000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN1_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN1>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN1>;
-> > +                     interrupts =3D <163 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> > +             can2: can@d4034000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd4034000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN2_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN2>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN2>;
-> > +                     interrupts =3D <165 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> > +             can3: can@d4038000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd4038000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN3_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN3>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN3>;
-> > +                     interrupts =3D <167 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> > +             can4: can@d403c000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd403c000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN4_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN4>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN4>;
-> > +                     interrupts =3D <169 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> >               spi0: spi@d4040000 {
-> >                       compatible =3D "spacemit,k3-spi", "spacemit,k1-sp=
-i";
-> >                       reg =3D <0x0 0xd4040000 0x0 0x30>;
-> >
-> > --
-> > 2.56.1
-> >
-> >
+> The FlexCAN TIMER counted at approximately 250 kHz, 500 kHz and
+> 1 MHz respectively with either setting.
 >
-> --
-> Yixun Lan (dlan)
+> I also removed fsl,clk-source from the live DT and verified that
+> Classical CAN, CAN FD and CAN FD with BRS all passed internal
+> loopback with the driver's default clock source.
+
+Please discuss with Liu Changjie why they chose the fsl,clk-source
+setting.
+
+> I haven't confirmed how the two inputs are wired internally, but
+> I couldn't find a reason to override the default. I'll drop
+> fsl,clk-source in v3.
+
+Note: with loopback only testing you'll not find most of the clocking
+problems, as you don't have an external reference to check if your clock
+is correct.
+
+regards,
+Marc
+
+--
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--jaitmiqjmkjg3bcl
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykwPgAKCRDMOmT6rpmt
+0oM+AP91x3PM7EhTmJQWcmfwolMKsHG92YqJKjZUZ+jXsMNqIwD+OQaEy/9XGfwJ
+su5s4M8wRNiK+PYbnz9nmo0NLciregE=
+=jQPN
+-----END PGP SIGNATURE-----
+
+--jaitmiqjmkjg3bcl--
