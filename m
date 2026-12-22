@@ -1,52 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797929532;
-	b=3QRMZkmFfAMAkodS/5og17JGa+tcOKtS39a+2ymeQos+sxOsBali97nkFC+ptg+xTW8f
-	 6NhjbN1HF/r519d1yBumiHpnsUa7jF5EivsqQwenINlX3Ztn3JraXrbJlvYua8VqbYj9b
-	 aNNiHTChWMk6lNfxsB+3GmAUrQBX9dd1yvnn8XsS6oZncDLw1wuQ4Tiymra+l67H0xATZ
-	 78oMJs4EQ1OHa4DeKBMRs+ASKRNEhNbME0feyAwi5IagKbj6TJ5FRdKOw90yN/Qkr1xSL
-	 LxA47wMNOa8qBipyY7OA+u2nXa/8HNy7pynnmKVQgj319xlRFN1l3TZdeQ/JesB63wg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929532;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
-	bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=;
-	b=ISNT4VboE4wgfEG8QQ+gjf977ueMUE3fV6Psa+TIupPmBUOBmfAkmelHCKsiGRIoZ0iS
-	 xb/W4rSx80Nj1+8/IikkFdH2GzooGMS+m7eCV5/QtS61RDbu/qHfJRvPkr876Ov7obkGm
-	 VrUpXJH/kFEM/4aiti9rKvvOFLG+hw4M7PCrBP4NINiDIAa6ZPUXeFFIA8iX3/WlzPzk/
-	 EEL1lBf0f3fxpcDsvcvox/NCS/1cLm3o6b3zWEQVXfJhtczp+M3imNiZzVOlNZimdqhT1
-	 E5zHTCkAiTlvQiBgJRenjuxYR4UX5cs7CtxsMKLeocXkjC06DddxKdcDFCXgOaSwtag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pigmoral.tech;
-	spf=pass smtp.mailfrom=pigmoral.tech;
-	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=YL6s9Wdv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797932911;
+	b=x6vdS667lHCCQzOyr4eBbAQSryIFLsazeu0YbDmO/NoZokCEOwkl3KtQjNbHbaJ/H9us
+	 u+xAnk7G+5g2oR1FVXrEgx5UasBVE4Wxk6cbn+osG48imBVNCisoUPtQUMo452UNgGYMn
+	 fJy161g+ezCNk0xjzxX0NYAcfm8dR4BcxaN0aBsJU2zDbq8sJXfP5tbJyNqKf3n2SY1g5
+	 cQfLjSDCVQbDBngvDb6ndkUB4pU6Yg1DS5MZoXklnryM+rP6+8bSpmzx5xr9gezVGPGyW
+	 vrIprMI8pvFiN5gPxEdFhaSC9mbZP6+ydLn3IF8oSYJsY+fUtWmFjs5x1NNxtq7taOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932911;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FAxcfHReFvOzp+tx3ge8d4i+knA2I7OGOYoTCGGNtDs=;
+	b=qLQ/lYPXWXk2gxiCReAI5i88jhnSeumQQzGeT7kiaqMB0L1n2XslAH6UvBwCnKiCWHIe
+	 X7DCkt5K6Jx54otf5+qwtPlSKXwN6We917ePfmONKK7DrmXdk2/T7SI9K0q2jqQuC6N2x
+	 kcRAwpZvQ2WnVAGc/JPRPSNcaSTh3Lf4J6drE+mjSrYQeellzZD9ow9oYgt3YafR4uWnL
+	 bhsi1RUPsVVnq6bkxo+FYfOtio8BazzjQ89Xuw62h6YSxyHCfSwirieBZviOcTv7luuQF
+	 zE0QXk990Sa2YkyhjMBAy5dfXwv6Pe4CRjX8aDQiRR0DlQGAfe6VVd5ADLowrqPPAwA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNV8MOKd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DEF606A31A
-	for <spacemit@lists.linux.dev>; Tue, 22 Dec 2026 08:52:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DEF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03CD606A31A;
+	Tue, 22 Dec 2026 09:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=YL6s9Wdv
-ARC-Seal: i=1; a=rsa-sha256; t=1797929515; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ZyCpotvC7Ld2F408dj2Yhqu/ViAa+pP+8AV98DKxrb7BmuGYBzUrE0e9OtPmA+uQ2CVkRVKaXT62Z4B3TO1z1cR7es+rCIR1DQM2g1VJK5Lk/UXPrRSZ6ihZLUYby+xKwSKtyX4f+AXe/y/kRoA4X2peWIEfjivclR8K4QKzah4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797929515; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=; 
-	b=GNxMz/CbiYsM8K6K0MvQeb68U3jvJ7d6qpqJZrTAnptjw77ZzMYnVlJZ0XAl4MG5ouzuANSXnInfqk4tjhgAe7nbZGVrBxbnFRm5trl7+p7BFPVIeOkOXcjKcEtg+cCZOvjb7UpVZW7dab9ga/43ecDNuBQ0QCtoIXrhWEXEVv4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=YL6s9WdvOLYV2dyVZQIDvPOVvKNQpTgrOH21m0Aj0cxFsosCZ50SVxrgx9TauJrdvMnOMwq6L56VfcBJhYSzQADoCfkd4kmtSWnu/5MVuK9atab87NaUaw0jxN6UWsGA0UAgU5BhwGxnfonHabvCaGNVc7JrXcGfDmVwZTSCtBs=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797929513838370.46363781947775;
-	Tue, 22 Dec 2026 00:51:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNV8MOKd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE401F000D9;
+	Tue, 22 Dec 2026 09:48:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797932910;
+	bh=FAxcfHReFvOzp+tx3ge8d4i+knA2I7OGOYoTCGGNtDs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BNV8MOKdpdTmJAq1uZDQeScYJj0LVBfRgEWuHcpAb+87EKpO7POf9nFOeKSyTJ6ys
+	 KeOhCW5HNDfoeNjTaMAu6q6c2+eALyTKWYjNdygOUtXEEK92TibnZJ9O6nEUUKwN0Z
+	 QE9BflX2bE6fbWesCow7Zt+B4mPm8xB9PhodREAzKv8FVI74d6p2WLSlyU3xhE7Rxw
+	 ULNTalSUc6rePOJ+0GTQMXsj1AEYG5xQ7uw47/nQmW9Iox6wL0IhGcr/4OJWRZikdN
+	 S64wL717wGkWV4zm6Tv3fZ+vrNS4n1CSrtwPRJ7zCX678+z3rGyfmdMkU4PvppQHqA
+	 QLkoD0JIUBmXg==
+Date: Tue, 22 Dec 2026 10:48:28 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Willem de Bruijn <willemb@google.com>
+Cc: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, =?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Vladimir Oltean <olteanv@gmail.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
+	Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+	Inochi Amaoto <inochiama@gmail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Maxime Ripard <mripard@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
+	Claudiu Beznea <claudiu.beznea@microchip.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Gerhard Engleder <gerhard@engleder-embedded.com>, Po-Yu Chuang <ratbert@faraday-tech.com>, 
+	Shawn Guo <shawnguo@kernel.org>, NXP Linux Team <linux-imx@nxp.com>, 
+	Marcin Wojtas <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	David Wu <david.wu@rock-chips.com>, Vivian Wang <wangruikang@iscas.ac.cn>, 
+	Christophe Roullier <christophe.roullier@foss.st.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Alexey Charkov <alchark@flipper.net>, Michal Gorlas <michal.gorlas@9elements.com>, 
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org, imx@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+	Joseph Telaak <joseph@telaak.dev>
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+Message-ID: <20261222-enigmatic-blond-vole-19f7cb@quoll>
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+ <willemb.17d233ba165a1@google.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -55,149 +91,48 @@ List-Subscribe: <mailto:spacemit+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:51:46 +0800
-Message-Id: <DNR4TGXE1NZ7.WR72U65FO9I4@pigmoral.tech>
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Han Gao" <rabenda.cn@gmail.com>, "Guodong Xu"
- <guodong.xu@oss.qualcomm.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Junhui Liu" <junhui.liu@pigmoral.tech>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley"
- <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Troy Mitchell"
- <troy.mitchell@linux.spacemit.com>, "Alexandre Ghiti" <alex@ghiti.fr>,
- "Anup Patel" <anup@brainfault.org>, "Inochi Amaoto" <inochiama@gmail.com>,
- <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, "Guodong Xu"
- <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
- MSWI nodes as reserved
-X-Mailer: aerc 0.22.0
-References: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com> <20261221150835.1678794-1-rabenda.cn@gmail.com>
-In-Reply-To: <20261221150835.1678794-1-rabenda.cn@gmail.com>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <willemb.17d233ba165a1@google.com>
 
-Hi Han,
+On Wed, Dec 16, 2026 at 07:15:47PM -0500, Willem de Bruijn wrote:
+> Joseph Telaak via B4 Relay wrote:
+> > From: Joseph Telaak <joseph@telaak.dev>
+> > 
+> > ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> > single mac-address cell, and every Ethernet binding includes it. A
+> > device with a cell of its own, such as the factory calibration of the
+> > RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> > common schema rejects any other name, and loosening it would let every
+> > binding that does not narrow the properties accept any cell.
+> > 
+> > Define the properties in each binding that uses them, and drop them
+> > from the common schema. Those are the 16 bindings with nodes that take
+> > their MAC address from nvmem, in net-next or queued in linux-next,
+> > ethernet-switch-port.yaml for the switch ports that do, and four
+> > bindings that listed the properties as "true", leaving the constraint
+> > to the common schema. Each allows the single mac-address cell, as
+> > before. The users were found by running dtbs_check on both trees, on
+> > arm, arm64, mips and riscv, the only architectures whose device trees
+> > use nvmem cells, without the properties in the common schema.
+> > 
+> > A binding that does not list the properties no longer allows them, so a
+> > board can take its MAC address from nvmem only where its controller's
+> > binding does.
+> > 
+> > Suggested-by: Rob Herring <robh@kernel.org>
+> > Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> > Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> 
+> This needs a device tree binding maintainer ACK.
+> 
+> I see the Suggested-by, but that is not quite the same.
 
-On Mon Dec 21, 2026 at 11:08 PM CST, Han Gao wrote:
-> On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualcomm.co=
-m> wrote:
->
->> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
->> the ACLINT SSWI or MSWI [1].
->>=20
->> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
->> Today that is the IMSIC, and with the SSWI driver built in
->> (CONFIG_ACLINT_SSWI=3Dy) the SSWI probe fails on each boot:
->>=20
->> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPI=
-s using interrupt 1
->> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
->> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller=
-@f181c000 ((____ptrval____)), parent (____ptrval____)
->>=20
->> With the two nodes swapped the IMSIC fails to initialize instead, and
->> the devices behind it get no interrupt.
->>=20
->> The IMSIC is the IPI device of the ratified AIA specification; the
->> ACLINT SSWI specification was never ratified [2].
->>=20
->> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
->> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
->> MSWI enabled OpenSBI reports [4]:
->>=20
->>   Platform IPI Device         : aia-imsic
->>=20
->> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
->> device in both modes. The MTIMER node is not changed.
->
-> Out of curiosity, why can't OpenSBI handle this dynamically via FDT fixup=
- by
-> marking it as reserved?
+With a bit of delay, I provided now one. I guess it will wait for end of
+merge window anyway.
 
-I've not checked the OpenSBI code yet, but even if OpenSBI does this, users
-may provide a separate FDT for the kernel rather than reuse the one passed
-by OpenSBI. And U-Boot may not apply the same fixup to the kernel's FDT.
 
 Best regards,
-Junhui Liu
-
->
->>=20
->> Suggested-by: Yixun Lan <dlan@kernel.org>
->> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pig=
-moral.tech [1]
->> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5s=
-LpwwFOXd5cg@mail.gmail.com [2]
->> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
->> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech=
- [4]
->> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
->> ---
->> Anup gave the same advice on Inochi's RFC for a priority among the IPI
->> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
->>=20
->> The MSWI part is not tested on my boards: they run the vendor firmware,
->> which has its own device tree. It relies on Junhui's test [4].
->>=20
->> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpL=
-MdFFq2-KA@mail.gmail.com
->> ---
->> Changes in v2:
->> - Drop the RFC tag.
->> - Use status =3D "reserved" and add a comment (Yixun).
->> - Mark aclint_mswi as reserved too (Yixun, Junhui).
->> - Commit message: updated to state that the node order decides which
->>   device provides the IPIs. In v1 I mentioned an access fault with
->>   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
->>   is gone since v4.0.7 (Junhui).
->> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1=
--a852d915128f@oss.qualcomm.com
->> ---
->>  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
->>  1 file changed, 4 insertions(+)
->>=20
->> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/=
-spacemit/k3.dtsi
->> index e89d2cc5ca8cc..93e10c15a6cba 100644
->> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
->> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
->> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
->>  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
->>  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
->>  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
->> +			/* Not used: the M-mode IMSIC provides the IPIs */
->> +			status =3D "reserved";
->>  		};
->> =20
->>  		aclint_mtimer: timer@f1814000 {
->> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
->>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
->>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
->>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
->> +			/* Not used: the IMSIC provides the IPIs */
->> +			status =3D "reserved";
->>  		};
->>  	};
->>  };
->>=20
->> ---
->> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
->> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
->>=20
->> Best regards,
->> -- =20
->> Guodong Xu <guodong.xu@oss.qualcomm.com>
->>=20
->>=20
->> _______________________________________________
->> linux-riscv mailing list
->> linux-riscv@lists.infradead.org
->> http://lists.infradead.org/mailman/listinfo/linux-riscv
->>=20
->
-> Sent using hkml (https://github.com/sjp38/hackermail)
+Krzysztof
 
