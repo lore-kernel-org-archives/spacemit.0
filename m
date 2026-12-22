@@ -1,110 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934155;
-	b=Z8rOETmqAM6X3rJ4irTYZKbTI1oFbOSph8AQcXd2CP0drxuDoXSWgz9q9Y2xrBAhWQnP
-	 7RX2hsRQoL7yHH2k6vfyLRBH105yob5o8BRXhdj4LbplvP2x8Ph6jhC2rpLOWLQyuQFmC
-	 57ehyWXmbnaUWHQLLFK0MOEFKGVvWSrIOCplLHosNoAZxhveyrruObXIltpGufzB+Cfvr
-	 b1de7z4TP1yOhJ0VqAhn/QUpyomI/FmfSucUNec1kpLutkvZM24aNPn7nyaWV3/o9YQdI
-	 UFWcyJobQlxDfbGcEUBxSPLZE+dxVpPeOJtloexoyLfbhoeIKJ8ZuPPoKvh+Fbtp86A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934155;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-	b=uF+ZZAJueStTgDraZqY1GuGCRGdtFARDjfyUX6/gtR2Q6oCQ/MyvHQ/RqOdNEsW4axVv
-	 u+VeN3Q2XNHZ0KpqadRydMIpnsL7xlbnh9EFoopjin4n7hgr36Lt1/VhwVEFnLnwtuII1
-	 UnFuQwapqCdqXXsejHhY02zNzOt2Al3m4O3d66JgD5+5+YXxvPXcLgMTXsD2cHjhEeeVs
-	 5gObrfFVtKo6Net5Y36z8TqyT1fWw2Y8gHfUBpwDs2JNFIZZKq7rjR12a+zfPS+1XWUlj
-	 5TjxK3Tfaa9E0cwAU0hFzk5RyPiGvROjNr44yYif1+K2yNTzPrwow0WBCIXJJv5dXJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EwT+XlXB;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797940479;
+	b=a7XTRD/PAckxwwquiSt8dDXUQaFYyrUFf9ARpByIcVGuW60feJYTUib+eeDG87RRhZqp
+	 VKjjt+D3qFwMEIH9+6QMjzha5Y1Aw6GWgQRA+wq3D7peo9HmIiRaJrmya2Ro60dBnLBII
+	 5ivQRqbhVxBHLc3pzz3HmUtoKK49nN/W0B6txTAGPj0VA9dJtj4YeVV7TDBa29YsF2398
+	 psxb45fcfYRITC+MUZYUOZ+nTHX+vXhlorR7mdT40CHfdpqY6UJnRAlFYKZA0hOT46CAj
+	 VkxJmgFpwAk7T1Lnjx6SYFUY/dIIsQzrieBx6ntRdjj+1cMk6yVtXOb+bpG6ZGtMCfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940479;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LyjYJldrFPByG+Yn2HftBu/glOtLiAxVN91M+ycIT5Q=;
+	b=NSVzya1roVhL48NEhnuy4dQvnCNNm80vp7oAE65RhmY+NftXrVpOenQUkAf9+4FBoUa/
+	 c8ryCTwtEio5dqzeSbIwL6aamumuSP8Nke0XHpsuHo330tHGqwzi5j2FcYMud6aNI7xYM
+	 DWgS0cge2ITKkDbEaEbAPWn3YEuSCGpRaU/KXYR0JHYHayMpRzOOEyQUNiquR2CEp5YkY
+	 HiUVQt3yAB8Z5+DksMAESVziYqfb/vFfix90VJnmwNO3w0ZTUcUqfqfEMymYPw4n3Ib+Z
+	 16OGXcZujBTCWk4KBFq6OmsozIwN/WZQNFA/2U3qiB6ugfKKKmC0RJ9r3QHQBXiPsDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Upg8b4JK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.44
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19010044.outbound.protection.outlook.com [52.103.7.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8AE606A334
-	for <spacemit@lists.linux.dev>; Tue, 22 Dec 2026 10:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8AE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB4E606A33E
+	for <spacemit@lists.linux.dev>; Tue, 22 Dec 2026 11:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB4E606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EwT+XlXB
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f242854902so515749b3a.1
-        for <spacemit@lists.linux.dev>; Tue, 22 Dec 2026 02:09:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797934154; x=1798538954; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-        b=EwT+XlXBPabBlroG6DeOVCd5aoUcAPzBLGk9uw/gFc1l3zCSpzTtUbmIsMxjpEI5i7
-         JrJt+Sl8CLWaZk6OtSi0fjp3TAl8+N5jLli9vrfOR68A8UKkP+pRErVneNWKo/7ezRZq
-         Aq2y/YLKua/COFN5Zi42Td8RqJKka7nTgqO3wP0ALUPA9OPk2vqzZ5rrM3dkZvOK8tQE
-         iiy9R9QgnWg7jqdDLHsRnA6rMxAYgFvmh0SxEll2hDgU4sD8vfDPyQstpWhUsanrk06U
-         fJQ9n3h6mqcw+eApzkST2FhBEMARDMdV+WSxtCXH/Vrp5zBriyg8pkC9MQ0nPekxlNMJ
-         1kUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797934154; x=1798538954;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-        b=m3R1lDUI7hecdtl3fIv22o+x09mksAOn0WD/yUtfkLSAKXMBN8hEysQHS0696C04EG
-         fLJ3DlEA8mgckikpslUXBFQGoNGHdhjUee7Z2I8cg/Wg6NzlDCZAlKJNU8nQ11oIQeDl
-         +TzjrlAmzDVvfc99hbnOi1fV0L7BCJ/VWRLp6T1dzSZl7hvtQOWaoUogoMlQS67yHhZ6
-         IOl0ClfGApa8GIHsXPWqK4ZckzkHTjlSrk2aU7XxAFYSD9keWVrDMlg1fUEEvv0AH0hS
-         l+kdQpxaq6iAZcMSa3Y9VIwZ+TXjkuwRC9P8RzyJLZPN6R41jibxzP8uNarrWHm0gaO1
-         4sow==
-X-Forwarded-Encrypted: i=1; AL+hErGML4Z+WmwJK377v0hqhZHIczTEscUKYIvEz1S0tzjBBt1WpUlW5vlqnwklU1Nux2FUdjOEVowczw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGfz+taYYRT928Aw5UgrBQgBqqK9N9u/9Y4nPa2mOQjdIE/KJoJ
-	eAd8tv1gO4dD2V0slEGgwZL+anoEr5f2EdohEv+qZJmAFYTyV63InP1F
-X-Gm-Gg: AZFdTZdjK+Z7FnDoqu2PL9ywMC2nho844r0Md9NZKJCqIPxZTlzTLKluIltJGgEu4+g
-	X5FHsk1IMHLjmJrFAoBkm1BtEN981cSExthCQT28da84KzpXSITPb8gkYK10AV+rZvvWCcOX8IO
-	l5uK3m8LXdjI2PW45HmUobpubjENAxcEVKLEvrd563lIak8aoRylBrUem1HA5T0xwIc/r9EDxy+
-	ADGPsrjE3Riw19gOiArZx1mbX7hBQJ8tFgnKQcq+w+SwyDp6KF7+y1qk7224Z8OYQXrP+wo/2Ls
-	EsaRaGaTpO+AWVHGDqsOL97xamX0G3PNWxJRBPEv3fIl8lISu2oIJ3V3YFo9NNS4x2+5ibn1iOe
-	TYamz0EwM7RX0lgUjMZR2eThdpLodxXlK3fFDoZ6tmuOC3PqMh3vA45+2xkrOqbFru5kHalGIDN
-	ay+IXjRtgeJ2fhDV7UdAf45f1TDxQX2pi9Yz2VjuKnky6t55y/iCEbvaj+q7gxYuzmyzAzO1hPs
-	u8QWSaJkPuHSC3eLJ8doTGRv17Kfdg7SW6dJGQn+YWdv5QcZS+50i35EbJEuDp8V2Rrppbw2j0j
-	f++8m7bufbPHeCGcQJj0DLQ2ClNXjM6quCauuqzyxRdPHp9wag94xUvUJWSapMjKd6fQ+Br9D0S
-	pN6s=
-X-Received: by 2002:a05:6a00:4654:b0:8d8:35fe:f54 with SMTP id d2e1a72fcca58-8f274d7997cmr1607705b3a.32.1797934153320;
-        Tue, 22 Dec 2026 02:09:13 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm7951244b3a.31.2026.12.22.02.09.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:09:12 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: Han Gao <rabenda.cn@gmail.com>
-Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>,
-	"Guodong Xu" <guodong.xu@oss.qualcomm.com>,
-	"Yixun Lan" <dlan@kernel.org>,
-	"Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>,
-	"Paul Walmsley" <pjw@kernel.org>,
-	"Palmer Dabbelt" <palmer@dabbelt.com>,
-	"Albert Ou" <aou@eecs.berkeley.edu>,
-	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
-	"Alexandre Ghiti" <alex@ghiti.fr>,
-	"Anup Patel" <anup@brainfault.org>,
-	"Inochi Amaoto" <inochiama@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	"Guodong Xu" <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and MSWI nodes as reserved
-Date: Tue, 22 Dec 2026 18:09:05 +0800
-Message-ID: <20261222100907.4023978-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261222100347.4022361-1-rabenda.cn@gmail.com>
-References: 
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Upg8b4JK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Jcma7Kt7O6k6JsnD2Q7DKoRiURE6v6VmqXTG5NtV+Okkp7yjj/Y587y4l21AIXrjH16g17c5X2eRbTZ3vSWmW3qpDxdc24xFQCAUO8qI7WAYP+D5zKLLbfNPuf24+VleG6lagwllZ8G+JrVi3zdH+2irA9zOwsi4RbuzJFgLvxl4iq+twI5TVc11Oyl8fEV/FQljWBAwzToP58GcdUlZH5RZcnlyrslpjAiYrxaLsZX9YAREJk2Io6ijEI9/ReELbLREzbX2M8gtnFJKjVp/8H23S3BpONsZhcS8iyRaBDKIxCB/X7VpvQ1FASjcFOnaAxsLwPRHFg/PSAMNiwI5ig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LyjYJldrFPByG+Yn2HftBu/glOtLiAxVN91M+ycIT5Q=;
+ b=O2NbjN/NpwQDNkIvnKgNmSCVc4gIE3Az5mRU8zWvq/Recz0i9GPxlDS7CuU3DL4RmgyQvFlmaQydKr83vkFMP0bzkQnzSosetHlp4htT8Ge8RAylG2oOXlFChglWx2LXXEqNzGMY9BA1cohVcu9cTiPpb1X+XzTkUh0Qjmcd6gdYne/9YstVvPYKCK8C7POJiAQJPd/ddSFz7xRe8vdyaquvRZfHlXaR+drhAybXqAKxuLExMteCcd9oWiDGSotApEATcpTvhQAabZO59bTBWWnkg3OgGgaM6vYAWEOtcGrfXBh7RsbMscpxiqRkZRKyyTY44z9MJYzCp/mUlMmukQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LyjYJldrFPByG+Yn2HftBu/glOtLiAxVN91M+ycIT5Q=;
+ b=Upg8b4JKqRxnPYQCssXUPAC/h2SvBBd7qYt2AKXVD/Gm1cLURwTKBJDu5mmAfQ6xKkm/crZUCbsCfxkWbGd96rBZUN9lu6kXeWpdtm/SjoDHiohedFUvCEyTYCW734of6EAozZfRhctfYorHABXNc+5BVa/0CfRZ5V+RcN0YVW0MtKoYDsi2X2w37aO13lMujcfBuRAfxHBFoYgDh8PqrQjDP+/04eB5MjFHry7F5b36Ux9cc9SmSVhW65zh+Yyc28dTu127ndWjptDC9/bceO0W9o8AlOvjKAj8o+qe8YuHtYqtliuwjlIFyD9gUIA1g+/W3yozy8SupaMGvrWoQA==
+Received: from CH5PR19MB997156.namprd19.prod.outlook.com
+ (2603:10b6:610:2f1::23) by CH8PR19MB877734.namprd19.prod.outlook.com
+ (2603:10b6:610:31c::23) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 11:54:36 +0000
+Received: from CH5PR19MB997156.namprd19.prod.outlook.com
+ ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
+ ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0709.014; Tue, 22 Dec 2026
+ 11:54:36 +0000
+From: Liu Changjie <liucj1228@outlook.com>
+To: shun peng <pengshun2007@gmail.com>, Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ linux-can@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN
+ controllers
+In-Reply-To:
+ <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com>
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
+ <20261221105315-GKA342804@kernel.org>
+ <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
+ <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
+ <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com>
+Date: Tue, 22 Dec 2026 19:54:02 +0800
+Message-ID:
+ <CH5PR19MB997156F10BCC7DE10DF2E818CEAC58A@CH5PR19MB997156.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TY6PR01CA0023.jpnprd01.prod.outlook.com
+ (2603:1096:405:3bb::6) To CH5PR19MB997156.namprd19.prod.outlook.com
+ (2603:10b6:610:2f1::23)
+X-Microsoft-Original-Message-ID:
+ <179794016375.696322.12021933797483918317@outlook.com>
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -114,144 +109,112 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|CH8PR19MB877734:EE_
+X-MS-Office365-Filtering-Correlation-Id: eaad8a0c-2110-4ccd-50a0-08df602259fd
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|24021099003|5072599009|51005399006|23021999003|19110799012|25010399006|15080799012|37011999003|6090799003|8060799015|40105399003|440099028|3412199025|26104999009;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?lMlxJDB+MCey1VNZcSzT9USr4JohK8J9TLKB4YIqcmMU+vfv8zvVFmY8k1w/?=
+ =?us-ascii?Q?01t+OB49ExCnYltF8H+3a1wpTZx3UijpwKWgeRhSTtZ+5OI+D1qqTionUKD+?=
+ =?us-ascii?Q?pAJ4HkBcl+V64Tn3bfZquM1apcYoIiycjEwszQDObEc94UpHxDMjYoDBTVGl?=
+ =?us-ascii?Q?6gTdhJ3tRP5yobvn7ItOj5fMSq1qwytK8FajDFUwmefsTE/FpxO8ARxFWcSq?=
+ =?us-ascii?Q?Qaxw8a4zGu0nMrzUrMQHoARBvv0HyUaDaMhhKNNMjYsvpKyxasaSZajY3Oax?=
+ =?us-ascii?Q?M7iM1DW8PtT4zazYmjC8oFkuXpzpfLIG8w1oBkbbBPLkb4UDoWZQXJw5PBIM?=
+ =?us-ascii?Q?HRPdRAR+q9GkxaUdi5phWnuRsmqTFaO4jfCzwQzF8lrxxm9gw5ffkaECfXcj?=
+ =?us-ascii?Q?OdERWV7gwNGh3Ufl8dxBtWNyxVA+s5TezWNPLXJK5d5Wm4NvohQxtbbhWgk1?=
+ =?us-ascii?Q?1IHmvrOU+A6m8Ja0Z7M6Cr+Q+tLCqP6y8KpnzV63EkQ9yBsZMNpsmx3u7ATc?=
+ =?us-ascii?Q?iTFzwNCPWquehTuxokBnCAyH/p/zsebI4Zrz7HSwNBZSzZ+mytycVqghskyB?=
+ =?us-ascii?Q?bmn7177aHeGUOO5UQribFleVGjyR5UtnG+p04IXxiiSs83M2KHFjoUuZpdt+?=
+ =?us-ascii?Q?gl+3BpItP48Q+W+h4WquiuD7fcyHmXuFTtmD+jxiVJR6kITAHqWYbUEhXdyb?=
+ =?us-ascii?Q?wyyREXhGcjQQN23HYSdCqTZDssZTH6sR1xMEbopLTTeDkEupIrYgEF9OC/on?=
+ =?us-ascii?Q?2mEXwjaG0Gzp8yKwSBAJzRMqDjN4WsJdVtXxDZJmP4C8dI+2e348VdKuH2hv?=
+ =?us-ascii?Q?rztS//oWql5hglkk+DhTZ2VqRfkJaYvUbklbWGB07RsrzSVOGAbJvdTjBtLK?=
+ =?us-ascii?Q?NQWn1AhbX7BriwtpORw42jHdQEWYRGNTkn+6+pFCHcJhpE1FEj4JVEAd48Qn?=
+ =?us-ascii?Q?YdTXX3qMOFviRsjfgc+R5YUkuCEq1T2hxWHKPDJwTsvPutlL8LhPWggG4eHp?=
+ =?us-ascii?Q?Jf3J?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?xc0TwQAx4ylO78GJi+0MkdvliLBKliWhZy04RrnIEkrKeajbcotPD/vCX32J?=
+ =?us-ascii?Q?914iDljOtEmBe0w4dRkeLjjk3buF1fKik0rUMQU3OnZr34FBdjGXEXPN2mTb?=
+ =?us-ascii?Q?a/CtfJ1kNb7Htu1sLhcEiyyytOhGQxookkY04kIUW8qcHt3e6zWHfLL6Woiw?=
+ =?us-ascii?Q?p9TeA4tuxpBeZcmZa20Sisto4m+vP/yjmYbLrkbyZQYCiEal1tUjCTy294Fv?=
+ =?us-ascii?Q?oOrthoQ+q6OXld/YjT3cXfrubFjtfS+9GtP5Y8kELNNA4eikApyVoMO39mgU?=
+ =?us-ascii?Q?X8kr0XixqeViaNnpJPWCqaS403aJmmhJr9pPsWHB4jvyuHbNJS0pR3yblgtc?=
+ =?us-ascii?Q?rz8I8B0pbZfLV1nxLN4t8ngABTirb8+lwIseXnlE4sePisb2/E3qgMY7j/m+?=
+ =?us-ascii?Q?8+1ts4Vov90Fmt/VpVHb1AmehxBYoeNQqC6n0yVSc98IiHP7b5Q26yfej+HF?=
+ =?us-ascii?Q?xJL5ghWmJRPwoyy4IM14JI0ZcwfnaHJ7AR43G4DKhge3xQTW2BmURAw8iYQ6?=
+ =?us-ascii?Q?YIJq6XvBBZeeHny2JUp6ZgsmvFOJe+GIrhkWxxmfhNN2M30vKT3flPqZMAQB?=
+ =?us-ascii?Q?TcKOZR6otY5uuUs9tc34QuCz41gSgeeSiK6EHHO2o3JIJJdkWytlJVHIHcnt?=
+ =?us-ascii?Q?/fck9Ksr7TegK1oxOj8YiuzTVAxRkQLsF79BmpEWFyEdGP5ta2rR9IxR/bd0?=
+ =?us-ascii?Q?F84lyxs0aUB7zrR+Jd1uPhZwSHDyGcS1rljpx8oBRdREpkJKh6EV8karcUrf?=
+ =?us-ascii?Q?EjQ8NaskNbQ2y5f2zKKeQf1XhiOkTFvvCoqZY0gTHjihUx2g2j3pwumowX+g?=
+ =?us-ascii?Q?0dmGoirQyzUlpRfWkbfvoqASDt/Aj8EeC4+Cdsg1efqA5qMBYINsNAwsAaF2?=
+ =?us-ascii?Q?0LhGS3VqBuAiwxzUV+26Ko/sMSO7oKHuwKkekJ/cqeunotEMiQ8mmfzrqhf5?=
+ =?us-ascii?Q?VriNnQ/O2LTNKjRESjTyi1sEIbdj2ZyvT6m3rFbJZloyRWsxtYli6m8RIeuo?=
+ =?us-ascii?Q?vno7hBuMytpAufAt4RgWpkeNHxsbAAx+jUwjiOeej/m230CZYTD+gouXu5iN?=
+ =?us-ascii?Q?Sw9YhjfuSdy1gsSyimQ+Q/KzRdpvCNUq4sXBXeFUubF8n5RjxdbH1EfQLkf3?=
+ =?us-ascii?Q?H+kp7fb6vwbu0Arq8qzURGiH50eJKrEBIWN+AuXwCGPkEdUMYn/VWncyp9e3?=
+ =?us-ascii?Q?NByiCYQtFUS96HsICE2q31FwVL9g4jQ4yxPpyhBWwSb05cUzSJ04zFaTm6Qr?=
+ =?us-ascii?Q?5KCZHZomB7saflJLaLz82Iv+ejsf7/UKv4ByK+Nggc2noZENdWHpavZoKPYp?=
+ =?us-ascii?Q?EH4/0cfG7XAIi5FfouJfpnmOMAVOvIX8rVBnCrpC2guzh2sqnifZDKdGwSkP?=
+ =?us-ascii?Q?jhPA9pp0iKPrjz/+CrKpYH2Qr00Zqm2cPE0PLoP+gctDeJV2IA=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: eaad8a0c-2110-4ccd-50a0-08df602259fd
+X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:54:36.7030
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR19MB877734
 
-On Tue, 22 Dec 2026 18:03:53 +0800 Han Gao <rabenda.cn@gmail.com> wrote:
+Hi Peng Shun, hi Marc,
 
-> Hi, Junhui
-> 
-> On Tue, 22 Dec 2026 16:51:46 +0800 "Junhui Liu" <junhui.liu@pigmoral.tech> wrote:
-> 
-> > Hi Han,
-> > 
-> > On Mon Dec 21, 2026 at 11:08 PM CST, Han Gao wrote:
-> > > On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualcomm.com> wrote:
-> > >
-> > >> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
-> > >> the ACLINT SSWI or MSWI [1].
-> > >> 
-> > >> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
-> > >> Today that is the IMSIC, and with the SSWI driver built in
-> > >> (CONFIG_ACLINT_SSWI=y) the SSWI probe fails on each boot:
-> > >> 
-> > >> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
-> > >> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-> > >> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@f181c000 ((____ptrval____)), parent (____ptrval____)
-> > >> 
-> > >> With the two nodes swapped the IMSIC fails to initialize instead, and
-> > >> the devices behind it get no interrupt.
-> > >> 
-> > >> The IMSIC is the IPI device of the ratified AIA specification; the
-> > >> ACLINT SSWI specification was never ratified [2].
-> > >> 
-> > >> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
-> > >> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
-> > >> MSWI enabled OpenSBI reports [4]:
-> > >> 
-> > >>   Platform IPI Device         : aia-imsic
-> > >> 
-> > >> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
-> > >> device in both modes. The MTIMER node is not changed.
-> > >
-> > > Out of curiosity, why can't OpenSBI handle this dynamically via FDT fixup by
-> > > marking it as reserved?
-> > 
-> > I've not checked the OpenSBI code yet, but even if OpenSBI does this, users
-> > may provide a separate FDT for the kernel rather than reuse the one passed
-> > by OpenSBI. And U-Boot may not apply the same fixup to the kernel's FDT.
-> 
-> When this DT is passed to OpenSBI, what action should OpenSBI take?
-> Should it simply ignore the "reserved" ?
+On Tue, Dec 22, 2026 at 01:11:20PM +0800, shun peng wrote:
+> Changjie, your K1 DTS patch sets fsl,clk-source to 0, while the driver
+> defaults to 1. Was there a particular reason for choosing 0?
 
-My point is that OpenSBI should be the one to decide this, as whether it is
-accessible to S-mode can only be determined by OpenSBI at runtime.
+I followed the K1 vendor DTS, which selects 0. I don't know of any
+hardware requirement to use 0 on K1.
 
-> 
-> Thanks,
-> Han
-> 
-> > 
-> > Best regards,
-> > Junhui Liu
-> > 
-> > >
-> > >> 
-> > >> Suggested-by: Yixun Lan <dlan@kernel.org>
-> > >> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech [1]
-> > >> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5sLpwwFOXd5cg@mail.gmail.com [2]
-> > >> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
-> > >> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech [4]
-> > >> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
-> > >> ---
-> > >> Anup gave the same advice on Inochi's RFC for a priority among the IPI
-> > >> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
-> > >> 
-> > >> The MSWI part is not tested on my boards: they run the vendor firmware,
-> > >> which has its own device tree. It relies on Junhui's test [4].
-> > >> 
-> > >> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpLMdFFq2-KA@mail.gmail.com
-> > >> ---
-> > >> Changes in v2:
-> > >> - Drop the RFC tag.
-> > >> - Use status = "reserved" and add a comment (Yixun).
-> > >> - Mark aclint_mswi as reserved too (Yixun, Junhui).
-> > >> - Commit message: updated to state that the node order decides which
-> > >>   device provides the IPIs. In v1 I mentioned an access fault with
-> > >>   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
-> > >>   is gone since v4.0.7 (Junhui).
-> > >> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com
-> > >> ---
-> > >>  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
-> > >>  1 file changed, 4 insertions(+)
-> > >> 
-> > >> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> index e89d2cc5ca8cc..93e10c15a6cba 100644
-> > >> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
-> > >>  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
-> > >>  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
-> > >>  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
-> > >> +			/* Not used: the M-mode IMSIC provides the IPIs */
-> > >> +			status = "reserved";
-> > >>  		};
-> > >>  
-> > >>  		aclint_mtimer: timer@f1814000 {
-> > >> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
-> > >>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
-> > >>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
-> > >>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
-> > >> +			/* Not used: the IMSIC provides the IPIs */
-> > >> +			status = "reserved";
-> > >>  		};
-> > >>  	};
-> > >>  };
-> > >> 
-> > >> ---
-> > >> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
-> > >> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
-> > >> 
-> > >> Best regards,
-> > >> --  
-> > >> Guodong Xu <guodong.xu@oss.qualcomm.com>
-> > >> 
-> > >> 
-> > >> _______________________________________________
-> > >> linux-riscv mailing list
-> > >> linux-riscv@lists.infradead.org
-> > >> http://lists.infradead.org/mailman/listinfo/linux-riscv
-> > >> 
-> > >
-> > > Sent using hkml (https://github.com/sjp38/hackermail)
-> > 
-> > 
-> > _______________________________________________
-> > linux-riscv mailing list
-> > linux-riscv@lists.infradead.org
-> > http://lists.infradead.org/mailman/listinfo/linux-riscv
-> > 
-> 
-> Sent using hkml (https://github.com/sjp38/hackermail)
-> 
+> I saw that you tested K1 against a USBCANFD-200U on a real bus. Was
+> that with fsl,clk-source = 0, and did you also try 1?
 
-Sent using hkml (https://github.com/sjp38/hackermail)
+Yes, the previous test used 0. I've now repeated it on the Orange Pi
+RV2 with and without fsl,clk-source, using the same kernel, transceiver
+and ZLG USBCANFD-200U channel on an external bus.
+
+I checked the live device trees. The only difference was the presence
+of fsl,clk-source = /bits/ 8 <0>. With can0 up, I read back
+CTRL1.CLKSRC as 0 with the property and 1 without it. The per clock
+was 80 MHz in both cases.
+
+With the ZLG bit rates fixed, I got the same results for both clock
+settings. The counts below are matched/sent frames per direction for
+each clock setting.
+
+    Classical CAN, 500 kbit/s                54/54
+    CAN FD, 1 Mbit/s, BRS off                96/96
+    CAN FD, 1 Mbit/s nominal, 5 Mbit/s BRS   96/96
+
+All received frames matched. TX and RX error counters on both ends
+were zero before and after each run. Linux reported no bus errors,
+overruns or drops.
+
+I see no reason to override the driver default on K1 at 80 MHz.
+I can't tell from this test how the two clock inputs are wired.
+
+> Do you know what IRQ 17 is used for, or have you had a chance to
+> test error handling on K1?
+
+I used only PLIC source 16 for CAN0. I haven't verified whether
+source 17 is wired to CAN0_INT1. My earlier bus-off tests were on
+the RCPU CAN controller, so they don't answer that question for
+the AP controller.
+
+Best regards,
+Liu Changjie
