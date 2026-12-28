@@ -1,69 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467845;
-	b=HO3omZTWjndepQ9PLWGvQLP3He9qNrNiujOzeuLLD8gXMVWapayAms4NoPn7xqjQl85g
-	 GDz4A/XIY4swG9S55oFxYwgo9THleiCASGlKd+JGrw73W/Dwu2C4HA2IJaquBRZqqcM5z
-	 81TORjSMxqwOEZ8c/ORX7hkgBNSW+1ZY0DbYQBWQy9j/Jg6X7gW/DWtU4XU+JVAstcvV0
-	 5gB3G65WitJ76ffw7uL/+7NBTY1M+l4kzAOQKKc/3HqLI7vFqpXbYHrPOZBJ1gqNgOBS5
-	 gLPpmNiCH3iITbbACqpEOpvcGA6h+IfdlrKw6LyII418e7v1+KYA+8qzHSqvXxgs7ow==
+	t=1798469692;
+	b=QK/9Zw1Z9l6BkdMHuvjt+AAbZ5D5P6tKzYyRH2gAXTLLQVd4THsHx7fp+oN92H2HH2p2
+	 gsLf3blI+muKnBcWQMC67IVwEWASBEZDmhj6/N0HXQA9InWMWYq+CVt4uBvfF2pC4WkW0
+	 czJSMaeaRoBBNrN1v6dvo+piSVzB/fzZ0Kc/zZ8eBpPINkpXUbgbpQrhl5eys8nqLstDZ
+	 NsBAv4CJiQ38A6vFuNpdn+622S4+MbM92NDihh0kAxcZRTco/PBuHvy1/89hzF0jUV05o
+	 9VGs4rULFoLIXF+iCtbZihquCWHVvpoQDdoWkjIcBch+85utoOP86q8LhPx7rWzx2Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467845;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
-	 MIME-Version:Message-Id:References:In-Reply-To:To:Cc:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469692;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=frOTBs4vTvZhv+K7d8EUrCZT05GVv8pFgz+eEDsZQbc=;
-	b=wCQosL9FFRE563IQBbw6IvN/Atq+EtMyIVKxxkllCZ3u5IclwiA9BCCANGdpalLtTRyX
-	 V2MssDaU7hre6jaaohMVdp+lRRx9VqfTBwu5/4CysRWUYq9CffBXD95Q4A8MqEstwpJQs
-	 bGqJmT2/6x464oiNY5EZAQ4rLkUayFKxfmoU37mHaNYHbNBCNpAqrBdnMgsKaz6kdFxVF
-	 cJkBdHHRKkRPIg3F3L9kPW0gRYch3oEUosa9mqQ+nBcZE1UgzwnkGIsWZuQRAArxFJFzj
-	 Pz+85miXs/Yl88FvWerYSjSgIrwIcIl9fOyu6TsNW2sJjqfTNL7AHKFEjsmtL0pchhg==
+	bh=P8E/v+GVc9evwaIn94OH17j1arV4vMVr1mnCiX5RsQ4=;
+	b=ENLzAIWX+WKSHNKqykl5e0ahU4BbN4mn3/3fDtuPIFpg2SkX/Vup8aTqIO3Tgc1u/AY4
+	 mpVjfeshEMyChpbuKTRcCIdyjiabNHigh7kUAgtlW2QB2/n+VM9BMrzLEV9EAwYw+Xg48
+	 hzpI7DqtpNsWyhgsu+1NgaKhwkSJ4gV4xdJkRJ2U7F1nVvPGpy2r44fDo494nulOED+T0
+	 /ht4M3JytQI3MdOI+Ci2ImvoQuZkHvN4K/bz6/y855p+HqM0sz5R5sszAMlJLDyTKv4QU
+	 /e77qQlqQWQhDS03Uk2JB6K+tXTkzMu9H/K8zuT32rQA/LeZ0m8NaQIqcKqGALFSkDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jBqPEexa;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YtzrifRQ;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C86C606A697
-	for <spacemit@lists.linux.dev>; Mon, 28 Dec 2026 14:24:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C86C606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51184606A31F
+	for <spacemit@lists.linux.dev>; Mon, 28 Dec 2026 14:54:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51184606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jBqPEexa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798467843;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=frOTBs4vTvZhv+K7d8EUrCZT05GVv8pFgz+eEDsZQbc=;
-	b=jBqPEexarpSxd6QOjU1JfYiD2eJiiWJf6BAFw2kFs57Jd4KlY8/DGT6oOFmKWCZQ6CAs1L
-	Au09rpm3AhwtJgZ5lRTv3Me6UXLg/QKpiSKEVJpgVmyum9dQL1OyTag6NV74qt+woc/PBM
-	dNARC27pPFEhUAJc++jnC/o7aNvXA5E=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-310-YvOza2aFNpuT72t19ntzJw-1; Mon,
- 28 Dec 2026 14:23:58 +0000
-X-MC-Unique: YvOza2aFNpuT72t19ntzJw-1
-X-Mimecast-MFC-AGG-ID: YvOza2aFNpuT72t19ntzJw_1798467836
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3067A1956095;
-	Mon, 28 Dec 2026 14:23:55 +0000 (UTC)
-Received: from ipedrosa-thinkpadx1carbongen12.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B6C121956088;
-	Mon, 28 Dec 2026 14:23:50 +0000 (UTC)
-From: Iker Pedrosa <ipedrosa@redhat.com>
-Date: Mon, 28 Dec 2026 15:23:16 +0100
-Subject: [PATCH 5/5] riscv: dts: spacemit: k3-pico-itx: enable USB-C
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YtzrifRQ
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso2506101a91.1
+        for <spacemit@lists.linux.dev>; Mon, 28 Dec 2026 06:54:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798469691; x=1799074491; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P8E/v+GVc9evwaIn94OH17j1arV4vMVr1mnCiX5RsQ4=;
+        b=YtzrifRQ/SrR0TWZoMpLwwiiQK9CmWSBSQRQQ9c59X5jS29MZCP+zs21/7naTK0P3g
+         BSDL6PYvF/ayDbkk6Ow8CyzbS9n6VHXZcRsRKidRrv2lerv3zNj/zU3ua49UUmg1KVHm
+         bsj9dOrGd0qYFltulnhzbRkzLmLUNVnsnbPI0mwIS6vwrW1fim3KS5n81xVLmwrcQrK3
+         bzVPEnxXuIontA8oyy2Y/0n1pPyXWgZ2lFDUcyUskfUYGZqv4WD6PVsaoxIdEqQcAGMC
+         gVjtyX0cArtFJ4LIPSn1Ml6IdhIQABecuuWlY15fUBJ3mmYGp28kNArUFiId7jB8k2Fj
+         M8yQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798469691; x=1799074491;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P8E/v+GVc9evwaIn94OH17j1arV4vMVr1mnCiX5RsQ4=;
+        b=eB5Yhsrw2NSIRnDO5534QJ2rbqu87dlUAwt2FndbfmD/kjDN12eHIWxfoQx8YJLkFc
+         jgaYwvoq1oHI9ifKgUfSfeknAAEHYF46kxHh9sVX3bQ740W4YTBO1t51MaThNf0BRQHc
+         v39A68cBC3wdsAZV0fgWQGK6y6A5Fsb886nNQ0dGMneipLOVN+FgBwCLoxp0se3vRQoA
+         9/cOojIurVeEQbSAnXhSwUSaLkzrx4pfZIcqbcN6q9eUAgDxBmNoogWbrgqkw3vE4XD4
+         6l2W815OZKSMNt3g7NJzPop0laKacf+Zvi3gpL+Bjfj9vNMKJFtia8bjxV54r0a4wlHR
+         gNJQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+fzzDk4W5hfvQcC4Wq0yYOVnay/439xhtigO3UXDiXNRIOWLLqu4Y20+DakkNETHnDdox65QktA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFzrIW8P7Z3qjJfbQgDjYYEk8WzpXg0o5sFAJMWTXMdtoTn6OJm
+	35MG/vOb9BBUuSYpNdWwv+7U1aGBY+GLzuue2/u/aE9B1WS6Tm02bjvs
+X-Gm-Gg: AZFdTZeEqtRy0JUGshHJvZTdFDhDiBiS0lbZ7gagV5F6JaLpHt9RTxsk8mgJkvH7Kpn
+	yKRt4LWPr+14kv66JwUx9buSN+FEKCha/BhfmeOvmSMlDqzn6ftMyRvGffojA5KAi3cpbIfEyhn
+	bPg6REmNzomKBqOE8NcYCpDnTxFG4sCO0j3p1ejC5W07qGHBS9AvaVaCH0X9SPGOYq5+uuOpiuG
+	ShmNbQWZ96B+VasFcZ+dGg6W9MHYrSJz9Fg75CIlz3R5UrMMePC9aLPeMoSrAW5jhEYansWBUyY
+	WDMeYi5z5BGcsRy4MTNO8rHuq+SR/nYHM+hYCnvp75wDf2kd/v+vBG8J/VR4wb63WAsByvXjbIa
+	nRkTBfPtM5uUGYwbzQJpt5eDUdgsCzSnchqYxUZgs5Awk1oXHCmNh+cCPLLzH9kjxE+UxBSFhe6
+	WEvuarJ6Kk0gGoMoWH3H8RUsSi1qfQgVTI4gAFkG3ZHROQb/Ig3KQ8tfOGdjQTRzsiyoNRCjHRJ
+	bt6oOWoqmAmZ7iek3KlNl2EctmU++HREzgncolGYlVnaVP4jZdwOsZo4Zu3xq4vy+qotRzqs7t6
+	XmrOTSOi3cyLndipMZg45sM4+5BSzdMa3rB48bGgMSTpIMvmIlYmRM0f8UoOJuPDgrDrSa8=
+X-Received: by 2002:a17:90b:3b87:b0:3bb:cdfa:169d with SMTP id 98e67ed59e1d1-3bbcdfa16d1mr15003933a91.43.1798469690575;
+        Mon, 28 Dec 2026 06:54:50 -0800 (PST)
+Received: from duge-G3-3500.taila331c7.ts.net ([138.199.21.229])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcad1da1bfsm259912a91.3.2026.12.28.06.54.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 06:54:50 -0800 (PST)
+From: Jiayu Du <duge1256@gmail.com>
+To: daniel.lezcano@kernel.org,
+	rafael@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dlan@kernel.org,
+	troy.mitchell@linux.spacemit.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	p.zabel@pengutronix.de,
+	me@ziyao.cc,
+	linux.amoon@gmail.com,
+	shuwei.wu@mailbox.org,
+	ipedrosa@redhat.com,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Jiayu Du <duge1256@gmail.com>
+Subject: [PATCH 0/3] Add polling temperature monitoring for SpacemiT K3
+Date: Mon, 28 Dec 2026 22:54:31 +0800
+Message-ID: <20261228145434.47765-1-duge1256@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -73,102 +115,54 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <20261228-usb3-phy-driver-v1-5-afedf9d632da@redhat.com>
-References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
-In-Reply-To: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: Inochi Amaoto <inochiama@gmail.com>, 
- Junzhong Pan <junzhong.pan@spacemit.com>, 
- Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Iker Pedrosa <ipedrosa@redhat.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: uAd12MqlQttxbXyXPBefkwbnNzqvzR-JOmO4ixZ_sJQ_1798467836
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Enable USB Port A, the board's USB-C data connector. The FUSB301 CC
-controller drives the orientation mux autonomously through its DIR pin
-on GPIO86, so no orientation graph is needed. Until the CC controller
-gets a driver the port is limited to peripheral mode at high speed.
+This series adds polling temperature monitoring for the SpacemiT K3 SoC.
+The thermal and hwmon interfaces report temperatures for the SoC, VPU,
+GPU and four CPU clusters.
 
-Mux GPIO86 to its usb30 drd dir function. The group sets no
-drive-strength on purpose: the pad is an input, and setting
-drive-strength makes the pinctrl driver rewrite the bank-wide IO power
-domain register (pins 76-98), which the pcie0 perst and clkreq pads in
-the same bank require at 1.8 V.
+The series depends on the K3 eFuse v4 series [1] for the primary and
+backup voltage reference calibration cells.
 
-Tested on the board: the port enumerates on a host PC as a high-speed
-mass storage gadget (0525:a4a5).
+I tested this series on a K3 COM260 Kit with the SoC information
+patches applied. Both trim cells read as zero, so the driver used the
+default calibration. All seven channels reported temperatures through
+thermal and hwmon. Temperatures rose under CPU load and fell after
+the load stopped.
 
-Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
----
- arch/riscv/boot/dts/spacemit/k3-pico-itx.dts | 19 +++++++++++++++++++
- arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 13 +++++++++++++
- 2 files changed, 32 insertions(+)
+Changes since the RFC [2]:
+- Enable auto-zero and select temperature output before enabling TSEN.
+- Explain the interrupt mask polarity, how to clear pending interrupts
+  and why the driver waits after switching channels.
+- Specify the interrupt trigger type in the binding example.
+- Match the binding property order to k3.dtsi.
+- Inherit the interrupt parent from the SoC node in k3.dtsi.
+- Carry over the RFC Tested-by tags for the DTS patch only, as the
+  driver initialization sequence has changed.
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-index 18d299b0f7fb..3a072090ae88 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-+++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-@@ -375,6 +375,25 @@ &usb2_phy {
- 	status = "okay";
- };
- 
-+&usb3a {
-+	phys = <&usb3a_u2phy>, <&usb3a_u3phy>;
-+	phy-names = "usb2-phy", "usb3-phy";
-+	maximum-speed = "high-speed";
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usb3a_u2phy {
-+	status = "okay";
-+};
-+
-+&usb3a_u3phy {
-+	/* PHY copy selected by the FUSB301 DIR output on GPIO86 */
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&usb30_drd_dir_0_cfg>;
-+	status = "okay";
-+};
-+
- &usb3b {
- 	phys = <&usb3b_u2phy>;
- 	phy-names = "usb2-phy";
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-index 94b9d6698265..81dd3702bed1 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-@@ -821,4 +821,17 @@ mmc1-uhs-clk-pins {
- 			power-source = <1800>;
- 		};
- 	};
-+
-+	usb30_drd_dir_0_cfg: usb30-drd-dir-0-cfg {
-+		usb30-drd-dir-0-pins {
-+			/*
-+			 * Input pad: no drive-strength on purpose, setting
-+			 * it would rewrite the bank-wide IO power domain
-+			 * (pins 76-98) that pcie0 keeps at 1.8 V.
-+			 */
-+			pinmux = <K3_PADCONF(86, 6)>;	/* usb30 drd dir */
-+
-+			bias-pull-down;
-+		};
-+	};
- };
+[1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.com/
+[2] https://lore.kernel.org/all/20261204142313.137015-1-duge1256@gmail.com/
 
+Jiayu Du (3):
+  dt-bindings: thermal: Add SpacemiT K3 temperature sensor
+  thermal/drivers/spacemit/k3: Add temperature sensor support
+  riscv: dts: spacemit: Describe K3 temperature monitoring
+
+ .../bindings/thermal/spacemit,k3-tsensor.yaml |  83 +++++++
+ MAINTAINERS                                   |   6 +
+ arch/riscv/boot/dts/spacemit/k3.dtsi          |  50 ++++
+ drivers/thermal/spacemit/Kconfig              |  11 +
+ drivers/thermal/spacemit/Makefile             |   1 +
+ drivers/thermal/spacemit/k3_tsensor.c         | 234 ++++++++++++++++++
+ 6 files changed, 385 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
+ create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
+
+
+base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
+prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
+prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
+prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
 -- 
-2.56.1
+2.43.0
 
