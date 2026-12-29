@@ -1,95 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536520;
-	b=QM6LPas8jX02hvTX4gCku7xyuBxdDh1KFqRX+zcym2+lJ8fTIYWgR9qXvQyUkaMMxUgB
-	 KNF7+7sKGNm5l+uy3ZbmbkFcQWxCxwRzOTnHSwEXSGa3ZTuxOBDrOXUqOq6Gi1cZ59NW7
-	 hy6wwSkqFY5HDIUvtNq8YRQRaL26WMr0GDbKn8zHChQzU4sVnuFlptdVf6NuwOv0IUMV1
-	 9BGnd9WyDLoouixlz08gCoWXhSi6NE86e4Hxrwws5gqfSBMHzwztGTNB9u43kqbBxE7Xq
-	 I8kGq98wYMff+qkbr04jczcHe/lCopo53/vt0+3ReRazcNIlwUu25lPmEGiDb5Kd0cg==
+	t=1798553414;
+	b=4mq9NFW094Yv+bMLLYkmfi9ov2D6YeRtIMIcBnS8h4IREJSbIJVTcAjZaYXFr4Fw+M6I
+	 vrdHb+C7OuHXzsG1AGTv992oHHs/LG+jTdp8Cy6Cn4Q8Tf9oETWExqxwZ7jBpXx1UJ7E3
+	 3uWhy6g1QWccGBnNpEnoUou3d3Ao27nBYiyvsvmkGlAKdkrUsi3AxLo4Y04W/MWBIuWk8
+	 0ES+lVV/lukJ6z4JKAlDQSxw61/TaasmLrheUSM1PnBsInWyt0DYq9jGRp28mBNbvqc90
+	 sl1CjM3/C7YN2ASf945YrQVV1RSZjM2uG1SDceS1QZ7L+7VTf0cpmKBHqAkykDzp3xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536520;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=u59OIhBeDepl1gRm31j3fAB/JULXd/4hkmWFheu0yHM=;
-	b=MfmzJEFBH4FMz9UCVxBho6zh41LvynmlwrBQO38D1ZMa3iJUw2fPMiSbKVSw2/f3cnpI
-	 244iuFZ/KhoTcpU66BtC/QQWG2jC9i5aiFrc62oaBFKMUSQx9j4TGXoDzOnyhGybv9i9M
-	 ZA8fj9ih13dapMSchN+L6ii4YEyhXErmFAZpzF1ccEAgfgXdRy14UM1yc+wKAY+hFCP8h
-	 Kv9N8+Zd5S0++I3DrmJ34ErXm7TOIjDtKRiKbOkAifgTCNh1Dl6QEx5zGolBciZ1JCmkk
-	 kioccplu6IJhy38fGIi4r+FFidnX8CCpHvMq/hd31/Bmyh7sEo00hlESt5UzoP1AFdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798553414;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=IKuV/7doWKfTENAioBxtnW7Pb2Axb7Jq1vBjzGoL1Xo=;
+	b=x1p0BQWj/rX8q+zE2nKmE8bOXwP22mwJiHCLXh3wU68Apc42m7sQ9nvHDozTZ39TjaIo
+	 F9zighOKnt2jPT63GV2blbLxkOZBzWozplUeHmaZEgNOSNllZxYxRc/8Ci1REJye0JDXG
+	 e4Nvdpyc+qgs+sRPqwU+qi1VehYPT91yeJFW49d5lDLQ2Kwo0tOTZVGNeatVKgO8DmiOz
+	 pAHNhNgYyoP8/9+SzIY5s801mmnH/BKzvfEn0qkkwvC9CuUVW3d1w/qe8/orf6PmI2c+X
+	 mj9Iwx5OkjvHRvUSF6eekPBlixNIDr4HaLjWLuxK11vAC1Sv2vZ3tIIlroOIdDm0eVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="FPnZ/GfP";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejLyI7Vx;
+	arc=none smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6D7606A683
-	for <spacemit@lists.linux.dev>; Tue, 29 Dec 2026 09:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD6D7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DC9606A682
+	for <spacemit@lists.linux.dev>; Tue, 29 Dec 2026 14:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1DC9606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FPnZ/GfP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798536518;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=u59OIhBeDepl1gRm31j3fAB/JULXd/4hkmWFheu0yHM=;
-	b=FPnZ/GfPxhBef6SxhQShGJUSqg3I0KNmjihQvh4shKosaHAJMBwL5KoSInN/pz8CPBc21b
-	+3C4a52bU98zi8YHr881i9C1haP6g9uP4WBqu2TFRlvjow4J3LKqpc31bBgI4FqX2UgczW
-	w5T9K4wuIPghLLAx2wPtyl6FGXm9Rq8=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-475-VgPbb77dNISJFgqK8UDVTg-1; Tue, 29 Dec 2026 09:28:36 +0000
-X-MC-Unique: VgPbb77dNISJFgqK8UDVTg-1
-X-Mimecast-MFC-AGG-ID: VgPbb77dNISJFgqK8UDVTg_1798536515
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4f16d2572d7so723834f8f.0
-        for <spacemit@lists.linux.dev>; Tue, 29 Dec 2026 01:28:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejLyI7Vx
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8fcc245baso55917177b3.0
+        for <spacemit@lists.linux.dev>; Tue, 29 Dec 2026 06:10:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798553413; x=1799158213; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IKuV/7doWKfTENAioBxtnW7Pb2Axb7Jq1vBjzGoL1Xo=;
+        b=ejLyI7VxCFKl82hPsc+VBRAiADscyYrpgcaN3u15nbxD5jybMRbrqCnKPSzFzgh8wM
+         w01tO4vqexAIT6XPOvyW8TyWckXX8cPziTk2Boh1ITYgmglGMkEwu+LDdpOoPpijdQGC
+         w7OuU55tHtQ/Hj4DKvvVfzqEYvsy3vLr+4H92b5zMslR6CB28t4qBjBYTpAWDabe/pjW
+         4s5RoOsSIFhbjoJxC+qc/j/rGX8DnYDxOeBcXBDRabKmcRSlTLujuzUFmxR54L0ehhti
+         u/pwUCUCWgLvMlRiYg7oVdLpoDzyQvYPW8ssP0qgRZ5iODtti508bMVVfDhBgUoegEad
+         TOGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798536515; x=1799141315;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u59OIhBeDepl1gRm31j3fAB/JULXd/4hkmWFheu0yHM=;
-        b=ca315P7dsGJd69DcbePBYN87RTZYP01anuJ5tBJGwCqzhxvMvZOJkHRPbk9P+fq6Ns
-         hib2OtPOYrETVLxvX6mQzo3zb1boVRdDbpWtU2oGSdFxkF58p2jlABiosSZIO2OPgD8J
-         3TFzPzxmoTEMojBoQFD5MQwe58G7N+tT/ZFRSVG1NInyTJFQrN/wvG6oaOlYwZbhRn4d
-         +auHOGoteXcAb4aVuaatkVtwlnX5+3XCh3W3hF8DGJifyVhMJ7Brega8fN3coqkAf1Xp
-         7mLN3GFajonnDMyMY1872B1iHAk7qFx6dXh7BwKyjLGfZLqons74t0R/d+NCtDNXvQK2
-         XbMw==
-X-Forwarded-Encrypted: i=1; AL+hErEauGRI8z7+nfP5Dsjo04NxLqLcSad+1hYJVCba2IlHKRVAa/GKT+EbKgNVDjptR3cf9MKYcEFQZw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFIAiGbR0SThBhD8MtGEWFXMO9beHNvoekabqqTZqXjedRdiDZD
-	ccRtoIOsy+cbYci5jjGM3DxOS6yw7flIPvi4LpkbDlYabRc/eqQFDwCIkS1OBr4FtdLuaQFmzPE
-	vT7Iy1YXukHiH6cZ+rL4haPTyUtV9pRBNwYn/ARyA5ONQdDPsse51iJeElmrn
-X-Gm-Gg: AZFdTZeHI9qJ1Mk4uG1tB1bMN3dkp5rpKNL9TUS/gbylItbrMx/WbNpntokU5MuvoVJ
-	nT4+CUOlwpepCAkrXmmCt2Q8UJ/akUxugWjJVfJb6lTQJOGxe4YCS+MwNwMJS+OsXWATseiGnPv
-	PGdCfyqmgZCIKv72Bi/UVmnZXo9+Dr7OV+cGc0ggswrtpsPpcInaJZ4/AF8pxZ9gxgqM94YX17G
-	xtvEm+UeUZw2c/Ik996E0ZoUYdWDSTwKWrXXyJvkye0v02rHeK1Ooa5+Bz4Qq6xSUhFLNG1yMj3
-	zecAE3MxiYRJu5MjmsvBPmFmusSOfmPuwKpvvaCFd5L2hEhMi+Eb2MeS5WFGrGSnYML/HKz/HJE
-	IVHSFUGalKx9K71FGXleCpavz9FZJ5ilN3ibVsPWpJd0DAz76U5DBArSW84Qdck4DPSFpAOp0A2
-	JqU6dPLxkBR1bFvuFFX/9Y+gId1fDJsWjuW186qCxEOVZ1sC6f2c89LHDFCEyNEp2IC6RlgnMn+
-	rj3ZC62TxoZ1seZ95BLBFGoJbrfmY0K0D7LymYL5CixjJSksR/TmsRvWLERzTI7Dqk=
-X-Received: by 2002:a05:6000:2409:b0:4f1:5f15:6fe5 with SMTP id ffacd0b85a97d-4f15f157272mr15690637f8f.54.1798536515358;
-        Tue, 29 Dec 2026 01:28:35 -0800 (PST)
-X-Received: by 2002:a05:6000:2409:b0:4f1:5f15:6fe5 with SMTP id ffacd0b85a97d-4f15f157272mr15690606f8f.54.1798536514997;
-        Tue, 29 Dec 2026 01:28:34 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.234.114])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm47907612f8f.48.2026.12.29.01.28.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 01:28:34 -0800 (PST)
-Message-ID: <410ba1c1-221b-4cf7-a6bf-b4878dc6b05e@redhat.com>
-Date: Tue, 29 Dec 2026 10:28:32 +0100
+        d=1e100.net; s=20260707; t=1798553413; x=1799158213;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IKuV/7doWKfTENAioBxtnW7Pb2Axb7Jq1vBjzGoL1Xo=;
+        b=TQAN08XBJu10pc05/Mm6sWOy9gnO4PqQSXj36gQ7kMotr2m1mNq6KgevgSzExKFBEX
+         Imtb26ISz5e4dDB6tiOZQ8Jy9oxkJexbVU+SHbpQipYTAYUC13lI+ZeP6flL31qg8eST
+         HWq3NFjtO5VAH16VqRPbf/E0uU9o8Jb73OW1PNNZAAAlFlWj6TiRlR3HfP/mUEByi6j9
+         dk5Uswl/JdYwxXXaAjOPesmBiwLtoC3YhxB/BCMOSq25Ew9SHogC2QJCeFNvO2s4gUSH
+         vphRHC1okyuetkIp298J4sGqCK1ZVp0NKO7AUt7DP6CN47mVchVMYTMxY70vs1cCNbsx
+         I4tw==
+X-Forwarded-Encrypted: i=1; AL+hErE04qGh0ohXK5IPaNsN01bSCr07+JT8edq65SVxbYduS38eVmjg/kP3DYmL8iqm7wZUrSRuq0qwew==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHTp4PMvL3Wc1Vo5fS+mKJbp4KC20Vi0LDvoXBkT+NSfs8qwYaM
+	Gypsi8Syp7ZmVwKz0S88rcOLR1r75pne3Os0jZMAfi8JKzqv5RWw1Y2L
+X-Gm-Gg: AZFdTZeGIbpZi5LGxeml3nNFjdZYclGxfL3q5OHDw4i6/YembmMbCYOm55Jr96jgtUM
+	42RG+ALrSaUq1978xyZlCFWY+HjuvuQfiswGEErClexQ99BU8SH/C8iazhGZwTU1nigzS4Ee45x
+	lRf+vWXsPu3DuXBCD+LOqqxeLpmmr9G5OfUs1ry1PyOtU9OGlCISN5OSm2UQgudwlTqS8c7Dnf+
+	bvWcgrO0gBk0Z5EJ50nbJbSSg0kOrElqHgRcckSNIuOmTtgGM5n197WAJXiYbmzAHOayWyS04Vo
+	wW/r0/kLGIJax0R39kj36vxjMJ38oo1L4KwiP9YoWH/o6JXSI3xwiScEl7Q5PGqtWYvDXlC59XD
+	j7Se2a0TrSmE3feUUlrUOP3uadbOqhk2Dxc4thWrxPRxb5FGMV9oBcc/BD4PW4sbRLRAl0CYg0/
+	POz2kvMaeooKQCXkfsXwtWRHVdB0m2NFbD1UKL5OGhOU/tncUmZ0msk5aYBMuLe3y1DwUwcU1oR
+	cxcJzg5iY7XA4Ner9Nq/TyzsBe4C7CEWk0hFu2wqMI45uy6QEaFVV4ki5rI9HruiNHYw/WPiRYa
+	awnNraolstIKh2D3k/40sgNNmdl8JpouuTuXgp10X8NM3x0=
+X-Received: by 2002:a05:690c:c609:b0:8b8:e833:e7 with SMTP id 00721157ae682-8b9192c0915mr48460987b3.53.1798553412430;
+        Tue, 29 Dec 2026 06:10:12 -0800 (PST)
+Received: from localhost ([120.244.9.47])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd34sm132383247b3.2.2026.12.29.06.10.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 06:10:12 -0800 (PST)
+Date: Tue, 29 Dec 2026 09:10:05 -0500
+Message-ID: <c42dd16fe1474f772a31a04c5e86203d.docular.xu@gmail.com>
+From: Guodong Xu <docular.xu@gmail.com>
+To: Cody Kang <codykang.hk@gmail.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
+ Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yao Zi <me@ziyao.cc>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Icenowy Zheng <uwu@icenowy.me>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Cody Kang <codykang@vsit.ai>,
+ James Morris <jmorris@namei.org>, dri-devel@lists.freedesktop.org,
+ linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org,
+ linux-phy@lists.infradead.org, linux-clk@vger.kernel.org
+Subject: Re: [PATCH v4 12/16] MAINTAINERS: add SpacemiT K3 display driver entry
+In-Reply-To: <20261129-k3-display-v4-12-ce6cf7988202@gmail.com>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+ <20261129-k3-display-v4-12-ce6cf7988202@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -99,55 +119,15 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] Add polling temperature monitoring for SpacemiT K3
-To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
- rafael@kernel.org
-Cc: rui.zhang@intel.com, lukasz.luba@arm.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, dlan@kernel.org,
- troy.mitchell@linux.spacemit.com, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, me@ziyao.cc,
- linux.amoon@gmail.com, shuwei.wu@mailbox.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261228145434.47765-1-duge1256@gmail.com>
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261228145434.47765-1-duge1256@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: up8rVzBJEwHCKarb3zk6L1tC8Xw1V1BkHg4pASj1-oA_1798536515
-X-Mimecast-Originator: redhat.com
-Content-Language: en-GB
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Jiayu,
+Hi Cody,
 
-On 28/12/26 15:54, Jiayu Du wrote:
-> This series adds polling temperature monitoring for the SpacemiT K3 SoC.
-> The thermal and hwmon interfaces report temperatures for the SoC, VPU,
-> GPU and four CPU clusters.
-> 
-> The series depends on the K3 eFuse v4 series [1] for the primary and
-> backup voltage reference calibration cells.
-> 
-> I tested this series on a K3 COM260 Kit with the SoC information
-> patches applied. Both trim cells read as zero, so the driver used the
-> default calibration. All seven channels reported temperatures through
-> thermal and hwmon. Temperatures rose under CPU load and fell after
-> the load stopped.
+On Sun, 29 Nov 2026 20:32:24 +0800, Cody Kang via B4 Relay wrote:
+> Cover the Saturn DPU, the Innosilicon DP/eDP controller, the DP PHY and
+> their bindings.
+>
+> Signed-off-by: Cody Kang <codykang@vsit.ai>
 
+Acked-by: Guodong Xu <docular.xu@gmail.com>
 
-Re-ran the load test on the Pico-ITX with this version. All seven zones
-work through thermal and hwmon, the first reads after boot are stable
-(so 1 ms settle is enough), all zones climb steadily under 8-CPU stress
-and decay afterwards, and no tsen interrupts appear in /proc/interrupts.
-The unfused unit still falls back to the default calibration.
-
-No new issues found. Feel free to add both tags to the whole series:
-
-Reviewed-by: Iker Pedrosa <ipedrosa@redhat.com>
-Tested-by: Iker Pedrosa <ipedrosa@redhat.com>
-
--- 
-Best regards,
-Iker Pedrosa
+Guodong
