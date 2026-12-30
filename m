@@ -1,115 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553414;
-	b=4mq9NFW094Yv+bMLLYkmfi9ov2D6YeRtIMIcBnS8h4IREJSbIJVTcAjZaYXFr4Fw+M6I
-	 vrdHb+C7OuHXzsG1AGTv992oHHs/LG+jTdp8Cy6Cn4Q8Tf9oETWExqxwZ7jBpXx1UJ7E3
-	 3uWhy6g1QWccGBnNpEnoUou3d3Ao27nBYiyvsvmkGlAKdkrUsi3AxLo4Y04W/MWBIuWk8
-	 0ES+lVV/lukJ6z4JKAlDQSxw61/TaasmLrheUSM1PnBsInWyt0DYq9jGRp28mBNbvqc90
-	 sl1CjM3/C7YN2ASf945YrQVV1RSZjM2uG1SDceS1QZ7L+7VTf0cpmKBHqAkykDzp3xg==
+	t=1798624889;
+	b=Q6BhL3ef2IWjWsU6oBiQPCnNnJ457faf7S2x3FQYXBq3N4Uq+oI6SYc0WKjzuzioEXuS
+	 dcBK/AVm3zOVVCZ7GzEXbVW4JRFazqZZnlDP4TZjFAvwdDTu2e3WfSSdLmvpSf2OmU3wk
+	 mKvCbK4P+wRGcvacZERgTWaGUXyVSu3i3Br3/E1wWTC/ELY2cnHCvGgBFyxUuSQqN036c
+	 MEchIpcJJ6ZdkFRFjDXOkzQtMtrw8Y6EX7m2l5LEhQqe0QzLXtS+NNeuKCS9XR4yrKhug
+	 HUocBYht/ne2v/03G7mp2PxW+JYGNVzmssj7+nAg7deWse47MIpbLvt8BjCr4mgdmsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553414;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=IKuV/7doWKfTENAioBxtnW7Pb2Axb7Jq1vBjzGoL1Xo=;
-	b=x1p0BQWj/rX8q+zE2nKmE8bOXwP22mwJiHCLXh3wU68Apc42m7sQ9nvHDozTZ39TjaIo
-	 F9zighOKnt2jPT63GV2blbLxkOZBzWozplUeHmaZEgNOSNllZxYxRc/8Ci1REJye0JDXG
-	 e4Nvdpyc+qgs+sRPqwU+qi1VehYPT91yeJFW49d5lDLQ2Kwo0tOTZVGNeatVKgO8DmiOz
-	 pAHNhNgYyoP8/9+SzIY5s801mmnH/BKzvfEn0qkkwvC9CuUVW3d1w/qe8/orf6PmI2c+X
-	 mj9Iwx5OkjvHRvUSF6eekPBlixNIDr4HaLjWLuxK11vAC1Sv2vZ3tIIlroOIdDm0eVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624889;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aurpnZkr7hU6WfhcQ6YR4FtekMumULSZItT7lYGKG8E=;
+	b=2Hxq0JZe0uZoIKTNQjrDho1ui5JGsh5C+Bib9+5o71hVrxGKRTI8fYNfrCyKHZQTlnT8
+	 E55QLU0N8KVOdBeZPrwAhf3XaaPTUPWCbHV6inFSx8wquZc+9V9ZiHful8gP9gtVFseWb
+	 8HRDYwFDmvc2YAyf778FtiHu4EytZCr0vnLOEW0dTOvLgt8gk+XFiFj/jk7SkdIKuXGZW
+	 +mpolHVqONneXXbyZdookOd4uwPjWF61rlXn1P/DvI67d2/m8hqfLOuDQbWg04EFD0Voy
+	 8IA6FsMaawa7fh9MovRQWUZG+m9yUaWcY09msTqLcKLMmLCnsl4A5QVeq4HAGQFeYiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejLyI7Vx;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LkypJvsb;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DC9606A682
-	for <spacemit@lists.linux.dev>; Tue, 29 Dec 2026 14:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1DC9606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE04606A683
+	for <spacemit@lists.linux.dev>; Wed, 30 Dec 2026 10:01:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDE04606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejLyI7Vx
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8fcc245baso55917177b3.0
-        for <spacemit@lists.linux.dev>; Tue, 29 Dec 2026 06:10:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798553413; x=1799158213; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IKuV/7doWKfTENAioBxtnW7Pb2Axb7Jq1vBjzGoL1Xo=;
-        b=ejLyI7VxCFKl82hPsc+VBRAiADscyYrpgcaN3u15nbxD5jybMRbrqCnKPSzFzgh8wM
-         w01tO4vqexAIT6XPOvyW8TyWckXX8cPziTk2Boh1ITYgmglGMkEwu+LDdpOoPpijdQGC
-         w7OuU55tHtQ/Hj4DKvvVfzqEYvsy3vLr+4H92b5zMslR6CB28t4qBjBYTpAWDabe/pjW
-         4s5RoOsSIFhbjoJxC+qc/j/rGX8DnYDxOeBcXBDRabKmcRSlTLujuzUFmxR54L0ehhti
-         u/pwUCUCWgLvMlRiYg7oVdLpoDzyQvYPW8ssP0qgRZ5iODtti508bMVVfDhBgUoegEad
-         TOGQ==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LkypJvsb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798624887;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aurpnZkr7hU6WfhcQ6YR4FtekMumULSZItT7lYGKG8E=;
+	b=LkypJvsbR+4b+EqWoE2FhxCg4Q1dDDsCqvrvqNu5CVFkLNTU3HklcQJgxgiuFbRPBtcjdz
+	00Pn62T3dDNQSRp5nGxDVNe11nqYyburrILvHpHBcOjjhRy7UMCdxNuiwOBj1Axix6kINv
+	gmkstzv8o7jgZ2vU9cY/UWSq48o4sq4=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-652-wMRzwRzSPiSE3Y-lHQTQFw-1; Wed, 30 Dec 2026 10:01:25 +0000
+X-MC-Unique: wMRzwRzSPiSE3Y-lHQTQFw-1
+X-Mimecast-MFC-AGG-ID: wMRzwRzSPiSE3Y-lHQTQFw_1798624885
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso40502145e9.1
+        for <spacemit@lists.linux.dev>; Wed, 30 Dec 2026 02:01:25 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798553413; x=1799158213;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IKuV/7doWKfTENAioBxtnW7Pb2Axb7Jq1vBjzGoL1Xo=;
-        b=TQAN08XBJu10pc05/Mm6sWOy9gnO4PqQSXj36gQ7kMotr2m1mNq6KgevgSzExKFBEX
-         Imtb26ISz5e4dDB6tiOZQ8Jy9oxkJexbVU+SHbpQipYTAYUC13lI+ZeP6flL31qg8eST
-         HWq3NFjtO5VAH16VqRPbf/E0uU9o8Jb73OW1PNNZAAAlFlWj6TiRlR3HfP/mUEByi6j9
-         dk5Uswl/JdYwxXXaAjOPesmBiwLtoC3YhxB/BCMOSq25Ew9SHogC2QJCeFNvO2s4gUSH
-         vphRHC1okyuetkIp298J4sGqCK1ZVp0NKO7AUt7DP6CN47mVchVMYTMxY70vs1cCNbsx
-         I4tw==
-X-Forwarded-Encrypted: i=1; AL+hErE04qGh0ohXK5IPaNsN01bSCr07+JT8edq65SVxbYduS38eVmjg/kP3DYmL8iqm7wZUrSRuq0qwew==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHTp4PMvL3Wc1Vo5fS+mKJbp4KC20Vi0LDvoXBkT+NSfs8qwYaM
-	Gypsi8Syp7ZmVwKz0S88rcOLR1r75pne3Os0jZMAfi8JKzqv5RWw1Y2L
-X-Gm-Gg: AZFdTZeGIbpZi5LGxeml3nNFjdZYclGxfL3q5OHDw4i6/YembmMbCYOm55Jr96jgtUM
-	42RG+ALrSaUq1978xyZlCFWY+HjuvuQfiswGEErClexQ99BU8SH/C8iazhGZwTU1nigzS4Ee45x
-	lRf+vWXsPu3DuXBCD+LOqqxeLpmmr9G5OfUs1ry1PyOtU9OGlCISN5OSm2UQgudwlTqS8c7Dnf+
-	bvWcgrO0gBk0Z5EJ50nbJbSSg0kOrElqHgRcckSNIuOmTtgGM5n197WAJXiYbmzAHOayWyS04Vo
-	wW/r0/kLGIJax0R39kj36vxjMJ38oo1L4KwiP9YoWH/o6JXSI3xwiScEl7Q5PGqtWYvDXlC59XD
-	j7Se2a0TrSmE3feUUlrUOP3uadbOqhk2Dxc4thWrxPRxb5FGMV9oBcc/BD4PW4sbRLRAl0CYg0/
-	POz2kvMaeooKQCXkfsXwtWRHVdB0m2NFbD1UKL5OGhOU/tncUmZ0msk5aYBMuLe3y1DwUwcU1oR
-	cxcJzg5iY7XA4Ner9Nq/TyzsBe4C7CEWk0hFu2wqMI45uy6QEaFVV4ki5rI9HruiNHYw/WPiRYa
-	awnNraolstIKh2D3k/40sgNNmdl8JpouuTuXgp10X8NM3x0=
-X-Received: by 2002:a05:690c:c609:b0:8b8:e833:e7 with SMTP id 00721157ae682-8b9192c0915mr48460987b3.53.1798553412430;
-        Tue, 29 Dec 2026 06:10:12 -0800 (PST)
-Received: from localhost ([120.244.9.47])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd34sm132383247b3.2.2026.12.29.06.10.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:10:12 -0800 (PST)
-Date: Tue, 29 Dec 2026 09:10:05 -0500
-Message-ID: <c42dd16fe1474f772a31a04c5e86203d.docular.xu@gmail.com>
-From: Guodong Xu <docular.xu@gmail.com>
-To: Cody Kang <codykang.hk@gmail.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
- Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Yao Zi <me@ziyao.cc>,
- Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Icenowy Zheng <uwu@icenowy.me>, Jerome Brunet <jbrunet+clk@baylibre.com>,
- Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Cody Kang <codykang@vsit.ai>,
- James Morris <jmorris@namei.org>, dri-devel@lists.freedesktop.org,
- linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-phy@lists.infradead.org, linux-clk@vger.kernel.org
-Subject: Re: [PATCH v4 12/16] MAINTAINERS: add SpacemiT K3 display driver entry
-In-Reply-To: <20261129-k3-display-v4-12-ce6cf7988202@gmail.com>
-References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <20261129-k3-display-v4-12-ce6cf7988202@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1798624884; x=1799229684;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aurpnZkr7hU6WfhcQ6YR4FtekMumULSZItT7lYGKG8E=;
+        b=yMvGsl7C9JQSWCW4kLboQjO56JcFBwib1wquQy3SiKTVUCsYpsBzLX3eDqeFxlI12h
+         lgzTxtgKqfIPv3PLBj4vkhAu15vpaMbNhiziHislDV1f/vv8ClP/nVbd533lHR6X7wH0
+         F74n89KO3+MuyXQh2DDWm/G09GwsqVcKnlNgYKH+Ya7p/x9flqgqWrN7g4PQ5ztmyd1K
+         wvce2nEoYzwT5Z8vaFoJy6ogyUg8kLhdcsJPj3NqMny1+lCwgg10eAydYMzxdHDmLAyR
+         ktwsxlYZISTsIQGDIbYT42fN9oFchGEPRSjYEZWHYLxe7Sg7zIvEtsIHhtUeGtaJm7qV
+         5ayw==
+X-Forwarded-Encrypted: i=1; AL+hErHa+3WYXTx5IF+tJUn98hUscpAQ8Vq1YwEM+Yfj0t5yE1p1sY7uFVhiXNO01shExWOYsRyPFcim/g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHmUI0DMsb6a6otlH22Kqit8WO7kFXdZGyekOshSeZUK5tbL3t7
+	SzmsboEXy+BLETA5lKDQq8FcpgoWI2AL8dIWMYDtEVgCyulAQ8q7bqpdWDRPD3m89VMPA7aOiNf
+	3+Np46nKMbHh7nFeN1CNC+8yK15IDRd0hN6P6pvXWdyYaYdfRr96+Zn4ghUzh
+X-Gm-Gg: AZFdTZfv5gbOvUdf8/mwhfNlIiW3XjUH3yebOBnUJltGVVWMQFh9HywjNWQ3C6kRYog
+	xx3sYTdpHKfVmPGYopkE+hrk+7DpVyzjj0+8WZUu5c2i3TsikoGw9PFmSww8hMKmfZyyIyL6g2Z
+	FxX4t5BucKY6Kp74xcd0LYM8E61VdqMXjpN4lvKNDO8h/aIcZ+XvmCOFtDDnHvo3ll9bUoZ2WET
+	oQCCi8z1vXDhZuo+nmD8zj3hDE1W4lZW65qHKuZgIbRuJoAkdGb8TzYpDFOiuCjInTutXj1MAmG
+	qUTlbD4mEMmO1Yp7USLgWZTsdEaZH9bO1AJIRbuxMi9b0fbogkC2KZLUZAC/1OV64bST9dPEQ42
+	gW03Vpe9hcmtGu7cbYubP9gd5McgVLtCjhip7WsuKZPyKfxy+Cjbaf/ltE5Z9a9DnU+ScD5DA48
+	MYaeHtxOPJ9D5Fnn/Zhdjr/kTMuMH9X1/jvkRZRijrf3WQEc1meGEh+I1L2dZUPBs/az7BU54BW
+	8wvHIvKvUpFXogwunM9PtZVHt4ZXPcN8BC9gtX6dkyb93KGkRvZ3/v0/aEp7gkMbA==
+X-Received: by 2002:a05:600c:3489:b0:4bd:99cb:5dbc with SMTP id 5b1f17b1804b1-4bdcf85be6dmr405100355e9.4.1798624884555;
+        Wed, 30 Dec 2026 02:01:24 -0800 (PST)
+X-Received: by 2002:a05:600c:3489:b0:4bd:99cb:5dbc with SMTP id 5b1f17b1804b1-4bdcf85be6dmr405099805e9.4.1798624884153;
+        Wed, 30 Dec 2026 02:01:24 -0800 (PST)
+Received: from [192.168.1.99] ([67.218.234.114])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm618246305e9.2.2026.12.30.02.01.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 02:01:23 -0800 (PST)
+Message-ID: <096bc191-dbab-4085-93bd-80d9229db336@redhat.com>
+Date: Wed, 30 Dec 2026 11:01:21 +0100
 X-Mailing-List: spacemit@lists.linux.dev
 List-Id: <spacemit.lists.linux.dev>
 List-Post: <mailto:spacemit@lists.linux.dev>
@@ -119,15 +99,50 @@ List-Unsubscribe: <mailto:spacemit+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:spacemit+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] dt-bindings: phy: add spacemit,k3-usb3-phy binding
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Inochi Amaoto <inochiama@gmail.com>, Junzhong Pan
+ <junzhong.pan@spacemit.com>, Chunyan Zhang
+ <chunyan.zhang@linux.spacemit.com>, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+ <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+ <20261229-curvy-fervent-quail-bded4a@quoll>
+From: Iker Pedrosa <ipedrosa@redhat.com>
+In-Reply-To: <20261229-curvy-fervent-quail-bded4a@quoll>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: QgDY41LqkMWFZZMkhUULrOiZMrW-tG7Kdi-1OXDEoYM_1798624885
+X-Mimecast-Originator: redhat.com
+Content-Language: en-GB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Cody,
+On 29/12/26 10:19, Krzysztof Kozlowski wrote:
+> On Mon, Dec 28, 2026 at 03:23:12PM +0100, Iker Pedrosa wrote:
+>> +  ports:
+>> +    $ref: /schemas/graph.yaml#/properties/ports
+>> +    maxItems: 1
+> 
+> You cannot redefine core properties.
+> 
+>> +  pinctrl-0: true
+>> +
+>> +  pinctrl-names: true
+> 
+> Drop both, why do you need them here?
 
-On Sun, 29 Nov 2026 20:32:24 +0800, Cody Kang via B4 Relay wrote:
-> Cover the Saturn DPU, the Innosilicon DP/eDP controller, the DP PHY and
-> their bindings.
->
-> Signed-off-by: Cody Kang <codykang@vsit.ai>
+Ack, both points are addressed in my tree. I'll send v2 in the first
+week of January.
 
-Acked-by: Guodong Xu <docular.xu@gmail.com>
-
-Guodong
+-- 
+Best regards,
+Iker Pedrosa
